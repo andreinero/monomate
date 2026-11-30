@@ -57,3 +57,6 @@ yarn-error.*
 
 # Python caches
 __pycache__/
+
+# local build helpers (device IDs, toolchains) — never published
+/.local/
