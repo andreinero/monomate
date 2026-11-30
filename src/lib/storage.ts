@@ -39,6 +39,10 @@ export type Settings = {
   roastMode: boolean;
   /** Focus mode: hide the opponent's name, picture and rating during online games. */
   focusMode?: boolean;
+  /** Show the bots' drawn portraits (off: a plain letter instead). Unset = on. */
+  botPictures?: boolean;
+  /** Bots talk: greetings, comments during the game and end-of-game lines, as text and voice. Unset = on. */
+  botChat?: boolean;
 };
 
 export type PuzzleStats = {

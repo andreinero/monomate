@@ -45,6 +45,8 @@ export default function BotsScreen() {
   const st = !coachMode && !myRating.lichess && profile.rating !== undefined ? stakes(profile.rating, trueRating(bot), profile.ratedGames ?? 0) : null;
   const coach = getCoach(coachId ?? settings.coachId);
   const [spoke, setSpoke] = useState<'bot' | 'coach'>(coachMode ? 'coach' : 'bot');
+  const botPictures = settings.botPictures !== false;
+  const botChat = settings.botChat !== false;
 
   useEffect(() => setVoiceEnabled(settings.voice), [settings.voice]);
   useEffect(() => () => hush(), []);
@@ -53,7 +55,8 @@ export default function BotsScreen() {
     setBotId(id);
     setSpoke('bot');
     const b = BOTS.find((x) => x.id === id)!;
-    playVoice(botVoice(b.id, 'greeting'), { interrupt: true });
+    if (botChat) playVoice(botVoice(b.id, 'greeting'), { interrupt: true });
+    else hush();
   };
   const chooseCoach = (id: string) => {
     setCoachId(id);
@@ -71,7 +74,7 @@ export default function BotsScreen() {
           {spoke === 'coach' ? (
             <SpeechBubble who={coach.who} mood="happy" name={coach.name} text={voiceText(`${coach.id}-pitch-0`, coach.lines.pitch)} skippable />
           ) : (
-            <SpeechBubble who={isWho(bot.id) ? bot.id : undefined} mood="happy" name={`${bot.name} · ${bot.rating}`} text={`${bot.bio} “${voiceText(`${bot.id}-greeting-0`, bot.greeting)}”`} />
+            <SpeechBubble who={botPictures && isWho(bot.id) ? bot.id : undefined} mood="happy" name={`${bot.name} · ${bot.rating}`} text={botChat ? `${bot.bio} “${voiceText(`${bot.id}-greeting-0`, bot.greeting)}”` : bot.bio} />
           )}
         </Rise>
 
@@ -102,7 +105,7 @@ export default function BotsScreen() {
                 <Chip key={b.id} selected={botId === b.id} onPress={() => chooseBot(b.id)} style={styles.bot}>
                   {(fg) => (
                     <>
-                      {isWho(b.id) ? <Portrait who={b.id} size={56} mood={botId === b.id ? 'happy' : 'neutral'} /> : null}
+                      {botPictures && isWho(b.id) ? <Portrait who={b.id} size={56} mood={botId === b.id ? 'happy' : 'neutral'} /> : null}
                       <Text style={[styles.botName, { color: fg, marginTop: 6 }]}>{b.name.toUpperCase()}</Text>
                       <Text style={[styles.botRating, { color: fg }]}>{b.rating}</Text>
                       {beaten ? (

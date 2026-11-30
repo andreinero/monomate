@@ -122,6 +122,10 @@ const de: Record<string, string> = {
   'Accurate info from coach': 'Genaue Infos vom Coach',
   'Roast mode (swearing)': 'Roast-Modus (mit Fluchen)',
   'Focus mode (online)': 'Fokusmodus (online)',
+  'Bot pictures': 'Bot-Bilder',
+  'Bot chat': 'Bot-Sprüche',
+  'Bots greet you, comment on the game and say something when it ends, in text and with their voice. Turn it off for quiet games against bots. Your coach keeps talking in coach games.':
+    'Bots begrüßen dich, kommentieren die Partie und sagen am Ende etwas – als Text und mit ihrer Stimme. Schalte es aus für ruhige Partien gegen Bots. Dein Coach redet in Coach-Partien weiter.',
   'Show legal moves': 'Mögliche Züge zeigen',
   Vibration: 'Vibration',
   OFF: 'AUS',

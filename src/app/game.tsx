@@ -62,7 +62,9 @@ function GameScreenInner() {
   const engine = useEngine();
   const settings = useSettings();
   const coach = getCoach(params.coach ?? settings.coachId);
-  const botWho = isWho(bot.id) ? bot.id : undefined;
+  // Settings can hide the bot's picture (a letter instead) and its chat (text and voice).
+  const botWho = settings.botPictures !== false && isWho(bot.id) ? bot.id : undefined;
+  const botChat = settings.botChat !== false;
   const insets = useSafeAreaInsets();
 
   const [playerColor] = useState<'w' | 'b'>(() =>
@@ -496,8 +498,8 @@ function GameScreenInner() {
   // Characters speak their lines aloud.
   useEffect(() => setVoiceEnabled(settings.voice), [settings.voice]);
   useEffect(() => {
-    if (mode === 'bot') playVoice(botVoiceKey);
-  }, [botLine, botVoiceKey, mode]);
+    if (mode === 'bot' && botChat) playVoice(botVoiceKey);
+  }, [botLine, botVoiceKey, mode, botChat]);
   useEffect(() => () => hush(), []);
 
   const flagRef = useRef(flag);
@@ -602,7 +604,7 @@ function GameScreenInner() {
     </BoardFrame>
   );
   const botBubble =
-    mode === 'bot' ? (
+    mode === 'bot' && botChat ? (
       <View style={{ paddingTop: 10 }}>
         <SpeechBubble name={bot.name} who={botWho} mood={botMood} text={botLine} skippable />
       </View>
@@ -709,7 +711,7 @@ function GameScreenInner() {
               ) : mode === 'bot' ? (
                 <Text style={styles.unrated}>{t('UNRATED GAME')}{assisted ? ` · ${t('UNDO/HINT USED')}` : ''}</Text>
               ) : null}
-              {mode !== 'local' && <Text style={styles.resultQuote}>“{botLine}”</Text>}
+              {mode !== 'local' && botChat && <Text style={styles.resultQuote}>“{botLine}”</Text>}
               <Btn title={t('Game Review')} icon="≡" onPress={openReview} style={{ alignSelf: 'stretch', marginTop: 18 }} />
               <View style={{ flexDirection: 'row', gap: 10, marginTop: 12, alignSelf: 'stretch' }}>
                 <Btn kind="secondary" title={t('Rematch')} style={{ flex: 1 }} onPress={() => { setShowResult(false); router.replace({ pathname: '/game', params: { mode, bot: bot.id, color: playerColor === 'w' ? 'b' : 'w', tc: params.tc ?? 'none', k: newId(), coach: coach.id } }); }} />

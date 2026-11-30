@@ -3,6 +3,11 @@
 How MonoMate was built, day by day. Saved versions on GitHub start on 24 November 2026; everything
 before that is written down here from the work log, because no copies of the older code were kept.
 
+## 30 November 2026
+- **Bot pictures** and **Bot chat** switches in Me → settings. Turn off the bots' portraits (a letter
+  is shown instead) and/or everything bots say: greetings, comments during the game and end-of-game
+  lines, in text and voice. The coach keeps talking in coach games.
+
 ## 24 November 2026
 - **Website:** the whole game now runs in the browser at https://monomate.pages.dev, free on Cloudflare
   Pages. On iPhone, "Add to Home Screen" gives it an app icon and full screen.

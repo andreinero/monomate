@@ -165,7 +165,7 @@ export default function Profile() {
             const beaten = (profile.botWins[b.id] ?? 0) > 0;
             return (
               <View key={b.id} style={[styles.botBadge, beaten ? { backgroundColor: C.ink } : { borderStyle: 'dashed' }]}>
-                {isWho(b.id) ? <Portrait who={b.id} size={44} mood={beaten ? 'sad' : 'neutral'} dim={!beaten} /> : null}
+                {settings.botPictures !== false && isWho(b.id) ? <Portrait who={b.id} size={44} mood={beaten ? 'sad' : 'neutral'} dim={!beaten} /> : null}
                 <Text style={[styles.botName, { color: beaten ? C.white : C.muted, marginTop: 4 }]}>{b.name.toUpperCase()}</Text>
               </View>
             );
@@ -239,6 +239,8 @@ export default function Profile() {
         <Toggle label={t('Last move arrow (review)')} value={settings.lastMoveArrow !== false} onChange={(v) => set({ lastMoveArrow: v })} />
         <Toggle label={t('Accurate info from coach')} value={settings.coachDetails !== false} onChange={(v) => set({ coachDetails: v })} onInfo={() => setInfo('coachDetails')} />
         <Toggle label={t('Roast mode (swearing)')} value={!!settings.roastMode} onChange={(v) => set({ roastMode: v })} onInfo={() => setInfo('roastMode')} />
+        <Toggle label={t('Bot pictures')} value={settings.botPictures !== false} onChange={(v) => set({ botPictures: v })} />
+        <Toggle label={t('Bot chat')} value={settings.botChat !== false} onChange={(v) => set({ botChat: v })} onInfo={() => setInfo('botChat')} />
         <Toggle label={t('Focus mode (online)')} value={!!settings.focusMode} onChange={(v) => set({ focusMode: v })} onInfo={() => setInfo('focusMode')} />
         <Toggle label={t('Show legal moves')} value={settings.showLegalMoves} onChange={(v) => set({ showLegalMoves: v })} />
         <Toggle label={t('Vibration')} value={settings.haptics} onChange={(v) => set({ haptics: v })} />
@@ -291,6 +293,16 @@ export default function Profile() {
       title={t('Roast mode')}
       message={t(
         'Explicit content. Your coach trash-talks your chess with swearing and brutal (but funny) roasts: after your mistakes and blunders, when you lose, in sarcastic praise for your good moves, and in Game Review verdicts. It roasts your moves, never who you are. Off by default — switch it on if you can take it.',
+      )}
+      options={[]}
+      cancelLabel={t('Got it')}
+      onClose={() => setInfo(null)}
+    />
+    <Sheet
+      visible={info === 'botChat'}
+      title={t('Bot chat')}
+      message={t(
+        'Bots greet you, comment on the game and say something when it ends, in text and with their voice. Turn it off for quiet games against bots. Your coach keeps talking in coach games.',
       )}
       options={[]}
       cancelLabel={t('Got it')}
