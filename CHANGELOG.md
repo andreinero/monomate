@@ -42,6 +42,9 @@ before that is written down here from the work log, because no copies of the old
 - The horror moment now also comes in **coach games**: miss a mate in one and the lights go out,
   with the coach's picture turning into the ghost. (If that move was also a blunder, you get the
   horror moment instead of the laser rage, never both.)
+- The horror moment also plays in **game review**, on your move that let a mate in one slip
+  (instead of the laser rage). After a horror moment the coach no longer explains that move, in
+  review or in a coach game: the game just goes on.
 
 ## 30 November 2026
 - **Bot pictures** and **Bot chat** switches in Me → settings. Turn off the bots' portraits (a letter

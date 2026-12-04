@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef, type Ref } from 'react';
 import { useMyName } from '../lib/myName';
 import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useLocalSearchParams, Stack } from 'expo-router';
@@ -12,7 +12,10 @@ import { material } from '../lib/material';
 import { CLASS_META, isError, accuracyToRating, formatScore, gameAccuracy, reviewGame, type Classification, type GameReview, type ReviewStep } from '../engine/analysis';
 import { coachOnOpponentReviewMove, coachOnPlayerMove, moodFor } from '../engine/coach';
 import { detail, getCoach, joinSpoken, rageLine, reviewLine, type Coach, type Spoken } from '../engine/coaches';
-import { MemeRage, measureRage, type RageSpot } from '../components/MemeRage';
+import { MemeRage, measure, measureRage, type RageSpot } from '../components/MemeRage';
+import { HORROR_MS, HorrorEnding } from '../components/HorrorEnding';
+import { missedMateInOne } from '../lib/mateInOne';
+import { playSound } from '../lib/sound';
 import { hush, isSpeaking, playVoice, setVoiceEnabled, waitForVoice } from '../lib/voice';
 import { Portrait, type Mood } from '../components/Portrait';
 import { bookDepth, openingName } from '../engine/openings';
@@ -190,15 +193,20 @@ export default function ReviewScreen() {
 
   // The coach picks one of several lines at random — once per move (and once for the summary),
   // so re-renders never swap the line mid-sentence.
-  // Meme moments: on one of your blunders the coach says "Fuck you!" and goes into its rage (the
-  // meme clip: flashes, lightning from its eyes, a board full of rooks) before it explains.
+  // Meme moments, on your own moves:
+  // - you let a checkmate in one slip: the horror moment (the lights go out), and the coach says
+  //   nothing about that move;
+  // - otherwise, on a blunder, the coach says "Fuck you!" and goes into its rage (flashes, lightning
+  //   from its eyes, a board full of rooks) before it explains.
   const memes = settings.memes !== false;
   const step = useMemo(() => {
     if (!review || !game || showSummary) return null;
     const s = stepView(review, game, ply, coach, settings.coachDetails !== false);
-    const blunder = ply > 0 && review.moves[ply - 1].classification === 'blunder' && !s.theirs;
-    return { ...s, scream: memes && blunder ? rageLine(coach) : null };
-  }, [review, game, ply, coach, settings.coachDetails, showSummary, memes]);
+    const mine = ply > 0 && !s.theirs;
+    const missedMate = memes && mine && !!fens[ply - 1] && !!fens[ply] && missedMateInOne(fens[ply - 1], fens[ply]);
+    const blunder = mine && review.moves[ply - 1].classification === 'blunder';
+    return { ...s, missedMate, scream: memes && blunder && !missedMate ? rageLine(coach) : null };
+  }, [review, game, ply, coach, settings.coachDetails, showSummary, memes, fens]);
   /** The move whose rage has already played (it plays again when you come back to it later). */
   const [rageDone, setRageDone] = useState<number | null>(null);
   const raging = !!step?.scream && !fastForward && rageDone !== ply;
@@ -211,6 +219,31 @@ export default function ReviewScreen() {
   const hitRage = useCallback(() => setRageHit(ply), [ply]);
   const boardRef = useRef<ComponentRef<typeof View>>(null);
   const faceRef = useRef<ComponentRef<typeof View>>(null);
+  /** Your row of captured pieces under/over the board (the horror moment redraws it, glowing). */
+  const capRef = useRef<ComponentRef<typeof View>>(null);
+  /** The move whose horror moment has already played (it plays again when you come back later). */
+  const [horrorDone, setHorrorDone] = useState<number | null>(null);
+  const haunting = !!step?.missedMate && !fastForward && horrorDone !== ply;
+  const [horror, setHorror] = useState<{ spot: RageSpot; cap: { x: number; y: number } | null; ply: number } | null>(null);
+  useEffect(() => {
+    if (!haunting) return;
+    let cancelled = false;
+    let lightsOn: ReturnType<typeof setTimeout> | undefined;
+    // Let the move land on the board first: the lights go out with its clack.
+    const id = setTimeout(async () => {
+      const [spot, cap] = await Promise.all([measureRage(boardRef.current, faceRef.current), measure(capRef.current)]);
+      if (cancelled) return;
+      if (!spot) return setHorrorDone(ply);
+      playSound('horror');
+      setHorror({ spot, cap, ply });
+      lightsOn = setTimeout(() => setHorrorDone(ply), HORROR_MS);
+    }, 240);
+    return () => {
+      cancelled = true;
+      clearTimeout(id);
+      if (lightsOn) clearTimeout(lightsOn);
+    };
+  }, [haunting, ply]);
   useEffect(() => {
     if (!raging) return;
     let cancelled = false;
@@ -229,10 +262,11 @@ export default function ReviewScreen() {
   const summaryLine = useMemo(() => (review && game ? summary(review, game, coach) : null), [review, game, coach]);
 
   const total = review?.moves.length ?? 0;
-  const stepText = step?.text ?? '';
+  // After a missed mate the coach stays silent on that move.
+  const stepText = step?.missedMate ? '' : (step?.text ?? '');
   useEffect(() => {
-    // During the coach's rage Auto waits; it goes on once the coach has explained the move.
-    if (!auto || raging) return;
+    // During the coach's rage or the horror moment Auto waits, then goes on as usual.
+    if (!auto || raging || haunting) return;
     let cancelled = false;
     const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
     (async () => {
@@ -250,7 +284,7 @@ export default function ReviewScreen() {
     return () => {
       cancelled = true;
     };
-  }, [auto, ply, total, stepText, raging]);
+  }, [auto, ply, total, stepText, raging, haunting]);
 
   if (error) return <Text style={[styles.center, { color: C.danger }]}>{error}</Text>;
   if (game && !review && scan) {
@@ -411,9 +445,9 @@ export default function ReviewScreen() {
   }
 
   // While the coach rages it says only the scream (the bubble then goes blank); the explanation follows.
-  const spoken = raging && step?.scream ? step.scream : { text: step?.text ?? '', voice: step?.voice };
+  const spoken = step?.missedMate ? { text: '', voice: undefined } : raging && step?.scream ? step.scream : { text: step?.text ?? '', voice: step?.voice };
   const explanation = raging && rageBlank === ply ? '' : spoken.text;
-  const explanationChips = raging ? [] : (step?.chips ?? []);
+  const explanationChips = raging || step?.missedMate ? [] : (step?.chips ?? []);
   const theirMove = !!step?.theirs;
   const explanation_ = step?.explain ?? null;
 
@@ -465,7 +499,8 @@ export default function ReviewScreen() {
   const moveItems = review.moves.map((m) => ({ san: m.san, classification: m.classification }));
   const keys = <ArrowKeys onLeft={() => goPly((p) => Math.max(0, p - 1))} onRight={() => goPly((p) => Math.min(review.moves.length, p + 1))} />;
   const coachBubble = (
-    <ScrollView style={wide ? styles.coachBoxWide : styles.coachBox} contentContainerStyle={{ paddingVertical: 8 }}>
+    // In the horror moment the bubble disappears (only the coach's ghostly face is left).
+    <ScrollView style={[wide ? styles.coachBoxWide : styles.coachBox, haunting && horror?.ply === ply && { opacity: 0 }]} contentContainerStyle={{ paddingVertical: 8 }}>
       <Speak voice={fastForward ? undefined : spoken.voice} text={fastForward ? '' : spoken.text} />
       <SpeechBubble
         name={coach.name}
@@ -497,7 +532,7 @@ export default function ReviewScreen() {
     <BoardFrame reserved={NAME_H * 2} inset={EVAL_BAR_WIDTH}>
       {(size) => (
         <View style={{ width: size + EVAL_BAR_WIDTH, alignSelf: 'center' }}>
-          <NameLine name={(orientation === 'w' ? names.b : names.w).toUpperCase()} fen={fens[ply]} color={orientation === 'w' ? 'b' : 'w'} />
+          <NameLine name={(orientation === 'w' ? names.b : names.w).toUpperCase()} fen={fens[ply]} color={orientation === 'w' ? 'b' : 'w'} capRef={move?.color === (orientation === 'w' ? 'b' : 'w') ? capRef : undefined} />
           <View style={{ flexDirection: 'row', alignSelf: 'center' }}>
             <EvalBar score={review.evals[ply]} height={size} flipped={orientation === 'b'} />
             <View ref={boardRef} collapsable={false}>
@@ -512,11 +547,28 @@ export default function ReviewScreen() {
               />
             </View>
           </View>
-          <NameLine name={(orientation === 'w' ? names.w : names.b).toUpperCase()} fen={fens[ply]} color={orientation} />
+          <NameLine name={(orientation === 'w' ? names.w : names.b).toUpperCase()} fen={fens[ply]} color={orientation} capRef={move?.color === orientation ? capRef : undefined} />
         </View>
       )}
     </BoardFrame>
   );
+  const horrorView =
+    move && haunting && horror?.ply === ply ? (
+      <HorrorEnding
+        board={horror.spot.board}
+        face={horror.spot.face}
+        captured={(() => {
+          const m = material(fens[ply]);
+          const pieces = m.taken[move.color];
+          return horror.cap && pieces.length ? { x: horror.cap.x, y: horror.cap.y, pieces, color: move.color, lead: m.lead[move.color], size: 14 } : null;
+        })()}
+        orientation={orientation}
+        fen={fens[ply]}
+        botColor={move.color === 'w' ? 'b' : 'w'}
+        markSquare={move.uci.slice(2, 4)}
+        who={coach.who}
+      />
+    ) : null;
   const rageView =
     move && raging && rage?.ply === ply ? (
       <MemeRage
@@ -557,6 +609,7 @@ export default function ReviewScreen() {
         </View>
         <ExplainSheet explanation={whyOpen ? explanation_ : null} coachName={coach.name} onClose={() => setWhyOpen(false)} />
         {rageView}
+        {horrorView}
       </View>
     );
   }
@@ -574,6 +627,7 @@ export default function ReviewScreen() {
       {toolbar}
       <ExplainSheet explanation={whyOpen ? explanation_ : null} coachName={coach.name} onClose={() => setWhyOpen(false)} />
       {rageView}
+      {horrorView}
     </View>
   );
 }
@@ -635,12 +689,16 @@ function summary(r: GameReview, g: SavedGame, coach: Coach): Spoken {
 }
 
 /** A player's name above/below the board, with the pieces they've taken in the shown position. */
-function NameLine({ name, fen, color }: { name: string; fen: string | undefined; color: 'w' | 'b' }) {
+function NameLine({ name, fen, color, capRef }: { name: string; fen: string | undefined; color: 'w' | 'b'; capRef?: Ref<ComponentRef<typeof View>> }) {
   const m = fen ? material(fen) : null;
   return (
     <View style={styles.nameLine}>
       <Text style={styles.playerLine} numberOfLines={1}>{name}</Text>
-      {m ? <CapturedRow pieces={m.taken[color]} color={color} lead={m.lead[color]} size={14} /> : null}
+      {m ? (
+        <View ref={capRef} collapsable={false}>
+          <CapturedRow pieces={m.taken[color]} color={color} lead={m.lead[color]} size={14} />
+        </View>
+      ) : null}
     </View>
   );
 }

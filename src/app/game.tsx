@@ -11,6 +11,7 @@ import { playSound } from '../lib/sound';
 import { useEngine, CancelledError, type Score } from '../engine/EngineProvider';
 import { chooseBotMove, getBot, trueRating } from '../engine/bots';
 import { material, type PieceType } from '../lib/material';
+import { hadMateInOne } from '../lib/mateInOne';
 import { useMyName } from '../lib/myName';
 import { classifyMove, evaluatePosition, isError, judgeMove, uciToMove, CLASS_META, LIVE_SEARCH, type PositionEval } from '../engine/analysis';
 import { coachOnOpponentMove, coachOnPlayerMove, moodFor, type CoachFeedback } from '../engine/coach';
@@ -53,17 +54,6 @@ type GameParams = { mode?: Mode; bot?: string; color?: 'w' | 'b' | 'r'; tc?: str
  * The router reuses this screen when only its params change (e.g. Rematch, or a deep link while a game
  * is open). Keying on the params guarantees a brand-new game with fresh state and a fresh clock.
  */
-/** The side to move in `fen` had a checkmate in one. */
-function missedMateInOne(fen: string): boolean {
-  const c = new Chess(fen);
-  return c.moves({ verbose: true }).some((m) => {
-    c.move(m);
-    const mate = c.isCheckmate();
-    c.undo();
-    return mate;
-  });
-}
-
 export default function GameScreen() {
   const p = useLocalSearchParams<GameParams>();
   return <GameScreenInner key={[p.mode, p.bot, p.color, p.tc, p.k, p.coach].join('|')} />;
@@ -425,7 +415,7 @@ function GameScreenInner() {
 
       // Meme moments: you had a checkmate in one and played something else (bot and coach games).
       // The horror moment then replaces the coach's blunder rage, so the two never come together.
-      const haunted = (mode === 'bot' || mode === 'coach') && memes && !over.current && missedMateInOne(fenBefore);
+      const haunted = (mode === 'bot' || mode === 'coach') && memes && !over.current && hadMateInOne(fenBefore);
       if (haunted) {
         setThinking(true);
         await showHorror(mv.to);
@@ -479,11 +469,20 @@ function GameScreenInner() {
             await showRage(mv.to);
             if (!alive.current) return;
           }
-          say({ text: fb.text, voice: fb.voice, chips: fb.chips }, moodFor(classification), { cls: classification, arrow: fb.arrow, explain });
-          if (fb.suggestRetry && !chess.isGameOver()) {
-            setThinking(false);
-            setAwaiting(true);
-            return;
+          if (haunted) {
+            // After the horror moment the coach says nothing about the move; the game just goes on.
+            explaining.current = false;
+            setCoachText('');
+            setCoachChips([]);
+            setBubbleClass(null);
+            setBubbleExplain(null);
+          } else {
+            say({ text: fb.text, voice: fb.voice, chips: fb.chips }, moodFor(classification), { cls: classification, arrow: fb.arrow, explain });
+            if (fb.suggestRetry && !chess.isGameOver()) {
+              setThinking(false);
+              setAwaiting(true);
+              return;
+            }
           }
         } catch (e) {
           if (e instanceof CancelledError) return;

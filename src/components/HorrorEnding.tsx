@@ -21,8 +21,8 @@ const FILES = 'abcdefgh';
 type Box = { x: number; y: number; size: number };
 
 /**
- * The horror ending (Meme moments), when you had a checkmate in one against a bot and played
- * something else. Drawn to match the meme clip's dark frame: the lights cut out at once and the
+ * The horror moment (Meme moments), when you had a checkmate in one and played something else
+ * (against a bot, in a coach game, or on that move in game review). Drawn to match the meme clip's dark frame: the lights cut out at once and the
  * screen is black. Only the bright things still show, glowing dusty pink: the bot's pieces (on the
  * board and in your row of captured pieces) and a cross on the square your piece went to. Your
  * own pieces, the light squares and the coordinates are barely visible, and the bot's picture is
@@ -42,7 +42,7 @@ export function HorrorEnding({
   board: Box;
   face: Box | null;
   /** Your row of captured pieces (the bot's pieces you took), if you have taken any. */
-  captured: { x: number; y: number; pieces: PieceType[]; color: 'w' | 'b'; lead: number } | null;
+  captured: { x: number; y: number; pieces: PieceType[]; color: 'w' | 'b'; lead: number; size?: number } | null;
   orientation: 'w' | 'b';
   fen: string;
   botColor: 'w' | 'b';
@@ -92,7 +92,7 @@ export function HorrorEnding({
       {face && ghost && <Image source={ghost} style={{ position: 'absolute', left: face.x, top: face.y, width: face.size, height: face.size, opacity: 0.18 }} resizeMode="contain" />}
       {captured && (
         <View style={{ position: 'absolute', left: captured.x, top: captured.y }}>
-          <CapturedRow pieces={captured.pieces} color={captured.color} lead={captured.lead} pink />
+          <CapturedRow pieces={captured.pieces} color={captured.color} lead={captured.lead} size={captured.size} pink />
         </View>
       )}
       <View style={{ position: 'absolute', left: mark.x - disc / 2, top: mark.y - disc / 2, width: disc, height: disc, borderRadius: disc / 2, backgroundColor: DISC, alignItems: 'center', justifyContent: 'center' }}>
