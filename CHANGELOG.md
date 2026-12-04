@@ -91,6 +91,8 @@ before that is written down here from the work log, because no copies of the old
   the top of the Me tab. Theme and board, language and sound, your coach (with the coach
   switches), board and games, bots and online, reset and credits. The Me tab now only shows
   you: profile, Lichess and chess.com, rating, stats, bots defeated and your games.
+- Home: no more empty space in the daily puzzle card. The card is a bit wider so the board is
+  bigger, with the puzzle's theme and rating right under it and SOLVE level with CONTINUE.
 
 ## 30 November 2026
 - **Bot pictures** and **Bot chat** switches in Me → settings. Turn off the bots' portraits (a letter

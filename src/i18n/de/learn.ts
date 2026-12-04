@@ -47,6 +47,7 @@ const de: Record<string, string> = {
   'White to move': 'Weiß am Zug',
   'Black to move': 'Schwarz am Zug',
   'SOLVE →': 'LÖSEN →',
+  'RATED {r}': 'WERTUNG {r}',
   'SOLVED ✓': 'GELÖST ✓',
 };
 

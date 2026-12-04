@@ -116,10 +116,10 @@ export default function Home() {
         {head}
       </Rise>
       <Rise index={1} style={styles.cards}>
-        <View style={{ flex: 1 }}>
+        <View style={{ flex: 0.85 }}>
           <LearnCard />
         </View>
-        <View style={{ flex: 1 }}>
+        <View style={{ flex: 1.15 }}>
           <PuzzleCard stats={stats} />
         </View>
       </Rise>
@@ -185,7 +185,7 @@ function LearnCard({ wide }: { wide?: boolean }) {
   return (
     <PressSlab onPress={openPath} outerStyle={{ flex: 1 }} style={styles.card}>
       <Text style={styles.cardLabel}>{t('LEARNING PATH')}</Text>
-      <Text style={styles.cardUnit} numberOfLines={1}>
+      <Text style={styles.cardUnit} numberOfLines={2}>
         {t('UNIT {n}', { n: unitIndex + 1 })} · {tx(unit.title).toUpperCase()}
       </Text>
       <Text style={[styles.cardTitle, wide && { fontSize: 24, lineHeight: 28 }]} numberOfLines={2}>
@@ -227,20 +227,24 @@ function PuzzleCard({ stats, wide }: { stats: PuzzleStats; wide?: boolean }) {
   const solved = !!daily && stats.seen.includes(daily.id);
   const toMove = daily ? new Chess(daily.fen).turn() : 'w';
   // On a phone the label sits right under the board, inside the same space.
-  const size = Math.floor(Math.max(0, Math.min(box.w, box.h - (wide ? 0 : 30))) / 8) * 8;
+  // On a phone the text and the SOLVE button sit right under the board, all centred in the card.
+  const size = Math.floor(Math.max(0, Math.min(box.w, box.h - (wide ? 0 : 60))) / 8) * 8;
   // "Mate in 2 · White": the puzzle's main theme and who moves.
   const mate = daily?.themes.find((x) => /^mateIn\d$/.test(x));
   const theme = mate ?? daily?.themes.map(themeLabel).find((x) => x);
   const side = toMove === 'w' ? t('White') : t('Black');
   const line = (
-    <Text style={[styles.puzzleLine, wide && { fontSize: 22, textAlign: 'left' }]} numberOfLines={1}>
-      {theme ? `${mate ? themeLabel(mate) : theme} · ${side}` : toMove === 'w' ? t('White to move') : t('Black to move')}
-    </Text>
+    <View style={{ gap: 3, alignItems: wide ? 'flex-start' : 'center' }}>
+      <Text style={[styles.puzzleLine, wide && { fontSize: 22, textAlign: 'left' }]} numberOfLines={1}>
+        {theme ? `${mate ? themeLabel(mate) : theme} · ${side}` : toMove === 'w' ? t('White to move') : t('Black to move')}
+      </Text>
+      {daily && <Text style={styles.cardLabel}>{t('RATED {r}', { r: daily.rating })}</Text>}
+    </View>
   );
   return (
-    <PressSlab onPress={go.daily} outerStyle={{ flex: 1 }} style={[styles.card, wide && { flexDirection: 'row', gap: 20 }]}>
+    <PressSlab onPress={go.daily} outerStyle={{ flex: 1 }} style={[styles.card, !wide && { paddingHorizontal: 8 }, wide && { flexDirection: 'row', gap: 20 }]}>
       {!wide && <Text style={styles.cardLabel}>{t('DAILY PUZZLE')}</Text>}
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: wide ? 'center' : 'flex-start', gap: 8, paddingTop: wide ? 0 : 4 }} onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 10 }} onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
         {daily && size > 0 ? (
           <MiniBoard fen={daily.fen} size={size} flip={toMove === 'b'} />
         ) : (
@@ -248,13 +252,20 @@ function PuzzleCard({ stats, wide }: { stats: PuzzleStats; wide?: boolean }) {
         )}
         {!wide && line}
       </View>
-      <View style={wide ? { flex: 1, gap: 8 } : { gap: 6 }}>
-        {wide && <Text style={styles.cardLabel}>{t('DAILY PUZZLE')}</Text>}
-        {wide && line}
-        <View style={[styles.cardBtn, { marginTop: wide ? 'auto' : 0 }]}>
+      {!wide && (
+        <View style={styles.cardBtn}>
           <Text style={styles.cardBtnText}>{solved ? t('SOLVED ✓') : t('SOLVE →')}</Text>
         </View>
-      </View>
+      )}
+      {wide && (
+        <View style={{ flex: 1, gap: 8 }}>
+          <Text style={styles.cardLabel}>{t('DAILY PUZZLE')}</Text>
+          {line}
+          <View style={[styles.cardBtn, { marginTop: 'auto' }]}>
+            <Text style={styles.cardBtnText}>{solved ? t('SOLVED ✓') : t('SOLVE →')}</Text>
+          </View>
+        </View>
+      )}
     </PressSlab>
   );
 }
@@ -300,8 +311,8 @@ const styles = themed(() =>
     cardUnit: { fontFamily: 'mono', fontSize: 10, letterSpacing: 0.6 },
     cardTitle: { fontSize: 18, lineHeight: 21, fontWeight: '700' },
     nodes: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 4 },
-    node: { flexBasis: '28%', flexGrow: 1, height: 38, borderWidth: B.w, borderColor: C.border, alignItems: 'center', justifyContent: 'center' },
-    nodeGlyph: { fontSize: 18, lineHeight: 22 },
+    node: { flexBasis: '28%', flexGrow: 1, height: 46, borderWidth: B.w, borderColor: C.border, alignItems: 'center', justifyContent: 'center' },
+    nodeGlyph: { fontSize: 21, lineHeight: 25 },
     bar: { height: 10, borderWidth: B.w, borderColor: C.border, marginTop: 4, flexDirection: 'row' },
     barFill: { backgroundColor: C.accent },
     cardBtn: { marginTop: 'auto', borderWidth: B.w, borderColor: C.border, paddingVertical: 8, alignItems: 'center' },
