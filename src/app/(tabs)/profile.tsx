@@ -3,6 +3,7 @@ import { Pressable } from '../../components/Press';
 import { router, useFocusEffect } from 'expo-router';
 import { BOTS, getBot } from '../../engine/bots';
 import { store, useStored, useSettings, type Settings } from '../../lib/storage';
+import { syncAppIcon } from '../../lib/appIcon';
 import { APP_THEMES, B, BOARD_THEMES, C, F, appTheme, setAppTheme, themed, type AppTheme } from '../../lib/theme';
 import { Label, PressSlab, Rise, Slab, Text } from '../../components/ui';
 import { Portrait, isWho } from '../../components/Portrait';
@@ -44,6 +45,7 @@ export default function Profile() {
     // Each theme comes with its board (you can still pick another board afterwards).
     set({ boardTheme: APP_THEMES[theme].board });
     setAppTheme(theme);
+    syncAppIcon(theme);
     // The redraw starts the app's screens afresh: come back here.
     setTimeout(() => router.navigate('/profile'), 0);
   };

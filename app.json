@@ -53,6 +53,43 @@
           "photosPermission": "MonoMate uses a photo you choose as your profile picture.",
           "cameraPermission": "MonoMate lets you take a photo for your profile picture."
         }
+      ],
+      [
+        "expo-alternate-app-icons",
+        [
+          {
+            "name": "Black",
+            "ios": "./assets/app-icons/Black.png",
+            "android": {
+              "foregroundImage": "./assets/app-icons/Black-foreground.png",
+              "backgroundColor": "#161616"
+            }
+          },
+          {
+            "name": "Green",
+            "ios": "./assets/app-icons/Green.png",
+            "android": {
+              "foregroundImage": "./assets/app-icons/Green-foreground.png",
+              "backgroundColor": "#302E2B"
+            }
+          },
+          {
+            "name": "Wood",
+            "ios": "./assets/app-icons/Wood.png",
+            "android": {
+              "foregroundImage": "./assets/app-icons/Wood-foreground.png",
+              "backgroundColor": "#E7DAC1"
+            }
+          },
+          {
+            "name": "Ocean",
+            "ios": "./assets/app-icons/Ocean.png",
+            "android": {
+              "foregroundImage": "./assets/app-icons/Ocean-foreground.png",
+              "backgroundColor": "#0F1B2A"
+            }
+          }
+        ]
       ]
     ],
     "scheme": [

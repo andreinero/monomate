@@ -66,6 +66,10 @@ before that is written down here from the work log, because no copies of the old
   green-and-cream board and yellow move highlights, like the big chess sites), **Wood** (cream
   and brown) and **Ocean** (navy and blue). Each theme comes with its board (new Green board);
   you can still pick another board. In German too.
+- **The app icon follows the theme** on iPhone and Android: the classic icon for Light, and the
+  same pawn tile in each theme's colours for Black, Green, Wood and Ocean (iPhone shows a short
+  "icon changed" note). Made by scripts/make-icons.swift; switched with expo-alternate-app-icons.
+- Fixed on iPhone: in the dark themes the status bar (clock, battery) was black on black.
 
 ## 30 November 2026
 - **Bot pictures** and **Bot chat** switches in Me → settings. Turn off the bots' portraits (a letter

@@ -10,7 +10,8 @@ import { SpaceMono_400Regular, SpaceMono_700Bold } from '@expo-google-fonts/spac
 import { EngineProvider } from '../engine/EngineProvider';
 import { ChallengePopup } from '../components/ChallengePopup';
 import { preloadSounds } from '../lib/sound';
-import { C, isDark, subscribeTheme, themeVersion } from '../lib/theme';
+import { C, appTheme, isDark, subscribeTheme, themeVersion } from '../lib/theme';
+import { syncAppIcon } from '../lib/appIcon';
 import { langVersion, subscribeLang, t } from '../lib/i18n';
 import { headerTitleStyle, HeaderRule } from '../components/chrome';
 import { useSettings } from '../lib/storage';
@@ -35,6 +36,10 @@ export default function RootLayout() {
 
   // Roast mode is read by the coach-line pickers everywhere (games, review).
   const settings = useSettings();
+  // The home-screen icon matches the saved theme (e.g. after an update, for someone already on a coloured theme).
+  useEffect(() => {
+    syncAppIcon(appTheme());
+  }, []);
   useEffect(() => setRoastMode(!!settings.roastMode), [settings.roastMode]);
   useEffect(() => setHapticsEnabled(settings.haptics !== false), [settings.haptics]);
 
@@ -60,6 +65,8 @@ export default function RootLayout() {
               headerTintColor: C.ink,
               headerTitleStyle: headerTitleStyle(),
               contentStyle: { backgroundColor: C.bg },
+              // On iPhone the navigation screens set the status bar, so dark themes need light status-bar text here too.
+              statusBarStyle: isDark() ? 'light' : 'dark',
               headerBackButtonDisplayMode: 'minimal',
             }}
           >
