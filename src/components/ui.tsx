@@ -22,7 +22,7 @@ import { formatScore, winPct, CLASS_META, type Classification } from '../engine/
 import { formatClock } from '../lib/clock';
 import type { Score } from '../engine/EngineProvider';
 import { Portrait, type Mood, type Who } from './Portrait';
-import { PieceIcon } from './PieceIcon';
+import { PieceIcon, PinkPieceIcon } from './PieceIcon';
 import { PIECE_ORDER, type PieceType } from '../lib/material';
 import { ProfilePicture, type MyPicture } from './UserAvatar';
 import { t } from '../lib/i18n';
@@ -572,6 +572,7 @@ export function PlayerTag({
   flair,
   flag,
   captured,
+  capturedRef,
 }: {
   avatar?: string;
   name: string;
@@ -594,6 +595,8 @@ export function PlayerTag({
   flag?: string;
   /** Pieces this player has captured, and their material lead (shown under the name). */
   captured?: { pieces: PieceType[]; color: 'w' | 'b'; lead: number };
+  /** Lets the screen find the captured-pieces row (the horror ending redraws it). */
+  capturedRef?: React.Ref<React.ComponentRef<typeof View>>;
 }) {
   return (
     <View style={styles.playerTag}>
@@ -608,7 +611,11 @@ export function PlayerTag({
           {sub ? <Text style={styles.playerSub} numberOfLines={1}>{sub}</Text> : null}
           {active ? <View style={styles.activeMark} /> : null}
         </View>
-        {captured && (captured.pieces.length > 0 || captured.lead > 0) ? <CapturedRow {...captured} /> : null}
+        {captured && (captured.pieces.length > 0 || captured.lead > 0) ? (
+          <View ref={capturedRef} collapsable={false}>
+            <CapturedRow {...captured} />
+          </View>
+        ) : null}
       </View>
       {right ? <Text style={styles.tagRight} numberOfLines={1}>{right}</Text> : null}
       {clock ? <ClockFace {...clock} /> : null}
@@ -617,11 +624,11 @@ export function PlayerTag({
 }
 
 /** The pieces a player has taken (same kinds overlap, like a little stack), then "+3" if ahead. */
-export function CapturedRow({ pieces, color, lead, size = 15 }: { pieces: PieceType[]; color: 'w' | 'b'; lead: number; size?: number }) {
+export function CapturedRow({ pieces, color, lead, size = 15, pink }: { pieces: PieceType[]; color: 'w' | 'b'; lead: number; size?: number; pink?: boolean }) {
   // `color` is the capturing player; the pieces drawn are the opponent's.
   const them = color === 'w' ? 'b' : 'w';
   // Black pieces would vanish on the black theme's page: sit them on a light-grey strip.
-  const backing = appTheme() === 'black' && them === 'b' && pieces.length > 0 ? { backgroundColor: '#C7C7C7', paddingHorizontal: 3 } : null;
+  const backing = !pink && appTheme() === 'black' && them === 'b' && pieces.length > 0 ? { backgroundColor: '#C7C7C7', paddingHorizontal: 3 } : null;
   return (
     <View style={[styles.capRow, backing]}>
       {PIECE_ORDER.map((kind) => {
@@ -631,13 +638,13 @@ export function CapturedRow({ pieces, color, lead, size = 15 }: { pieces: PieceT
           <View key={kind} style={{ flexDirection: 'row', marginRight: 3 }}>
             {Array.from({ length: n }, (_, i) => (
               <View key={i} style={{ marginLeft: i ? -size * 0.55 : 0 }}>
-                <PieceIcon code={them + kind} size={size} />
+                {pink ? <PinkPieceIcon type={kind} size={size} /> : <PieceIcon code={them + kind} size={size} />}
               </View>
             ))}
           </View>
         );
       })}
-      {lead > 0 ? <Text style={styles.capLead}>+{lead}</Text> : null}
+      {lead > 0 ? <Text style={[styles.capLead, pink && { color: '#3A363A' }]}>+{lead}</Text> : null}
     </View>
   );
 }

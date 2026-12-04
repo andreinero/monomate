@@ -1,83 +1,108 @@
 import React from 'react';
 import { Image, StyleSheet, View } from 'react-native';
-import { SvgXml } from 'react-native-svg';
+import { Chess } from 'chess.js';
 import { GHOSTS } from '../assets/ghostPortraits';
-import { PIECE_SVG } from '../assets/pieces';
+import type { PieceType } from '../lib/material';
 import type { Who } from './Portrait';
 import { FullScreen, squareCenter } from './MemeRage';
-import { BOARD_THEMES } from '../lib/theme';
-import { useSettings } from '../lib/storage';
-import { Text } from './ui';
+import { PieceIcon, PinkPieceIcon } from './PieceIcon';
+import { CapturedRow, Text } from './ui';
 
-const PINK = '#DDA8DA';
-/** The king you didn't mate, solid dusty pink with its black lines (the white king's drawing, recoloured). */
-const PINK_KING = PIECE_SVG.wk.replace(/fill="#fff"/g, `fill="${PINK}"`);
-/** The same shape drawn fat in pale pink behind it: the thin light edge around the pink king. */
-const KING_EDGE = PIECE_SVG.wk.replace(/fill="#fff"/g, 'fill="#F3DDF1"').replace(/stroke="#000"/g, 'stroke="#F3DDF1"').replace(/stroke-width="1.5"/, 'stroke-width="4"');
-
-/** How long the lights stay out (like the meme clip), then the result screen opens. */
+/** How long the lights stay out (like the meme clip); then the game goes on. */
 export const HORROR_MS = 10000;
+
+// Colours measured from the meme clip's dark frame.
+const GLOW = '#DDB2D3'; // the cross (the bot's pieces are a dusty pink too, see PinkPieceIcon)
+const LIGHT_SQ = '#0E0B0F'; // light squares: barely there, a little purple
+const LABEL = '#413C40'; // board coordinates
+const DISC = '#0E090D'; // the disc behind the cross
+const FILES = 'abcdefgh';
 
 type Box = { x: number; y: number; size: number };
 
 /**
  * The horror ending (Meme moments), when you had a checkmate in one against a bot and played
- * something else — like the meme clip: the lights go out at once and the whole screen stays where
- * it is, almost black. Only a few things still show: the bot's picture, now a warped ghost with
- * staring eyes (scripts/make-ghost-portraits.py); the king you didn't mate, solid pink; and a
- * pink cross on the square your piece went to. No words. Covers the whole screen; `board` and `face` are where the board and the
- * bot's picture are (window coordinates).
+ * something else. Drawn to match the meme clip's dark frame: the lights cut out at once and the
+ * screen is black. Only the bright things still show, glowing dusty pink: the bot's pieces (on the
+ * board and in your row of captured pieces) and a cross on the square your piece went to. Your
+ * own pieces, the light squares and the coordinates are barely visible, and the bot's picture is
+ * a dim, warped ghost (scripts/make-ghost-portraits.py). No words, nothing moves.
+ * Covers the whole screen; `board`, `face` and `captured` are where those sit (window coordinates).
  */
 export function HorrorEnding({
   board,
   face,
+  captured,
   orientation,
-  kingSquare,
+  fen,
+  botColor,
   markSquare,
   who,
 }: {
   board: Box;
   face: Box | null;
+  /** Your row of captured pieces (the bot's pieces you took), if you have taken any. */
+  captured: { x: number; y: number; pieces: PieceType[]; color: 'w' | 'b'; lead: number } | null;
   orientation: 'w' | 'b';
-  kingSquare: string;
-  /** The square your piece went to: it gets the pink cross. */
+  fen: string;
+  botColor: 'w' | 'b';
+  /** The square your piece went to: it gets the cross. */
   markSquare: string;
   who?: Who;
 }) {
-  const settings = useSettings();
-  const theme = BOARD_THEMES[settings.boardTheme as keyof typeof BOARD_THEMES] ?? BOARD_THEMES.mono;
   const sq = board.size / 8;
-  const c = squareCenter(kingSquare, board.size, orientation);
-  const light = (Math.floor(c.x / sq) + Math.floor(c.y / sq)) % 2 === 0;
-  const king = { x: board.x + c.x, y: board.y + c.y };
   const mc = squareCenter(markSquare, board.size, orientation);
   // The cross sits on the top-right corner of that square, on a dark disc.
   const mark = { x: board.x + mc.x + sq / 2, y: board.y + mc.y - sq / 2 };
   const disc = sq * 0.46;
   const ghost = who && who in GHOSTS ? GHOSTS[who as keyof typeof GHOSTS] : null;
+  const rows = new Chess(fen).board();
+
+  const cells = [];
+  for (let row = 0; row < 8; row++) {
+    for (let col = 0; col < 8; col++) {
+      // rows[0] is rank 8; from Black's side the board is turned around.
+      const r = orientation === 'w' ? row : 7 - row;
+      const f = orientation === 'w' ? col : 7 - col;
+      const piece = rows[r][f];
+      const light = (row + col) % 2 === 0;
+      cells.push(
+        <View key={row * 8 + col} style={{ position: 'absolute', left: col * sq, top: row * sq, width: sq, height: sq, backgroundColor: light ? LIGHT_SQ : '#000000' }}>
+          {col === 0 && <Text style={[styles.rank, { fontSize: sq * 0.19 }]}>{8 - r}</Text>}
+          {row === 7 && <Text style={[styles.file, { fontSize: sq * 0.19 }]}>{FILES[f]}</Text>}
+          {piece &&
+            (piece.color === botColor ? (
+              <PinkPieceIcon type={piece.type} size={sq} />
+            ) : (
+              // Your pieces: just a faint outline in the dark.
+              <View style={{ opacity: 0.12 }}>
+                <PieceIcon code={'b' + piece.type} size={sq} />
+              </View>
+            ))}
+        </View>,
+      );
+    }
+  }
 
   return (
     <FullScreen>
-      {/* The king's square without the red "check" tint (the clip has none), before the lights go out. */}
-      <View style={{ position: 'absolute', left: king.x - sq / 2, top: king.y - sq / 2, width: sq, height: sq, backgroundColor: light ? theme.light : theme.dark }} />
-      {/* The lights go out: everything is still there, just barely visible. */}
-      <View style={[StyleSheet.absoluteFill, { backgroundColor: '#000000', opacity: 0.93 }]} />
-      {/* The bot's picture, turned into a warped ghost floating in the dark (no frame). */}
-      {face && ghost && <Image source={ghost} style={{ position: 'absolute', left: face.x, top: face.y, width: face.size, height: face.size, opacity: 0.4 }} resizeMode="contain" />}
-      {/* The king you didn't mate, in pink. */}
-      <View style={{ position: 'absolute', left: king.x - sq / 2, top: king.y - sq / 2, width: sq, height: sq }}>
-        {/* Both layers positioned the same way, so the pink one is reliably drawn on top. */}
-        <View style={StyleSheet.absoluteFill}>
-          <SvgXml xml={KING_EDGE} width={sq} height={sq} />
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: '#000000' }]} />
+      <View style={{ position: 'absolute', left: board.x, top: board.y, width: board.size, height: board.size }}>{cells}</View>
+      {/* The bot's picture, turned into a dim, warped ghost (no frame). */}
+      {face && ghost && <Image source={ghost} style={{ position: 'absolute', left: face.x, top: face.y, width: face.size, height: face.size, opacity: 0.18 }} resizeMode="contain" />}
+      {captured && (
+        <View style={{ position: 'absolute', left: captured.x, top: captured.y }}>
+          <CapturedRow pieces={captured.pieces} color={captured.color} lead={captured.lead} pink />
         </View>
-        <View style={StyleSheet.absoluteFill}>
-          <SvgXml xml={PINK_KING} width={sq} height={sq} />
-        </View>
-      </View>
-      {/* A pink cross on the square your piece went to. */}
-      <View style={{ position: 'absolute', left: mark.x - disc / 2, top: mark.y - disc / 2, width: disc, height: disc, borderRadius: disc / 2, backgroundColor: '#0A0A0A', alignItems: 'center', justifyContent: 'center' }}>
-        <Text style={{ color: PINK, fontSize: disc * 0.72, lineHeight: disc, fontWeight: '900', textAlign: 'center' }}>✕</Text>
+      )}
+      <View style={{ position: 'absolute', left: mark.x - disc / 2, top: mark.y - disc / 2, width: disc, height: disc, borderRadius: disc / 2, backgroundColor: DISC, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ color: GLOW, fontSize: disc * 0.72, lineHeight: disc, fontWeight: '900', textAlign: 'center' }}>✕</Text>
       </View>
     </FullScreen>
   );
 }
+
+const styles = StyleSheet.create({
+  rank: { position: 'absolute', left: 3, top: 1, fontFamily: 'mono', fontWeight: '700', color: LABEL },
+  file: { position: 'absolute', right: 3, bottom: 0, fontFamily: 'mono', fontWeight: '700', color: LABEL },
+});

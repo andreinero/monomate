@@ -30,6 +30,10 @@ before that is written down here from the work log, because no copies of the old
   staring eyes, the king you didn't mate is solid pink, and a pink cross marks the square your piece
   went to. No words, just 10 seconds of new eerie music; then the lights come back and the game
   goes on. Winning shows the normal win animation again. The bots' creepy "haunt" lines are gone.
+- Horror moment matched to the clip's dark frame, colour by colour: a pure black screen where only
+  the bot's pieces glow dusty pink (all of them, also in your row of captured pieces), your own
+  pieces are faint outlines, the light squares and coordinates are barely there, the bot's ghost is
+  very dim, and the cross is pink too.
 
 ## 30 November 2026
 - **Bot pictures** and **Bot chat** switches in Me → settings. Turn off the bots' portraits (a letter

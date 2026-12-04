@@ -24,9 +24,9 @@ export function squareCenter(square: string, size: number, orientation: 'w' | 'b
 type Box = { x: number; y: number; size: number };
 /** Where the board and the coach's portrait are on the screen (window coordinates). */
 export type RageSpot = { board: Box; face: Box | null };
-type Measurable = React.ComponentRef<typeof View> | null;
+export type Measurable = React.ComponentRef<typeof View> | null;
 
-function measure(v: Measurable): Promise<{ x: number; y: number; w: number } | null> {
+export function measure(v: Measurable): Promise<{ x: number; y: number; w: number } | null> {
   return new Promise((resolve) => {
     if (!v) return resolve(null);
     try {

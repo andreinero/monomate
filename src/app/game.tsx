@@ -10,7 +10,7 @@ import { ArrowKeys, BoardFrame, Btn, Chips, EVAL_BAR_WIDTH, EvalBar, IconBtn, Mo
 import { playSound } from '../lib/sound';
 import { useEngine, CancelledError, type Score } from '../engine/EngineProvider';
 import { chooseBotMove, getBot, trueRating } from '../engine/bots';
-import { material } from '../lib/material';
+import { material, type PieceType } from '../lib/material';
 import { useMyName } from '../lib/myName';
 import { classifyMove, evaluatePosition, isError, judgeMove, uciToMove, CLASS_META, LIVE_SEARCH, type PositionEval } from '../engine/analysis';
 import { coachOnOpponentMove, coachOnPlayerMove, moodFor, type CoachFeedback } from '../engine/coach';
@@ -19,7 +19,7 @@ import { isWho, type Mood } from '../components/Portrait';
 import { hush, isSpeaking, playVoice, setVoiceEnabled, waitForVoice } from '../lib/voice';
 import { botFace, botReaction, botSays } from '../engine/botTalk';
 import { WinShine } from '../components/WinShine';
-import { MemeRage, measureRage, type RageSpot } from '../components/MemeRage';
+import { MemeRage, measure, measureRage, type RageSpot } from '../components/MemeRage';
 import { HORROR_MS, HorrorEnding } from '../components/HorrorEnding';
 import { bookDepth, openingName } from '../engine/openings';
 import { newId, store, useSettings, useStored, type SavedGame } from '../lib/storage';
@@ -114,7 +114,14 @@ function GameScreenInner() {
   /** The lightning hit: the blown-up piece stays hidden until the rage is over. */
   const [rageHit, setRageHit] = useState(false);
   const rageDone = useRef<(() => void) | null>(null);
-  const [horror, setHorror] = useState<{ spot: RageSpot; kingSquare: string; markSquare: string } | null>(null);
+  const [horror, setHorror] = useState<{
+    spot: RageSpot;
+    fen: string;
+    markSquare: string;
+    captured: { x: number; y: number; pieces: PieceType[]; color: 'w' | 'b'; lead: number } | null;
+  } | null>(null);
+  /** Your row of captured pieces (the horror ending redraws it, glowing). */
+  const capRef = useRef<React.ComponentRef<typeof View>>(null);
   const boardRef = useRef<React.ComponentRef<typeof View>>(null);
   const faceRef = useRef<React.ComponentRef<typeof View>>(null);
   const botFaceRef = useRef<React.ComponentRef<typeof View>>(null);
@@ -141,17 +148,15 @@ function GameScreenInner() {
    */
   const showHorror = useCallback(
     async (played: string) => {
-      const kingSquare = chess
-        .board()
-        .flat()
-        .find((p) => p?.type === 'k' && p.color !== playerColor)?.square;
-      if (!kingSquare) return;
       // Let your piece land first: the lights go out with its clack.
       await new Promise((resolve) => setTimeout(resolve, 240));
-      const spot = await measureRage(boardRef.current, botFaceRef.current);
+      const fen = chess.fen();
+      const [spot, cap] = await Promise.all([measureRage(boardRef.current, botFaceRef.current), measure(capRef.current)]);
       if (!spot || !alive.current) return;
+      const m = material(fen);
+      const captured = cap && m.taken[playerColor].length ? { x: cap.x, y: cap.y, pieces: m.taken[playerColor], color: playerColor, lead: m.lead[playerColor] } : null;
       playSound('horror');
-      setHorror({ spot, kingSquare, markSquare: played });
+      setHorror({ spot, fen, markSquare: played, captured });
       await new Promise((resolve) => setTimeout(resolve, HORROR_MS));
       if (alive.current) setHorror(null);
     },
@@ -670,6 +675,7 @@ function GameScreenInner() {
         right={right}
         clock={clockFor(color)}
         captured={capOf(color)}
+        capturedRef={capRef}
       />
     ) : (
       <PlayerTag name={bot.name} who={botWho} mood={botMood} sub={`${bot.rating}${thinking && chess.turn() === color ? ` · ${t('THINKING')}` : ''}`} active={!result && chess.turn() === color} right={right} clock={clockFor(color)} captured={capOf(color)} />
@@ -832,8 +838,10 @@ function GameScreenInner() {
         <HorrorEnding
           board={horror.spot.board}
           face={horror.spot.face}
+          captured={horror.captured}
           orientation={orientation}
-          kingSquare={horror.kingSquare}
+          fen={horror.fen}
+          botColor={playerColor === 'w' ? 'b' : 'w'}
           markSquare={horror.markSquare}
           who={botWho}
         />
