@@ -1,17 +1,19 @@
 import React from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
-import { PORTRAITS } from '../assets/portraits';
+import { GHOSTS } from '../assets/ghostPortraits';
 import { PIECE_SVG } from '../assets/pieces';
 import type { Who } from './Portrait';
-import { FullScreen, eyesOf, squareCenter } from './MemeRage';
-import { B, BOARD_THEMES } from '../lib/theme';
+import { FullScreen, squareCenter } from './MemeRage';
+import { BOARD_THEMES } from '../lib/theme';
 import { useSettings } from '../lib/storage';
 import { Text } from './ui';
 
-const PINK = '#F4A6F0';
-/** The beaten king, drawn in pale pink (the white king's drawing, recoloured). */
-const PINK_KING = PIECE_SVG.wk.replace(/fill="#fff"/g, 'fill="#FFE3FC"').replace(/stroke="#000"/g, 'stroke="#E58BDF"');
+const PINK = '#DDA8DA';
+/** The king you didn't mate, solid dusty pink with its black lines (the white king's drawing, recoloured). */
+const PINK_KING = PIECE_SVG.wk.replace(/fill="#fff"/g, `fill="${PINK}"`);
+/** The same shape drawn fat in pale pink behind it: the thin light edge around the pink king. */
+const KING_EDGE = PIECE_SVG.wk.replace(/fill="#fff"/g, 'fill="#F3DDF1"').replace(/stroke="#000"/g, 'stroke="#F3DDF1"').replace(/stroke-width="1.5"/, 'stroke-width="4"');
 
 /** How long the lights stay out (like the meme clip), then the result screen opens. */
 export const HORROR_MS = 10000;
@@ -19,10 +21,11 @@ export const HORROR_MS = 10000;
 type Box = { x: number; y: number; size: number };
 
 /**
- * The horror ending (Meme moments), after you checkmate a bot — like the meme clip: the lights go
- * out at once and the whole screen stays where it is, almost black. Only a few things still show:
- * the bot's picture, now a dim ghost with pale glowing eyes, and its beaten king, glowing pink with
- * a pink cross. No words. Covers the whole screen; `board` and `face` are where the board and the
+ * The horror ending (Meme moments), when you had a checkmate in one against a bot and played
+ * something else — like the meme clip: the lights go out at once and the whole screen stays where
+ * it is, almost black. Only a few things still show: the bot's picture, now a warped ghost with
+ * staring eyes (scripts/make-ghost-portraits.py); the king you didn't mate, solid pink; and a
+ * pink cross on the square your piece went to. No words. Covers the whole screen; `board` and `face` are where the board and the
  * bot's picture are (window coordinates).
  */
 export function HorrorEnding({
@@ -30,12 +33,15 @@ export function HorrorEnding({
   face,
   orientation,
   kingSquare,
+  markSquare,
   who,
 }: {
   board: Box;
   face: Box | null;
   orientation: 'w' | 'b';
   kingSquare: string;
+  /** The square your piece went to: it gets the pink cross. */
+  markSquare: string;
   who?: Who;
 }) {
   const settings = useSettings();
@@ -44,11 +50,11 @@ export function HorrorEnding({
   const c = squareCenter(kingSquare, board.size, orientation);
   const light = (Math.floor(c.x / sq) + Math.floor(c.y / sq)) % 2 === 0;
   const king = { x: board.x + c.x, y: board.y + c.y };
-  const eyes = eyesOf(who);
-  const inner = face ? face.size - 2 * B.w : 0;
-  const dot = (x: number, y: number, d: number, color: string, opacity: number, key: string) => (
-    <View key={key} style={{ position: 'absolute', left: x - d / 2, top: y - d / 2, width: d, height: d, borderRadius: d / 2, backgroundColor: color, opacity }} />
-  );
+  const mc = squareCenter(markSquare, board.size, orientation);
+  // The cross sits on the top-right corner of that square, on a dark disc.
+  const mark = { x: board.x + mc.x + sq / 2, y: board.y + mc.y - sq / 2 };
+  const disc = sq * 0.46;
+  const ghost = who && who in GHOSTS ? GHOSTS[who as keyof typeof GHOSTS] : null;
 
   return (
     <FullScreen>
@@ -56,21 +62,22 @@ export function HorrorEnding({
       <View style={{ position: 'absolute', left: king.x - sq / 2, top: king.y - sq / 2, width: sq, height: sq, backgroundColor: light ? theme.light : theme.dark }} />
       {/* The lights go out: everything is still there, just barely visible. */}
       <View style={[StyleSheet.absoluteFill, { backgroundColor: '#000000', opacity: 0.93 }]} />
-      {/* The bot's picture, gone ghostly: a dim grey face with pale eyes. */}
-      {face && who && (
-        <View style={{ position: 'absolute', left: face.x + B.w, top: face.y + B.w, width: inner, height: inner, backgroundColor: '#000000', overflow: 'hidden' }}>
-          <Image source={PORTRAITS[who].neutral} style={{ width: inner, height: inner, opacity: 0.2 }} resizeMode="cover" />
-          {[eyes.l, eyes.r].flatMap((ex) => [
-            dot(inner * ex, inner * eyes.y, inner * 0.14, '#FFFFFF', 0.12, `h${ex}`),
-            dot(inner * ex, inner * eyes.y, inner * 0.07, '#FFFFFF', 0.4, `e${ex}`),
-          ])}
+      {/* The bot's picture, turned into a warped ghost floating in the dark (no frame). */}
+      {face && ghost && <Image source={ghost} style={{ position: 'absolute', left: face.x, top: face.y, width: face.size, height: face.size, opacity: 0.4 }} resizeMode="contain" />}
+      {/* The king you didn't mate, in pink. */}
+      <View style={{ position: 'absolute', left: king.x - sq / 2, top: king.y - sq / 2, width: sq, height: sq }}>
+        {/* Both layers positioned the same way, so the pink one is reliably drawn on top. */}
+        <View style={StyleSheet.absoluteFill}>
+          <SvgXml xml={KING_EDGE} width={sq} height={sq} />
         </View>
-      )}
-      {/* The beaten king glows pink, with a pink cross on its corner. */}
-      <View style={{ position: 'absolute', left: king.x - sq / 2, top: king.y - sq / 2 }}>
-        <SvgXml xml={PINK_KING} width={sq} height={sq} />
+        <View style={StyleSheet.absoluteFill}>
+          <SvgXml xml={PINK_KING} width={sq} height={sq} />
+        </View>
       </View>
-      <Text style={{ position: 'absolute', left: king.x - sq * 0.72, top: king.y - sq * 0.86, width: sq * 0.4, textAlign: 'center', color: PINK, fontSize: sq * 0.34, fontWeight: '900' }}>✕</Text>
+      {/* A pink cross on the square your piece went to. */}
+      <View style={{ position: 'absolute', left: mark.x - disc / 2, top: mark.y - disc / 2, width: disc, height: disc, borderRadius: disc / 2, backgroundColor: '#0A0A0A', alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ color: PINK, fontSize: disc * 0.72, lineHeight: disc, fontWeight: '900', textAlign: 'center' }}>✕</Text>
+      </View>
     </FullScreen>
   );
 }

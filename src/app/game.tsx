@@ -53,6 +53,17 @@ type GameParams = { mode?: Mode; bot?: string; color?: 'w' | 'b' | 'r'; tc?: str
  * The router reuses this screen when only its params change (e.g. Rematch, or a deep link while a game
  * is open). Keying on the params guarantees a brand-new game with fresh state and a fresh clock.
  */
+/** The side to move in `fen` had a checkmate in one. */
+function missedMateInOne(fen: string): boolean {
+  const c = new Chess(fen);
+  return c.moves({ verbose: true }).some((m) => {
+    c.move(m);
+    const mate = c.isCheckmate();
+    c.undo();
+    return mate;
+  });
+}
+
 export default function GameScreen() {
   const p = useLocalSearchParams<GameParams>();
   return <GameScreenInner key={[p.mode, p.bot, p.color, p.tc, p.k, p.coach].join('|')} />;
@@ -103,7 +114,7 @@ function GameScreenInner() {
   /** The lightning hit: the blown-up piece stays hidden until the rage is over. */
   const [rageHit, setRageHit] = useState(false);
   const rageDone = useRef<(() => void) | null>(null);
-  const [horror, setHorror] = useState<{ spot: RageSpot; kingSquare: string } | null>(null);
+  const [horror, setHorror] = useState<{ spot: RageSpot; kingSquare: string; markSquare: string } | null>(null);
   const boardRef = useRef<React.ComponentRef<typeof View>>(null);
   const faceRef = useRef<React.ComponentRef<typeof View>>(null);
   const botFaceRef = useRef<React.ComponentRef<typeof View>>(null);
@@ -123,6 +134,29 @@ function GameScreenInner() {
       setRage({ spot, target, key: Date.now() });
     });
   }, []);
+  /**
+   * The horror ending (Meme moments): you had a checkmate in one and played something else
+   * (`played`, the square your piece went to). The lights go out for a while; resolves when
+   * they're back on and the game goes on.
+   */
+  const showHorror = useCallback(
+    async (played: string) => {
+      const kingSquare = chess
+        .board()
+        .flat()
+        .find((p) => p?.type === 'k' && p.color !== playerColor)?.square;
+      if (!kingSquare) return;
+      // Let your piece land first: the lights go out with its clack.
+      await new Promise((resolve) => setTimeout(resolve, 240));
+      const spot = await measureRage(boardRef.current, botFaceRef.current);
+      if (!spot || !alive.current) return;
+      playSound('horror');
+      setHorror({ spot, kingSquare, markSquare: played });
+      await new Promise((resolve) => setTimeout(resolve, HORROR_MS));
+      if (alive.current) setHorror(null);
+    },
+    [chess, playerColor],
+  );
   const [hello] = useState(() => line(coach, 'hello'));
   const [coachChips, setCoachChips] = useState<string[]>([]);
   const [botVoiceKey, setBotVoiceKey] = useState<string | undefined>(greeting?.voice);
@@ -200,30 +234,7 @@ function GameScreenInner() {
       setClock((c) => c && stopClock(c, Date.now()));
       setResult(r);
       const youWon = mode !== 'local' && r.result !== '1/2-1/2' && (r.result === '1-0') === (playerColor === 'w');
-      // Checkmate a bot with Meme moments on, and half the time the lights go out (the horror
-      // ending, like the meme clip) before the result screen. The bot says nothing until then.
-      const kingSquare = chess
-        .board()
-        .flat()
-        .find((p) => p?.type === 'k' && p.color !== playerColor)?.square;
-      const dark = youWon && mode === 'bot' && memes && r.reason === 'Checkmate' && !!kingSquare && Math.random() < 0.5;
-      // Let the mating piece land first: the lights go out with its clack.
-      if (dark) await new Promise((resolve) => setTimeout(resolve, 240));
-      const spot = dark ? await measureRage(boardRef.current, botFaceRef.current) : null;
-      let lightsOn: Promise<void> = Promise.resolve();
-      if (spot && kingSquare) {
-        playSound('horror');
-        setHorror({ spot, kingSquare });
-        lightsOn = new Promise((resolve) =>
-          setTimeout(() => {
-            if (alive.current) {
-              setHorror(null);
-              setShowResult(true);
-            }
-            resolve();
-          }, HORROR_MS),
-        );
-      } else if (youWon) {
+      if (youWon) {
         setTimeout(() => playSound('end'), 260);
         setShine(true);
         setTimeout(() => {
@@ -268,9 +279,6 @@ function GameScreenInner() {
         const lost = (r.result === '1-0' && playerColor === 'b') || (r.result === '0-1' && playerColor === 'w');
         const end = botSays(bot, won ? 'lose' : lost ? 'win' : 'draw');
         if (end) {
-          // In the dark the bot stays silent; it has its say when the lights come back on.
-          await lightsOn;
-          if (!alive.current) return;
           setBotLine(end.text);
           setBotVoiceKey(end.voice);
         }
@@ -289,7 +297,7 @@ function GameScreenInner() {
         }
       }
     },
-    [bot, chess, coach, memes, mode, playerColor, say],
+    [bot, chess, coach, mode, playerColor, say],
   );
 
   const applyMove = useCallback(
@@ -408,6 +416,14 @@ function GameScreenInner() {
       if (!mv) return;
       if (mode === 'local') return;
 
+      // Meme moments: you had a checkmate in one against the bot and played something else.
+      if (mode === 'bot' && memes && !over.current && missedMateInOne(fenBefore)) {
+        setThinking(true);
+        await showHorror(mv.to);
+        if (!alive.current) return;
+        setThinking(false);
+      }
+
       if (mode === 'coach') {
         // The move ended the game: the coach's win/draw line from finish() stays.
         if (over.current) return;
@@ -468,7 +484,7 @@ function GameScreenInner() {
       }
       botTurn();
     },
-    [applyMove, awaiting, botTurn, chess, coach, engine, memes, mode, playerColor, result, say, settings.coachDetails, showRage, tag, thinking],
+    [applyMove, awaiting, botTurn, chess, coach, engine, memes, mode, playerColor, result, say, settings.coachDetails, showHorror, showRage, tag, thinking],
   );
 
   const retry = () => {
@@ -818,6 +834,7 @@ function GameScreenInner() {
           face={horror.spot.face}
           orientation={orientation}
           kingSquare={horror.kingSquare}
+          markSquare={horror.markSquare}
           who={botWho}
         />
       )}

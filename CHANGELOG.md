@@ -24,11 +24,12 @@ before that is written down here from the work log, because no copies of the old
   picture blows up your piece, a flash into a black screen with a board full of rooks (and the
   enemy king in the corner), a last flash fading to black, then back to the game and the coach's
   explanation. New boom sound; the old face-over-the-board version is gone.
-- Remade the horror ending to match its meme clip too: the moment you checkmate the bot the lights
-  cut out (no flicker), the whole screen stays where it is but almost black, the bot's picture
-  turns into a dim ghost with pale eyes, and its king glows pink with a pink cross. No words, just
-  10 seconds of a new dark drone; then the result screen, and the bot has its say. The bots' creepy
-  "haunt" lines are gone.
+- Remade the horror ending to match its meme clip too. It now comes when you **miss a checkmate in
+  one** against a bot (no longer when you win): as your piece lands the lights cut out, the whole
+  screen stays where it is but almost black, the bot's picture turns into a warped ghost with
+  staring eyes, the king you didn't mate is solid pink, and a pink cross marks the square your piece
+  went to. No words, just 10 seconds of new eerie music; then the lights come back and the game
+  goes on. Winning shows the normal win animation again. The bots' creepy "haunt" lines are gone.
 
 ## 30 November 2026
 - **Bot pictures** and **Bot chat** switches in Me → settings. Turn off the bots' portraits (a letter
