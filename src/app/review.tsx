@@ -209,7 +209,6 @@ export default function ReviewScreen() {
   const endRage = useCallback(() => setRageDone(ply), [ply]);
   const blankRage = useCallback(() => setRageBlank(ply), [ply]);
   const hitRage = useCallback(() => setRageHit(ply), [ply]);
-  const rootRef = useRef<ComponentRef<typeof View>>(null);
   const boardRef = useRef<ComponentRef<typeof View>>(null);
   const faceRef = useRef<ComponentRef<typeof View>>(null);
   useEffect(() => {
@@ -217,7 +216,7 @@ export default function ReviewScreen() {
     let cancelled = false;
     // Let the screen settle on the new move first, so the measurements are right.
     const id = setTimeout(async () => {
-      const spot = await measureRage(rootRef.current, boardRef.current, faceRef.current);
+      const spot = await measureRage(boardRef.current, faceRef.current);
       if (cancelled) return;
       if (spot) setRage({ spot, ply });
       else setRageDone(ply);
@@ -546,7 +545,7 @@ export default function ReviewScreen() {
 
   if (wide) {
     return (
-      <View ref={rootRef} style={[styles.wide, { paddingBottom: insets.bottom + 16 }]}>
+      <View style={[styles.wide, { paddingBottom: insets.bottom + 16 }]}>
         <Stack.Screen options={{ title: t('GAME REVIEW') }} />
         {keys}
         <WideBoard reserved={NAME_H * 2} inset={EVAL_BAR_WIDTH}>{boardArea}</WideBoard>
@@ -563,7 +562,7 @@ export default function ReviewScreen() {
   }
 
   return (
-    <View ref={rootRef} style={{ flex: 1, paddingBottom: insets.bottom }}>
+    <View style={{ flex: 1, paddingBottom: insets.bottom }}>
       <Stack.Screen options={{ title: t('GAME REVIEW') }} />
       {keys}
       <MoveList moves={moveItems} current={ply} onSelect={goPly} />

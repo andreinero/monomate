@@ -18650,11 +18650,6 @@
   "text": "And now the mouse walks into the open."
  },
  {
-  "key": "biscuit-talk.haunt-0",
-  "who": "biscuit",
-  "text": "I will be watching you. From under the bed."
- },
- {
   "key": "pip-greeting-0",
   "who": "pip",
   "text": "Hi hi! Is the castle the one that goes sideways?"
@@ -18738,11 +18733,6 @@
   "key": "pip-talk.gloat-3",
   "who": "pip",
   "text": "Hehe. I saw that one!"
- },
- {
-  "key": "pip-talk.haunt-0",
-  "who": "pip",
-  "text": "Hehe. Let us play again. Forever."
  },
  {
   "key": "rosa-greeting-0",
@@ -18830,11 +18820,6 @@
   "text": "Well, well. That was a little gift for me."
  },
  {
-  "key": "rosa-talk.haunt-0",
-  "who": "rosa",
-  "text": "Come back soon, dear. I will be waiting. Always."
- },
- {
   "key": "theo-greeting-0",
   "who": "theo",
   "text": "I've got a trick or two up my sleeve."
@@ -18918,11 +18903,6 @@
   "key": "theo-talk.gloat-3",
   "who": "theo",
   "text": "The fox is back in the game."
- },
- {
-  "key": "theo-talk.haunt-0",
-  "who": "theo",
-  "text": "Nice win. Now look behind you."
  },
  {
   "key": "juno-greeting-0",
@@ -19010,11 +18990,6 @@
   "text": "That was not part of your plan, was it?"
  },
  {
-  "key": "juno-talk.haunt-0",
-  "who": "juno",
-  "text": "I do not sleep. I study. Now I will study you."
- },
- {
   "key": "marcus-greeting-0",
   "who": "marcus",
   "text": "Let’s see what you’ve got."
@@ -19098,11 +19073,6 @@
   "key": "marcus-talk.gloat-3",
   "who": "marcus",
   "text": "You just handed me the initiative. Thank you."
- },
- {
-  "key": "marcus-talk.haunt-0",
-  "who": "marcus",
-  "text": "This is not over. I will remember this."
  },
  {
   "key": "ingrid-greeting-0",
@@ -19190,11 +19160,6 @@
   "text": "Precision always finds the mistakes."
  },
  {
-  "key": "ingrid-talk.haunt-0",
-  "who": "ingrid",
-  "text": "I will remember every move you made. Every single one."
- },
- {
   "key": "kenji-greeting-0",
   "who": "kenji",
   "text": "Ready for some fireworks?"
@@ -19278,11 +19243,6 @@
   "key": "kenji-talk.gloat-3",
   "who": "kenji",
   "text": "And the fireworks begin."
- },
- {
-  "key": "kenji-talk.haunt-0",
-  "who": "kenji",
-  "text": "You saw the combination. But did you see me?"
  },
  {
   "key": "vex-greeting-0",
@@ -19370,11 +19330,6 @@
   "text": "And now you are the prey."
  },
  {
-  "key": "vex-talk.haunt-0",
-  "who": "vex",
-  "text": "The hunter never forgets its prey."
- },
- {
   "key": "titan-greeting-0",
   "who": "titan",
   "text": "INITIALIZING. GOOD LUCK, HUMAN."
@@ -19458,10 +19413,5 @@
   "key": "titan-talk.gloat-3",
   "who": "titan",
   "text": "THE ERROR IS IN THE HUMAN. NOT IN ME."
- },
- {
-  "key": "titan-talk.haunt-0",
-  "who": "titan",
-  "text": "SYSTEM REBOOTING. I WILL BE BACK."
  }
 ]

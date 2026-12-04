@@ -20,7 +20,7 @@ import { hush, isSpeaking, playVoice, setVoiceEnabled, waitForVoice } from '../l
 import { botFace, botReaction, botSays } from '../engine/botTalk';
 import { WinShine } from '../components/WinShine';
 import { MemeRage, measureRage, type RageSpot } from '../components/MemeRage';
-import { HorrorEnding } from '../components/HorrorEnding';
+import { HORROR_MS, HorrorEnding } from '../components/HorrorEnding';
 import { bookDepth, openingName } from '../engine/openings';
 import { newId, store, useSettings, useStored, type SavedGame } from '../lib/storage';
 import { ratingDelta, signed } from '../lib/elo';
@@ -103,10 +103,10 @@ function GameScreenInner() {
   /** The lightning hit: the blown-up piece stays hidden until the rage is over. */
   const [rageHit, setRageHit] = useState(false);
   const rageDone = useRef<(() => void) | null>(null);
-  const [horror, setHorror] = useState<{ board: { x: number; y: number; size: number }; kingSquare: string; line?: string } | null>(null);
-  const rootRef = useRef<React.ComponentRef<typeof View>>(null);
+  const [horror, setHorror] = useState<{ spot: RageSpot; kingSquare: string } | null>(null);
   const boardRef = useRef<React.ComponentRef<typeof View>>(null);
   const faceRef = useRef<React.ComponentRef<typeof View>>(null);
+  const botFaceRef = useRef<React.ComponentRef<typeof View>>(null);
   const onRageHit = useCallback(() => setRageHit(true), []);
   const endRage = useCallback(() => {
     setRage(null);
@@ -116,7 +116,7 @@ function GameScreenInner() {
   }, []);
   /** Plays the rage at `target`; resolves when it's over (at once if the screen can't be measured). */
   const showRage = useCallback(async (target: string) => {
-    const spot = await measureRage(rootRef.current, boardRef.current, faceRef.current);
+    const spot = await measureRage(boardRef.current, faceRef.current);
     if (!spot || !alive.current) return;
     await new Promise<void>((resolve) => {
       rageDone.current = resolve;
@@ -200,26 +200,29 @@ function GameScreenInner() {
       setClock((c) => c && stopClock(c, Date.now()));
       setResult(r);
       const youWon = mode !== 'local' && r.result !== '1/2-1/2' && (r.result === '1-0') === (playerColor === 'w');
-      // Checkmate a bot with Meme moments on, and half the time the lights go out instead.
-      const haunt = youWon && mode === 'bot' && memes && r.reason === 'Checkmate' && Math.random() < 0.5 ? botSays(bot, 'haunt') : null;
+      // Checkmate a bot with Meme moments on, and half the time the lights go out (the horror
+      // ending, like the meme clip) before the result screen. The bot says nothing until then.
       const kingSquare = chess
         .board()
         .flat()
         .find((p) => p?.type === 'k' && p.color !== playerColor)?.square;
-      if (haunt && kingSquare && rootRef.current && boardRef.current) {
+      const dark = youWon && mode === 'bot' && memes && r.reason === 'Checkmate' && !!kingSquare && Math.random() < 0.5;
+      // Let the mating piece land first: the lights go out with its clack.
+      if (dark) await new Promise((resolve) => setTimeout(resolve, 240));
+      const spot = dark ? await measureRage(boardRef.current, botFaceRef.current) : null;
+      let lightsOn: Promise<void> = Promise.resolve();
+      if (spot && kingSquare) {
         playSound('horror');
-        const root = rootRef.current;
-        const boardView = boardRef.current;
-        root.measureInWindow((rx, ry) =>
-          boardView.measureInWindow((bx, by, bw) => {
-            if (alive.current) setHorror({ board: { x: bx - rx, y: by - ry, size: bw }, kingSquare, line: haunt.text });
-          }),
+        setHorror({ spot, kingSquare });
+        lightsOn = new Promise((resolve) =>
+          setTimeout(() => {
+            if (alive.current) {
+              setHorror(null);
+              setShowResult(true);
+            }
+            resolve();
+          }, HORROR_MS),
         );
-        setTimeout(() => {
-          if (!alive.current) return;
-          setHorror(null);
-          setShowResult(true);
-        }, 4300);
       } else if (youWon) {
         setTimeout(() => playSound('end'), 260);
         setShine(true);
@@ -263,8 +266,11 @@ function GameScreenInner() {
       if (mode !== 'local') {
         const won = (r.result === '1-0' && playerColor === 'w') || (r.result === '0-1' && playerColor === 'b');
         const lost = (r.result === '1-0' && playerColor === 'b') || (r.result === '0-1' && playerColor === 'w');
-        const end = haunt ?? botSays(bot, won ? 'lose' : lost ? 'win' : 'draw');
+        const end = botSays(bot, won ? 'lose' : lost ? 'win' : 'draw');
         if (end) {
+          // In the dark the bot stays silent; it has its say when the lights come back on.
+          await lightsOn;
+          if (!alive.current) return;
           setBotLine(end.text);
           setBotVoiceKey(end.voice);
         }
@@ -272,7 +278,7 @@ function GameScreenInner() {
           const p = await store.profile();
           p.botWins[bot.id] = (p.botWins[bot.id] ?? 0) + 1;
           await store.saveProfile(p);
-          setBotMood(haunt ? 'surprised' : 'sad');
+          setBotMood('sad');
           say(line(coach, 'win'), 'happy');
         } else if (lost) {
           setBotMood('happy');
@@ -688,8 +694,9 @@ function GameScreenInner() {
   );
   const botBubble =
     mode === 'bot' && botChat ? (
-      <View style={{ paddingTop: 10 }}>
-        <SpeechBubble name={bot.name} who={botWho} mood={botMood} text={botLine} skippable />
+      // In the horror ending the bubble disappears (only the bot's ghostly face is left).
+      <View style={{ paddingTop: 10, opacity: horror ? 0 : 1 }}>
+        <SpeechBubble name={bot.name} who={botWho} mood={botMood} text={botLine} skippable portraitRef={botFaceRef} />
       </View>
     ) : null;
   const coachBubble =
@@ -750,7 +757,7 @@ function GameScreenInner() {
   const moveItems = moves.map((san) => ({ san }));
 
   return (
-    <View ref={rootRef} style={wide ? [styles.wide, { paddingBottom: insets.bottom + 16 }] : { flex: 1, paddingBottom: insets.bottom }}>
+    <View style={wide ? [styles.wide, { paddingBottom: insets.bottom + 16 }] : { flex: 1, paddingBottom: insets.bottom }}>
       <Stack.Screen options={{ title: (mode === 'coach' ? t('COACH GAME') : mode === 'local' ? t('PASS & PLAY') : t('VS {name}', { name: bot.name.toUpperCase() })) + (timeControlLabel(params.tc) ? ` · ${timeControlLabel(params.tc)!.toUpperCase()}` : '') }} />
       <ArrowKeys onLeft={browse.back} onRight={browse.forward} />
       {wide ? (
@@ -807,13 +814,11 @@ function GameScreenInner() {
       </Modal>
       {horror && (
         <HorrorEnding
-          board={horror.board}
+          board={horror.spot.board}
+          face={horror.spot.face}
           orientation={orientation}
           kingSquare={horror.kingSquare}
-          kingColor={playerColor === 'w' ? 'b' : 'w'}
           who={botWho}
-          initial={bot.name[0]}
-          line={botChat ? horror.line : undefined}
         />
       )}
       {rage && (

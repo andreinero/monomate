@@ -3,12 +3,11 @@
  * - nervous: you are clearly better.
  * - doomed: you are winning easily or have a mate. The bot knows it should resign but won't.
  * - gloat: your last move threw away a lot (a hanging piece, a missed mate).
- * - haunt: the horror ending after you checkmate it (Meme moments).
  * Original lines, written for MonoMate. Each one is recorded in the bot's voice
  * (keys `<bot>-talk.<kind>-<i>`), so keep them plain, speakable sentences.
  * German versions live in src/i18n/de/voice.json under the same keys.
  */
-export type MoodTalk = { nervous: string[]; doomed: string[]; gloat: string[]; haunt: string[] };
+export type MoodTalk = { nervous: string[]; doomed: string[]; gloat: string[] };
 
 export const BOT_MOOD_TALK: Record<string, MoodTalk> = {
   biscuit: {
@@ -31,9 +30,6 @@ export const BOT_MOOD_TALK: Record<string, MoodTalk> = {
       'You looked away for one moment. That is all a cat needs.',
       'And now the mouse walks into the open.',
     ],
-    haunt: [
-      'I will be watching you. From under the bed.',
-    ],
   },
   pip: {
     nervous: [
@@ -54,9 +50,6 @@ export const BOT_MOOD_TALK: Record<string, MoodTalk> = {
       'Yay! I get a present!',
       'Wait, really? Thank you!',
       'Hehe. I saw that one!',
-    ],
-    haunt: [
-      'Hehe. Let us play again. Forever.',
     ],
   },
   rosa: {
@@ -79,9 +72,6 @@ export const BOT_MOOD_TALK: Record<string, MoodTalk> = {
       'Careful, dear. Grandmas notice everything.',
       'Well, well. That was a little gift for me.',
     ],
-    haunt: [
-      'Come back soon, dear. I will be waiting. Always.',
-    ],
   },
   theo: {
     nervous: [
@@ -102,9 +92,6 @@ export const BOT_MOOD_TALK: Record<string, MoodTalk> = {
       'Oh, you did not see that coming, did you?',
       'Thank you very much. I will be taking that.',
       'The fox is back in the game.',
-    ],
-    haunt: [
-      'Nice win. Now look behind you.',
     ],
   },
   juno: {
@@ -127,9 +114,6 @@ export const BOT_MOOD_TALK: Record<string, MoodTalk> = {
       'Patience. And there it is.',
       'That was not part of your plan, was it?',
     ],
-    haunt: [
-      'I do not sleep. I study. Now I will study you.',
-    ],
   },
   marcus: {
     nervous: [
@@ -150,9 +134,6 @@ export const BOT_MOOD_TALK: Record<string, MoodTalk> = {
       'Ha! That is a mistake, my friend.',
       'Now the attack begins.',
       'You just handed me the initiative. Thank you.',
-    ],
-    haunt: [
-      'This is not over. I will remember this.',
     ],
   },
   ingrid: {
@@ -175,9 +156,6 @@ export const BOT_MOOD_TALK: Record<string, MoodTalk> = {
       'A mistake. Thank you.',
       'Precision always finds the mistakes.',
     ],
-    haunt: [
-      'I will remember every move you made. Every single one.',
-    ],
   },
   kenji: {
     nervous: [
@@ -198,9 +176,6 @@ export const BOT_MOOD_TALK: Record<string, MoodTalk> = {
       'You missed a tactic. I did not.',
       'Thank you. The combination is mine now.',
       'And the fireworks begin.',
-    ],
-    haunt: [
-      'You saw the combination. But did you see me?',
     ],
   },
   vex: {
@@ -223,9 +198,6 @@ export const BOT_MOOD_TALK: Record<string, MoodTalk> = {
       'Thank you. Now the hunt is mine.',
       'And now you are the prey.',
     ],
-    haunt: [
-      'The hunter never forgets its prey.',
-    ],
   },
   titan: {
     nervous: [
@@ -246,9 +218,6 @@ export const BOT_MOOD_TALK: Record<string, MoodTalk> = {
       'THANK YOU FOR THE MATERIAL, HUMAN.',
       'EVALUATION RESTORED. VICTORY CHANCE RISING.',
       'THE ERROR IS IN THE HUMAN. NOT IN ME.',
-    ],
-    haunt: [
-      'SYSTEM REBOOTING. I WILL BE BACK.',
     ],
   },
 };

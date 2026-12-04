@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Animated, Easing, StyleSheet, View } from 'react-native';
+import { Animated, Easing, Modal, StyleSheet, View } from 'react-native';
 import type { Who } from './Portrait';
 import { B, BOARD_THEMES } from '../lib/theme';
 import { useSettings } from '../lib/storage';
@@ -22,7 +22,7 @@ export function squareCenter(square: string, size: number, orientation: 'w' | 'b
 }
 
 type Box = { x: number; y: number; size: number };
-/** Where the board and the coach's portrait are on the screen (relative to the screen's root view). */
+/** Where the board and the coach's portrait are on the screen (window coordinates). */
 export type RageSpot = { board: Box; face: Box | null };
 type Measurable = React.ComponentRef<typeof View> | null;
 
@@ -37,10 +37,22 @@ function measure(v: Measurable): Promise<{ x: number; y: number; w: number } | n
   });
 }
 
-export async function measureRage(root: Measurable, board: Measurable, face: Measurable): Promise<RageSpot | null> {
-  const [r, b, f] = await Promise.all([measure(root), measure(board), measure(face)]);
-  if (!r || !b) return null;
-  return { board: { x: b.x - r.x, y: b.y - r.y, size: b.w }, face: f ? { x: f.x - r.x, y: f.y - r.y, size: f.w } : null };
+export async function measureRage(board: Measurable, face: Measurable): Promise<RageSpot | null> {
+  const [b, f] = await Promise.all([measure(board), measure(face)]);
+  if (!b) return null;
+  return { board: { x: b.x, y: b.y, size: b.w }, face: f ? { x: f.x, y: f.y, size: f.w } : null };
+}
+
+/**
+ * A layer over the whole screen — the title bar and status bar too, like in the meme clips — for
+ * the meme moments. Blocks touches while it's up.
+ */
+export function FullScreen({ children }: { children: React.ReactNode }) {
+  return (
+    <Modal transparent visible animationType="none" statusBarTranslucent navigationBarTranslucent onRequestClose={() => {}}>
+      <View style={StyleSheet.absoluteFill}>{children}</View>
+    </Modal>
+  );
 }
 
 /**
@@ -177,7 +189,7 @@ export function MemeRage({
   );
 
   return (
-    <View style={[StyleSheet.absoluteFill, { zIndex: 100 }]}>
+    <FullScreen>
       {/* The coach's eyes glow from the first flash on. */}
       {face && (
         <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { opacity: eyeGlow }]}>
@@ -255,6 +267,6 @@ export function MemeRage({
         })}
       </Animated.View>
       <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: '#FFFFFF', opacity: white }]} />
-    </View>
+    </FullScreen>
   );
 }

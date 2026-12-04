@@ -1,117 +1,76 @@
-import React, { useEffect, useState } from 'react';
-import { Animated, Easing, Image, StyleSheet, View } from 'react-native';
+import React from 'react';
+import { Image, StyleSheet, View } from 'react-native';
+import { SvgXml } from 'react-native-svg';
 import { PORTRAITS } from '../assets/portraits';
+import { PIECE_SVG } from '../assets/pieces';
 import type { Who } from './Portrait';
-import { PieceIcon } from './PieceIcon';
-import { eyesOf, squareCenter } from './MemeRage';
+import { FullScreen, eyesOf, squareCenter } from './MemeRage';
+import { B, BOARD_THEMES } from '../lib/theme';
+import { useSettings } from '../lib/storage';
 import { Text } from './ui';
 
-const PINK = '#FF4FD8';
-const RED = '#FF1A1A';
+const PINK = '#F4A6F0';
+/** The beaten king, drawn in pale pink (the white king's drawing, recoloured). */
+const PINK_KING = PIECE_SVG.wk.replace(/fill="#fff"/g, 'fill="#FFE3FC"').replace(/stroke="#000"/g, 'stroke="#E58BDF"');
+
+/** How long the lights stay out (like the meme clip), then the result screen opens. */
+export const HORROR_MS = 10000;
+
+type Box = { x: number; y: number; size: number };
 
 /**
- * The horror ending (Meme moments), after you checkmate a bot: the lights go out, the bot's face
- * turns dark with glowing red eyes, its beaten king glows pink with a cross, and it whispers a line.
- * Covers the whole game screen; `board` is where the board sits in it (top-left corner and size).
+ * The horror ending (Meme moments), after you checkmate a bot — like the meme clip: the lights go
+ * out at once and the whole screen stays where it is, almost black. Only a few things still show:
+ * the bot's picture, now a dim ghost with pale glowing eyes, and its beaten king, glowing pink with
+ * a pink cross. No words. Covers the whole screen; `board` and `face` are where the board and the
+ * bot's picture are (window coordinates).
  */
 export function HorrorEnding({
   board,
+  face,
   orientation,
   kingSquare,
-  kingColor,
   who,
-  initial,
-  line,
 }: {
-  board: { x: number; y: number; size: number };
+  board: Box;
+  face: Box | null;
   orientation: 'w' | 'b';
   kingSquare: string;
-  kingColor: 'w' | 'b';
   who?: Who;
-  initial: string;
-  line?: string;
 }) {
-  const [dark] = useState(() => new Animated.Value(0));
-  const [show] = useState(() => new Animated.Value(0));
-  const [shake] = useState(() => new Animated.Value(0));
-  const [pulse] = useState(() => new Animated.Value(0.6));
-  useEffect(() => {
-    const native = { useNativeDriver: true };
-    // The lights flicker, then go out.
-    Animated.sequence([
-      Animated.timing(dark, { toValue: 0.9, duration: 90, ...native }),
-      Animated.timing(dark, { toValue: 0.3, duration: 90, ...native }),
-      Animated.timing(dark, { toValue: 0.95, duration: 90, ...native }),
-      Animated.timing(dark, { toValue: 0.5, duration: 140, ...native }),
-      Animated.timing(dark, { toValue: 0.96, duration: 400, ...native }),
-    ]).start();
-    Animated.sequence([Animated.delay(700), Animated.timing(show, { toValue: 1, duration: 900, easing: Easing.in(Easing.quad), ...native })]).start();
-    // The face trembles and the eyes and king pulse, until the screen closes.
-    const tremble = Animated.loop(
-      Animated.sequence([-1, 1, -0.5, 0.8, 0].map((v) => Animated.timing(shake, { toValue: v, duration: 60, ...native }))),
-    );
-    const beat = Animated.loop(
-      Animated.sequence([Animated.timing(pulse, { toValue: 1, duration: 450, ...native }), Animated.timing(pulse, { toValue: 0.55, duration: 650, ...native })]),
-    );
-    tremble.start();
-    beat.start();
-    return () => {
-      tremble.stop();
-      beat.stop();
-    };
-  }, [dark, show, shake, pulse]);
-
-  const { size } = board;
-  const sq = size / 8;
-  const king = squareCenter(kingSquare, size, orientation);
-  const face = Math.round(size * 0.4);
+  const settings = useSettings();
+  const theme = BOARD_THEMES[settings.boardTheme as keyof typeof BOARD_THEMES] ?? BOARD_THEMES.mono;
+  const sq = board.size / 8;
+  const c = squareCenter(kingSquare, board.size, orientation);
+  const light = (Math.floor(c.x / sq) + Math.floor(c.y / sq)) % 2 === 0;
+  const king = { x: board.x + c.x, y: board.y + c.y };
   const eyes = eyesOf(who);
-  const glowDot = (d: number, color: string, opacity: number, x: number, y: number, key: string) => (
+  const inner = face ? face.size - 2 * B.w : 0;
+  const dot = (x: number, y: number, d: number, color: string, opacity: number, key: string) => (
     <View key={key} style={{ position: 'absolute', left: x - d / 2, top: y - d / 2, width: d, height: d, borderRadius: d / 2, backgroundColor: color, opacity }} />
   );
 
   return (
-    <View pointerEvents="none" style={[StyleSheet.absoluteFill, { zIndex: 100 }]}>
-      <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: '#000000', opacity: dark }]} />
-      <Animated.View style={{ position: 'absolute', left: board.x, top: board.y, width: size, height: size, opacity: show }}>
-        {/* The beaten king, glowing pink. */}
-        <Animated.View style={{ position: 'absolute', left: 0, top: 0, width: size, height: size, opacity: pulse }}>
-          {glowDot(sq * 2.2, PINK, 0.12, king.x, king.y, 'g1')}
-          {glowDot(sq * 1.5, PINK, 0.22, king.x, king.y, 'g2')}
-          {glowDot(sq * 1.0, PINK, 0.35, king.x, king.y, 'g3')}
-        </Animated.View>
-        <View style={{ position: 'absolute', left: king.x - sq / 2, top: king.y - sq / 2 }}>
-          <PieceIcon code={`${kingColor}k`} size={sq} />
+    <FullScreen>
+      {/* The king's square without the red "check" tint (the clip has none), before the lights go out. */}
+      <View style={{ position: 'absolute', left: king.x - sq / 2, top: king.y - sq / 2, width: sq, height: sq, backgroundColor: light ? theme.light : theme.dark }} />
+      {/* The lights go out: everything is still there, just barely visible. */}
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: '#000000', opacity: 0.93 }]} />
+      {/* The bot's picture, gone ghostly: a dim grey face with pale eyes. */}
+      {face && who && (
+        <View style={{ position: 'absolute', left: face.x + B.w, top: face.y + B.w, width: inner, height: inner, backgroundColor: '#000000', overflow: 'hidden' }}>
+          <Image source={PORTRAITS[who].neutral} style={{ width: inner, height: inner, opacity: 0.2 }} resizeMode="cover" />
+          {[eyes.l, eyes.r].flatMap((ex) => [
+            dot(inner * ex, inner * eyes.y, inner * 0.14, '#FFFFFF', 0.12, `h${ex}`),
+            dot(inner * ex, inner * eyes.y, inner * 0.07, '#FFFFFF', 0.4, `e${ex}`),
+          ])}
         </View>
-        <Text style={{ position: 'absolute', left: king.x - sq * 0.75, top: king.y - sq * 0.85, color: PINK, fontSize: sq * 0.45, fontWeight: '900' }}>✕</Text>
-        {/* The bot's face, gone dark, with red eyes. */}
-        <Animated.View
-          style={{
-            position: 'absolute',
-            left: (size - face) / 2,
-            // In the half of the board away from the king, so the glowing king stays in view.
-            top: king.y < size / 2 ? size - face - sq * 0.4 : sq * 0.4,
-            width: face,
-            height: face,
-            transform: [{ translateX: shake.interpolate({ inputRange: [-1, 1], outputRange: [-3, 3] }) }],
-          }}
-        >
-          {who ? <Image source={PORTRAITS[who].sad} style={{ width: face, height: face, opacity: 0.55 }} resizeMode="cover" /> : null}
-          <View style={[StyleSheet.absoluteFill, { backgroundColor: '#000000', opacity: who ? 0.7 : 1 }]} />
-          {!who && <Text style={{ position: 'absolute', width: face, top: face * 0.1, textAlign: 'center', color: '#1A1A1A', fontSize: face * 0.6, fontWeight: '900' }}>{initial}</Text>}
-          <Animated.View style={[StyleSheet.absoluteFill, { opacity: pulse }]}>
-            {[eyes.l, eyes.r].flatMap((ex) => [
-              glowDot(face * 0.14, RED, 0.35, face * ex, face * eyes.y, `${ex}a`),
-              glowDot(face * 0.06, RED, 1, face * ex, face * eyes.y, `${ex}b`),
-            ])}
-          </Animated.View>
-        </Animated.View>
-        {line ? (
-          <Text style={{ position: 'absolute', left: 0, right: 0, top: size + 12, textAlign: 'center', color: RED, fontFamily: 'mono', fontSize: 15, letterSpacing: 1 }}>
-            {line}
-          </Text>
-        ) : null}
-      </Animated.View>
-    </View>
+      )}
+      {/* The beaten king glows pink, with a pink cross on its corner. */}
+      <View style={{ position: 'absolute', left: king.x - sq / 2, top: king.y - sq / 2 }}>
+        <SvgXml xml={PINK_KING} width={sq} height={sq} />
+      </View>
+      <Text style={{ position: 'absolute', left: king.x - sq * 0.72, top: king.y - sq * 0.86, width: sq * 0.4, textAlign: 'center', color: PINK, fontSize: sq * 0.34, fontWeight: '900' }}>✕</Text>
+    </FullScreen>
   );
 }

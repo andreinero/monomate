@@ -1,7 +1,8 @@
 """Builds the two "meme moment" sounds (synthesized, unlike the wooden game sounds):
 - boom.wav: a loud, distorted bass boom with a long tail. The coach's blunder rage plays it four
   times: on each of the three white flashes and when the lasers hit.
-- horror.wav: a low, creepy hum with two heartbeats, for the horror ending.
+- horror.wav: 10 seconds of dark drone for the horror ending: it hits hard the moment the lights
+  go out, then a dissonant cluster of low tones hangs in the air and swells a little at the end.
 
 Run (Python with numpy, soundfile, scipy):  python scripts/make-meme-sounds.py
 """
@@ -35,18 +36,6 @@ def boom(length: float = 2.4) -> np.ndarray:
     return out * np.minimum(1, (length - x) / 0.3)  # no click at the end
 
 
-def heartbeat() -> np.ndarray:
-    """One 'lub-dub'."""
-    def beat(f: float) -> np.ndarray:
-        x = t(0.16)
-        return np.sin(2 * np.pi * f * x) * np.exp(-x * 30)
-    out = np.zeros(int(RATE * 0.5))
-    a, b = beat(55), beat(48) * 0.8
-    out[: len(a)] += a
-    out[int(RATE * 0.2): int(RATE * 0.2) + len(b)] += b
-    return out
-
-
 def place(track: np.ndarray, sound: np.ndarray, at: float, gain: float = 1.0) -> None:
     i = int(RATE * at)
     end = min(len(track), i + len(sound))
@@ -63,11 +52,29 @@ def finish(track: np.ndarray, name: str) -> None:
 
 finish(boom(), 'boom.wav')
 
-x = t(3.6)
-hum = np.sin(2 * np.pi * 49 * x) + np.sin(2 * np.pi * 51.5 * x)  # two close low notes "beat" slowly
-whine = np.sin(2 * np.pi * 1310 * x) * (0.5 + 0.5 * np.sin(2 * np.pi * 5 * x)) * 0.05  # faint, wobbling high tone
-air = sosfilt(butter(2, [300, 700], 'band', fs=RATE, output='sos'), rng.standard_normal(len(x))) * 0.25
-horror = (hum * 0.5 + whine + air) * np.minimum(1, x / 0.8)  # creeps in
-place(horror, heartbeat(), 1.0, 1.4)
-place(horror, heartbeat(), 2.1, 1.4)
-finish(horror, 'horror.wav')
+def drone(length: float = 10.0) -> np.ndarray:
+    """A clashing cluster of low tones (close pitches beat against each other), with a rumble under
+    it and a hard hit at the start."""
+    x = t(length)
+    tones = [(70, 0.34), (98, 0.28), (155.5, 0.44), (176.6, 0.57), (209.2, 0.35), (223.4, 0.37), (228.8, 0.71),
+             (277.5, 0.43), (281.6, 0.31), (297.9, 0.7), (302.7, 1.0), (311.2, 0.36), (421.6, 0.38), (515.4, 0.37)]
+    out = np.zeros(len(x))
+    for f, a in tones:
+        wobble = 1 + 0.003 * np.sin(2 * np.pi * rng.uniform(0.1, 0.4) * x + rng.uniform(0, 6.3))
+        phase = 2 * np.pi * np.cumsum(f * wobble) / RATE + rng.uniform(0, 6.3)
+        # Each tone is rich (a buzzy, reedy sound with many overtones), not a pure sine.
+        for k in range(1, 14):
+            if f * k > 6000:
+                break
+            out += a * np.sin(k * phase) / k ** 2.3
+    out /= np.abs(out).max()
+    rumble = sosfilt(butter(4, 220, 'low', fs=RATE, output='sos'), rng.standard_normal(len(x)))
+    rumble /= np.abs(rumble).max()
+    air = sosfilt(butter(2, [500, 4000], 'band', fs=RATE, output='sos'), rng.standard_normal(len(x)))
+    air /= np.abs(air).max()
+    # Loud for the first second and a half, then it settles, and swells a little at the very end.
+    env = np.interp(x, [0, 1.5, 2.1, 5.5, 7.0, 9.3, length], [1.0, 1.0, 0.5, 0.45, 0.28, 0.4, 0.0])
+    return np.tanh((out * 0.85 + rumble * 0.35 + air * 0.03) * env * 1.3)
+
+
+finish(drone(), 'horror.wav')
