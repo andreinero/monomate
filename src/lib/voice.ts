@@ -40,8 +40,16 @@ export function setVoiceEnabled(on: boolean) {
   if (!on) hush();
 }
 
+/**
+ * Sounds taken straight from the meme clips instead of recorded with TTS: the same in every
+ * language and for every coach. 'meme-fuckyou' is the "Fuck you." from the coach-rage meme clip.
+ */
+const MEME_CLIPS: Record<string, number> = {
+  'meme-fuckyou': require('../../assets/sounds/meme-fuckyou.m4a'),
+};
+
 export function hasVoice(key: string | undefined): boolean {
-  return !!key && key in VOICE_CLIPS;
+  return !!key && (key in VOICE_CLIPS || key in MEME_CLIPS);
 }
 
 export function isSpeaking() {
@@ -71,7 +79,7 @@ export function useSpeaking() {
 function getPlayer(voiceKey: string): AudioPlayer | null {
   // In German, the German recording of the line when there is one (else the English one).
   const de = lang() === 'de' ? VOICE_CLIPS_DE[voiceKey] : undefined;
-  const src = de ?? (VOICE_CLIPS as Record<string, number>)[voiceKey];
+  const src = de ?? (VOICE_CLIPS as Record<string, number>)[voiceKey] ?? MEME_CLIPS[voiceKey];
   if (!src) return null;
   const key = de ? `de:${voiceKey}` : voiceKey;
   let p = cache.get(key);

@@ -460,9 +460,9 @@ function GameScreenInner() {
           setFeedback(fb);
           explaining.current = isError(classification);
           const explain = settings.coachDetails !== false ? explainError({ classification, before, after, uci, mover: mv.color }) : null;
-          // Meme moments: on a blunder the coach loses it, like in the meme clip: it says "Fuck you!",
-          // the screen flashes, lightning from its eyes blows up the piece you just moved, and the
-          // board fills with rooks. Then it explains as usual.
+          // Meme moments: on a blunder the coach loses it, like in the meme clip: it says "Fuck you."
+          // (the sound from the clip), the screen flashes, lightning from its eyes blows up the piece
+          // you just moved, a last flash fades to black. Then it explains as usual.
           if (classification === 'blunder' && memes && !haunted) {
             const scream = rageLine(coach);
             if (scream) say(scream, 'surprised', { interrupt: true });

@@ -1760,11 +1760,6 @@
   "text": "There were some errors in your play. Let's study them."
  },
  {
-  "key": "sage-memerage-0",
-  "who": "sage",
-  "text": "Fuck you."
- },
- {
   "key": "sage-roast.hello-0",
   "who": "sage",
   "text": "Ah, welcome back. Do try not to embarrass us both too badly today, there's a dear."
@@ -6328,11 +6323,6 @@
   "key": "bolt-detail.review.errors-2",
   "who": "bolt",
   "text": "There were some errors in your play. Let's study them."
- },
- {
-  "key": "bolt-memerage-0",
-  "who": "bolt",
-  "text": "Fuck you."
  },
  {
   "key": "bolt-roast.hello-0",
@@ -10900,11 +10890,6 @@
   "text": "There were some errors in your play. Let's study them."
  },
  {
-  "key": "nova-memerage-0",
-  "who": "nova",
-  "text": "Fuck you."
- },
- {
   "key": "nova-roast.hello-0",
   "who": "nova",
   "text": "Welcome back, test subject! Let's see how badly the experiment fails today!"
@@ -15468,11 +15453,6 @@
   "key": "knox-detail.review.errors-2",
   "who": "knox",
   "text": "There were some errors in your play. Let's study them."
- },
- {
-  "key": "knox-memerage-0",
-  "who": "knox",
-  "text": "Fuck you."
  },
  {
   "key": "knox-roast.hello-0",
