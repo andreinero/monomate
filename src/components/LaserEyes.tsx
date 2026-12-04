@@ -2,7 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { Animated, Easing, Image, StyleSheet, View } from 'react-native';
 import { PORTRAITS } from '../assets/portraits';
 import type { Who } from './Portrait';
-import { B, C } from '../lib/theme';
+import { B, BOARD_THEMES, C } from '../lib/theme';
+import { useSettings } from '../lib/storage';
+import { PieceIcon } from './PieceIcon';
 import { playSound } from '../lib/sound';
 
 /** Where the eyes are in each portrait, as a share of its width/height. */
@@ -22,7 +24,11 @@ export function squareCenter(square: string, size: number, orientation: 'w' | 'b
 
 /** When the explosion hits (ms after the start). The game plays the bot's move at this moment. */
 export const LASER_HIT_MS = 1300;
-const TOTAL_MS = 2700;
+/** Then the board fills up with rooks, square by square, and they stay for a moment. */
+const ROOKS_FROM_MS = 1750;
+const ROOKS_FILL_MS = 650;
+const ROOKS_GONE_MS = 3500;
+const TOTAL_MS = 3800;
 
 const RED = '#FF1A1A';
 
@@ -30,7 +36,29 @@ const RED = '#FF1A1A';
  * The bot's revenge (Meme moments): its face drops in over the board, its eyes glow red, two lasers
  * shoot at `target` and it explodes. Drawn over the board (pass the board's size); never blocks touches.
  */
-export function LaserEyes({ size, orientation, target, who, initial, onDone }: { size: number; orientation: 'w' | 'b'; target: string; who?: Who; initial: string; onDone: () => void }) {
+export function LaserEyes({
+  size,
+  orientation,
+  target,
+  who,
+  initial,
+  rookColor,
+  onDone,
+}: {
+  size: number;
+  orientation: 'w' | 'b';
+  target: string;
+  who?: Who;
+  initial: string;
+  /** Colour of the rooks that fill the board at the end (yours). */
+  rookColor: 'w' | 'b';
+  onDone: () => void;
+}) {
+  const settings = useSettings();
+  const theme = BOARD_THEMES[settings.boardTheme as keyof typeof BOARD_THEMES] ?? BOARD_THEMES.mono;
+  const [rooks] = useState(() => new Animated.Value(0));
+  // Each square gets its rook at a random moment while the board fills.
+  const [order] = useState(() => Array.from({ length: 64 }, () => Math.random() * 0.85));
   const [drop] = useState(() => new Animated.Value(0));
   const [glow] = useState(() => new Animated.Value(0));
   const [beam] = useState(() => new Animated.Value(0));
@@ -52,15 +80,24 @@ export function LaserEyes({ size, orientation, target, who, initial, onDone }: {
         Animated.timing(beam, { toValue: 0, duration: 120, ...native }),
       ]),
       Animated.sequence([Animated.delay(LASER_HIT_MS), Animated.timing(boom, { toValue: 1, duration: 650, easing: Easing.out(Easing.cubic), ...native })]),
+      Animated.sequence([
+        Animated.delay(ROOKS_FROM_MS),
+        Animated.timing(rooks, { toValue: 1, duration: ROOKS_FILL_MS, easing: Easing.linear, ...native }),
+        Animated.delay(ROOKS_GONE_MS - ROOKS_FROM_MS - ROOKS_FILL_MS),
+        Animated.timing(rooks, { toValue: 2, duration: 250, ...native }),
+      ]),
     ]).start();
+    // Wooden clacks while the rooks land.
+    const clacks = [0, 90, 170, 240, 310, 370, 430, 490, 550, 610].map((ms, i) => setTimeout(() => playSound(i % 3 === 2 ? 'capture' : 'move'), ROOKS_FROM_MS + ms));
     // The zaps start with the beams; the sound's bang lands on the hit.
     const zap = setTimeout(() => playSound('laser'), 580);
     const done = setTimeout(onDone, TOTAL_MS);
     return () => {
       clearTimeout(zap);
       clearTimeout(done);
+      clacks.forEach(clearTimeout);
     };
-  }, [drop, glow, beam, boom, onDone]);
+  }, [drop, glow, beam, boom, rooks, onDone]);
 
   const face = Math.round(size * 0.36);
   const faceLeft = (size - face) / 2;
@@ -165,6 +202,28 @@ export function LaserEyes({ size, orientation, target, who, initial, onDone }: {
           ))}
         </Animated.View>
       </Animated.View>
+      {/* The rook flood: a rook pops onto every square (over the face too), then they all vanish. */}
+      {order.map((at, i) => {
+        const col = i % 8;
+        const row = Math.floor(i / 8);
+        return (
+          <Animated.View
+            key={i}
+            style={{
+              position: 'absolute',
+              left: col * sq,
+              top: row * sq,
+              width: sq,
+              height: sq,
+              backgroundColor: (col + row) % 2 === 0 ? theme.light : theme.dark,
+              opacity: rooks.interpolate({ inputRange: [0, at, at + 0.04, 1, 2], outputRange: [0, 0, 1, 1, 0], extrapolate: 'clamp' }),
+              transform: [{ scale: rooks.interpolate({ inputRange: [0, at, at + 0.08, at + 0.15, 2], outputRange: [0.2, 0.2, 1.25, 1, 1], extrapolate: 'clamp' }) }],
+            }}
+          >
+            <PieceIcon code={`${rookColor}r`} size={sq} />
+          </Animated.View>
+        );
+      })}
       {/* On top of the face, so the beams come out of its eyes. */}
       {eyePts.map(laser)}
     </View>

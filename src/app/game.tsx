@@ -4,7 +4,7 @@ import { Pressable } from '../components/Press';
 import { router, useLocalSearchParams, Stack } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
-import { Chess, type Move, type Square } from 'chess.js';
+import { Chess, type Move } from 'chess.js';
 import { Board, type Arrow } from '../components/Board';
 import { ArrowKeys, BoardFrame, Btn, Chips, EVAL_BAR_WIDTH, EvalBar, IconBtn, MoveList, MoveTable, PlayerTag, SIDE_PANEL, Slab, SpeechBubble, TAG_HEIGHT, Text, Toolbar, WideBoard, useWide } from '../components/ui';
 import { playSound } from '../lib/sound';
@@ -14,7 +14,7 @@ import { material } from '../lib/material';
 import { useMyName } from '../lib/myName';
 import { classifyMove, evaluatePosition, isError, judgeMove, uciToMove, CLASS_META, LIVE_SEARCH, type PositionEval } from '../engine/analysis';
 import { coachOnOpponentMove, coachOnPlayerMove, moodFor, type CoachFeedback } from '../engine/coach';
-import { fixedLine, getCoach, line, type Spoken } from '../engine/coaches';
+import { fixedLine, getCoach, line, rageLine, type Spoken } from '../engine/coaches';
 import { isWho, type Mood } from '../components/Portrait';
 import { hush, isSpeaking, playVoice, setVoiceEnabled, waitForVoice } from '../lib/voice';
 import { botFace, botReaction, botSays } from '../engine/botTalk';
@@ -104,6 +104,10 @@ function GameScreenInner() {
   const [shakeX] = useState(() => new Animated.Value(0));
   const rootRef = useRef<React.ComponentRef<typeof View>>(null);
   const endLaser = useCallback(() => setLaser(null), []);
+  const shakeBoard = useCallback(
+    () => Animated.sequence([10, -9, 7, -5, 3, 0].map((v) => Animated.timing(shakeX, { toValue: v, duration: 45, useNativeDriver: true }))).start(),
+    [shakeX],
+  );
   const boardRef = useRef<React.ComponentRef<typeof View>>(null);
   const [hello] = useState(() => line(coach, 'hello'));
   const [coachChips, setCoachChips] = useState<string[]>([]);
@@ -321,33 +325,11 @@ function GameScreenInner() {
       if (mode === 'coach') await waitForVoice(explaining.current ? 12000 : 1500);
       // The position may have changed meanwhile (Undo / Retry): never play a stale move.
       if (!alive.current || over.current || !uci || chess.fen() !== fenAtStart) return;
-      // Meme moments: you were crushing the bot and just threw it away (left a piece to be taken,
-      // or let a sure mate slip). It swears, fires lasers from its eyes, and only then moves.
-      const before = botEval.current;
-      const victim = chess.get(uci.slice(2, 4) as Square);
-      const hung = !!victim && victim.color === playerColor && victim.type !== 'p';
-      const lostMate = before !== undefined && before <= -9000 && seen.cp !== undefined && seen.cp > -9000;
-      const rage = mode === 'bot' && memes && seen.cp !== undefined && before !== undefined && before <= -800 && seen.cp - before >= 250 && (hung || lostMate);
-      if (rage) {
-        botEval.current = seen.cp;
-        sinceTalk.current = 0;
-        const s = botSays(bot, 'rage');
-        if (s) {
-          setBotLine(s.text);
-          setBotVoiceKey(s.voice);
-        }
-        setBotMood('happy');
-        // Aim at the piece it takes, or else at the piece you just moved.
-        setLaser({ target: hung ? uci.slice(2, 4) : (chess.history({ verbose: true }).at(-1)?.to ?? uci.slice(2, 4)), key: Date.now() });
-        await wait(LASER_HIT_MS);
-        if (!alive.current || over.current || chess.fen() !== fenAtStart) return;
-        Animated.sequence([10, -9, 7, -5, 3, 0].map((v) => Animated.timing(shakeX, { toValue: v, duration: 45, useNativeDriver: true }))).start();
-      }
       const mv = applyMove(uciToMove(uci));
       setArrows([]);
       // Bots react to how the game is going (nervous, stubborn, gloating); chatty bots (Whiskas)
       // also comment on checks and captures now and then.
-      if (mv && mode === 'bot' && !rage && !chess.isGameOver()) {
+      if (mv && mode === 'bot' && !chess.isGameOver()) {
         sinceTalk.current++;
         const view = seen.cp === undefined ? undefined : { now: seen.cp, before: botEval.current };
         botEval.current = seen.cp;
@@ -374,7 +356,7 @@ function GameScreenInner() {
     } finally {
       if (alive.current) setThinking(false);
     }
-  }, [applyMove, bot, chess, coach, engine, memes, mode, playerColor, prefetchEval, say, shakeX, tag]);
+  }, [applyMove, bot, chess, coach, engine, mode, prefetchEval, say, tag]);
 
   // Start: bot moves first if the player is Black.
   useEffect(() => {
@@ -441,6 +423,14 @@ function GameScreenInner() {
           setFeedback(fb);
           explaining.current = isError(classification);
           const explain = settings.coachDetails !== false ? explainError({ classification, before, after, uci, mover: mv.color }) : null;
+          // Meme moments: on a blunder the coach loses it. It screams, lasers fly from its eyes at the
+          // piece you just moved, and the board fills with rooks. Then it explains as usual.
+          if (classification === 'blunder' && memes) {
+            const scream = rageLine(coach);
+            if (scream) say(scream, 'surprised', { interrupt: true });
+            setLaser({ target: mv.to, key: Date.now() });
+            setTimeout(() => alive.current && shakeBoard(), LASER_HIT_MS);
+          }
           say({ text: fb.text, voice: fb.voice, chips: fb.chips }, moodFor(classification), { cls: classification, arrow: fb.arrow, explain });
           if (fb.suggestRetry && !chess.isGameOver()) {
             setThinking(false);
@@ -455,7 +445,7 @@ function GameScreenInner() {
       }
       botTurn();
     },
-    [applyMove, awaiting, botTurn, chess, coach, engine, mode, playerColor, result, say, settings.coachDetails, tag, thinking],
+    [applyMove, awaiting, botTurn, chess, coach, engine, memes, mode, playerColor, result, say, settings.coachDetails, shakeBoard, tag, thinking],
   );
 
   const retry = () => {
@@ -677,8 +667,9 @@ function GameScreenInner() {
                   size={size}
                   orientation={orientation}
                   target={laser.target}
-                  who={botWho}
-                  initial={bot.name[0]}
+                  who={coach.who}
+                  initial={coach.name.replace('Coach ', '')[0]}
+                  rookColor={playerColor}
                   onDone={endLaser}
                 />
               )}

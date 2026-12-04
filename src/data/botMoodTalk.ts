@@ -3,14 +3,12 @@
  * - nervous: you are clearly better.
  * - doomed: you are winning easily or have a mate. The bot knows it should resign but won't.
  * - gloat: your last move threw away a lot (a hanging piece, a missed mate).
- * - rage: you were crushing the bot and then blundered: its laser-eyes moment (Meme moments).
- *   Plain swear words only; Pip is a child, so she never swears.
  * - haunt: the horror ending after you checkmate it (Meme moments).
  * Original lines, written for MonoMate. Each one is recorded in the bot's voice
  * (keys `<bot>-talk.<kind>-<i>`), so keep them plain, speakable sentences.
  * German versions live in src/i18n/de/voice.json under the same keys.
  */
-export type MoodTalk = { nervous: string[]; doomed: string[]; gloat: string[]; rage: string[]; haunt: string[] };
+export type MoodTalk = { nervous: string[]; doomed: string[]; gloat: string[]; haunt: string[] };
 
 export const BOT_MOOD_TALK: Record<string, MoodTalk> = {
   biscuit: {
@@ -32,10 +30,6 @@ export const BOT_MOOD_TALK: Record<string, MoodTalk> = {
       'Thank you. I was only waiting.',
       'You looked away for one moment. That is all a cat needs.',
       'And now the mouse walks into the open.',
-    ],
-    rage: [
-      'Fuck you.',
-      'Fuck you. Politely.',
     ],
     haunt: [
       'I will be watching you. From under the bed.',
@@ -61,10 +55,6 @@ export const BOT_MOOD_TALK: Record<string, MoodTalk> = {
       'Wait, really? Thank you!',
       'Hehe. I saw that one!',
     ],
-    rage: [
-      'Pew pew pew! Hehe!',
-      'Laser eyes! I did not know I could do that!',
-    ],
     haunt: [
       'Hehe. Let us play again. Forever.',
     ],
@@ -88,10 +78,6 @@ export const BOT_MOOD_TALK: Record<string, MoodTalk> = {
       'Ooh, I will take that, if you do not mind.',
       'Careful, dear. Grandmas notice everything.',
       'Well, well. That was a little gift for me.',
-    ],
-    rage: [
-      'Fuck you, dear.',
-      'Oh, fuck you, sweetheart.',
     ],
     haunt: [
       'Come back soon, dear. I will be waiting. Always.',
@@ -117,10 +103,6 @@ export const BOT_MOOD_TALK: Record<string, MoodTalk> = {
       'Thank you very much. I will be taking that.',
       'The fox is back in the game.',
     ],
-    rage: [
-      'Fuck you! Gotcha!',
-      'Fuck you very much.',
-    ],
     haunt: [
       'Nice win. Now look behind you.',
     ],
@@ -144,10 +126,6 @@ export const BOT_MOOD_TALK: Record<string, MoodTalk> = {
       'Thank you. The balance has shifted.',
       'Patience. And there it is.',
       'That was not part of your plan, was it?',
-    ],
-    rage: [
-      'Fuck you.',
-      'Fuck you. Very patiently.',
     ],
     haunt: [
       'I do not sleep. I study. Now I will study you.',
@@ -173,10 +151,6 @@ export const BOT_MOOD_TALK: Record<string, MoodTalk> = {
       'Now the attack begins.',
       'You just handed me the initiative. Thank you.',
     ],
-    rage: [
-      'Fuck you!',
-      'Fuck you! Here comes the attack!',
-    ],
     haunt: [
       'This is not over. I will remember this.',
     ],
@@ -200,10 +174,6 @@ export const BOT_MOOD_TALK: Record<string, MoodTalk> = {
       'That pawn mattered. Now it is mine.',
       'A mistake. Thank you.',
       'Precision always finds the mistakes.',
-    ],
-    rage: [
-      'Fuck you. Precisely.',
-      'Fuck you.',
     ],
     haunt: [
       'I will remember every move you made. Every single one.',
@@ -229,10 +199,6 @@ export const BOT_MOOD_TALK: Record<string, MoodTalk> = {
       'Thank you. The combination is mine now.',
       'And the fireworks begin.',
     ],
-    rage: [
-      'Fuck you! Boom!',
-      'Fuck you! Fireworks!',
-    ],
     haunt: [
       'You saw the combination. But did you see me?',
     ],
@@ -257,10 +223,6 @@ export const BOT_MOOD_TALK: Record<string, MoodTalk> = {
       'Thank you. Now the hunt is mine.',
       'And now you are the prey.',
     ],
-    rage: [
-      'Fuck you. Now the hunt is mine.',
-      'Fuck you.',
-    ],
     haunt: [
       'The hunter never forgets its prey.',
     ],
@@ -284,10 +246,6 @@ export const BOT_MOOD_TALK: Record<string, MoodTalk> = {
       'THANK YOU FOR THE MATERIAL, HUMAN.',
       'EVALUATION RESTORED. VICTORY CHANCE RISING.',
       'THE ERROR IS IN THE HUMAN. NOT IN ME.',
-    ],
-    rage: [
-      'FUCK YOU, HUMAN.',
-      'LASERS ENGAGED. FUCK YOU.',
     ],
     haunt: [
       'SYSTEM REBOOTING. I WILL BE BACK.',

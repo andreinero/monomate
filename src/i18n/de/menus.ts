@@ -125,8 +125,8 @@ const de: Record<string, string> = {
   'Bot pictures': 'Bot-Bilder',
   'Bot chat': 'Bot-Sprüche',
   'Meme moments': 'Meme-Momente',
-  'Throw away a won game against a bot and it gets its revenge: it swears at you and fires lasers from its eyes. Checkmate a bot and the lights may go out for a little horror ending. Turn it off for normal, family-friendly games.':
-    'Verspielst du gegen einen Bot eine gewonnene Partie, rächt er sich: Er flucht dich an und schießt Laser aus seinen Augen. Setzt du einen Bot matt, geht vielleicht das Licht aus – für ein kleines Horror-Ende. Schalte es aus für normale, familienfreundliche Partien.',
+  'Make a blunder with your coach watching (in a coach game or in game review) and the coach loses it: it swears at you, fires lasers from its eyes and fills the board with rooks. Checkmate a bot and the lights may go out for a little horror ending. Turn it off for normal, family-friendly games.':
+    'Machst du einen Patzer, während dein Coach zuschaut (in einer Coach-Partie oder in der Analyse), rastet er aus: Er flucht dich an, schießt Laser aus seinen Augen und füllt das Brett mit Türmen. Setzt du einen Bot matt, geht vielleicht das Licht aus – für ein kleines Horror-Ende. Schalte es aus für normale, familienfreundliche Partien.',
   'Bots greet you, comment on the game and say something when it ends, in text and with their voice. Turn it off for quiet games against bots. Your coach keeps talking in coach games.':
     'Bots begrüßen dich, kommentieren die Partie und sagen am Ende etwas – als Text und mit ihrer Stimme. Schalte es aus für ruhige Partien gegen Bots. Dein Coach redet in Coach-Partien weiter.',
   'Show legal moves': 'Mögliche Züge zeigen',

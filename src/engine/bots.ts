@@ -5,7 +5,7 @@ import { BOT_MOOD_TALK } from '../data/botMoodTalk';
 import { t } from '../lib/i18n';
 
 /** Things a bot can say: at the start/end, and (for chatty bots) during the game. */
-export type BotTalkKind = 'greeting' | 'win' | 'lose' | 'draw' | 'move' | 'capture' | 'check' | 'hurt' | 'nervous' | 'doomed' | 'gloat' | 'rage' | 'haunt';
+export type BotTalkKind = 'greeting' | 'win' | 'lose' | 'draw' | 'move' | 'capture' | 'check' | 'hurt' | 'nervous' | 'doomed' | 'gloat' | 'haunt';
 export const DRAW_LINE = 'A draw — well fought.';
 
 export type Bot = {

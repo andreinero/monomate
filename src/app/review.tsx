@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useMyName } from '../lib/myName';
 import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useLocalSearchParams, Stack } from 'expo-router';
@@ -11,7 +11,8 @@ import { useEngine, CancelledError } from '../engine/EngineProvider';
 import { material } from '../lib/material';
 import { CLASS_META, isError, accuracyToRating, formatScore, gameAccuracy, reviewGame, type Classification, type GameReview, type ReviewStep } from '../engine/analysis';
 import { coachOnOpponentReviewMove, coachOnPlayerMove, moodFor } from '../engine/coach';
-import { detail, getCoach, joinSpoken, reviewLine, type Coach, type Spoken } from '../engine/coaches';
+import { detail, getCoach, joinSpoken, rageLine, reviewLine, type Coach, type Spoken } from '../engine/coaches';
+import { LaserEyes } from '../components/LaserEyes';
 import { hush, isSpeaking, playVoice, setVoiceEnabled, waitForVoice } from '../lib/voice';
 import { Portrait, type Mood } from '../components/Portrait';
 import { bookDepth, openingName } from '../engine/openings';
@@ -189,10 +190,19 @@ export default function ReviewScreen() {
 
   // The coach picks one of several lines at random — once per move (and once for the summary),
   // so re-renders never swap the line mid-sentence.
-  const step = useMemo(
-    () => (review && game && !showSummary ? stepView(review, game, ply, coach, settings.coachDetails !== false) : null),
-    [review, game, ply, coach, settings.coachDetails, showSummary],
-  );
+  // Meme moments: on one of your blunders the coach screams first, and fires lasers from its eyes.
+  const memes = settings.memes !== false;
+  const step = useMemo(() => {
+    if (!review || !game || showSummary) return null;
+    const s = stepView(review, game, ply, coach, settings.coachDetails !== false);
+    const blunder = ply > 0 && review.moves[ply - 1].classification === 'blunder' && !s.theirs;
+    const scream = memes && blunder ? rageLine(coach) : null;
+    if (!scream) return { ...s, scream: false };
+    return { ...s, text: `${scream.text} ${s.text}`, voice: [...(scream.voice ?? []), ...(s.voice ?? [])], scream: true };
+  }, [review, game, ply, coach, settings.coachDetails, showSummary, memes]);
+  /** The move whose laser show has already played (so it plays once each time you arrive). */
+  const [laserDone, setLaserDone] = useState<number | null>(null);
+  const endLaser = useCallback(() => setLaserDone(ply), [ply]);
   const summaryLine = useMemo(() => (review && game ? summary(review, game, coach) : null), [review, game, coach]);
 
   const total = review?.moves.length ?? 0;
@@ -464,14 +474,28 @@ export default function ReviewScreen() {
           <NameLine name={(orientation === 'w' ? names.b : names.w).toUpperCase()} fen={fens[ply]} color={orientation === 'w' ? 'b' : 'w'} />
           <View style={{ flexDirection: 'row', alignSelf: 'center' }}>
             <EvalBar score={review.evals[ply]} height={size} flipped={orientation === 'b'} />
-            <Board
-              fen={fens[ply]}
-              size={size}
-              orientation={orientation}
-              lastMove={move ? { from: move.uci.slice(0, 2), to: move.uci.slice(2, 4) } : null}
-              arrows={arrows}
-              badge={move && meta ? { square: move.uci.slice(2, 4), color: meta.color, symbol: meta.symbol } : null}
-            />
+            <View>
+              <Board
+                fen={fens[ply]}
+                size={size}
+                orientation={orientation}
+                lastMove={move ? { from: move.uci.slice(0, 2), to: move.uci.slice(2, 4) } : null}
+                arrows={arrows}
+                badge={move && meta ? { square: move.uci.slice(2, 4), color: meta.color, symbol: meta.symbol } : null}
+              />
+              {move && step?.scream && !fastForward && laserDone !== ply && (
+                <LaserEyes
+                  key={ply}
+                  size={size}
+                  orientation={orientation}
+                  target={move.uci.slice(2, 4)}
+                  who={coach.who}
+                  initial={coach.name.replace('Coach ', '')[0]}
+                  rookColor={move.color}
+                  onDone={endLaser}
+                />
+              )}
+            </View>
           </View>
           <NameLine name={(orientation === 'w' ? names.w : names.b).toUpperCase()} fen={fens[ply]} color={orientation} />
         </View>

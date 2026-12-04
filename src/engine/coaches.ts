@@ -4,6 +4,7 @@ import roastExtra2 from '../data/roastExtra2.json';
 import roastBrutal from '../data/roastBrutal.json';
 import roastBrutal2 from '../data/roastBrutal2.json';
 import roastShort from '../data/roastShort.json';
+import { COACH_RAGE } from '../data/coachRage';
 import extraLines from '../data/extraCoachLines.json';
 import extraLines2 from '../data/extraCoachLines2.json';
 import detailVariants from '../data/detailVariants.json';
@@ -411,6 +412,14 @@ export function line(coach: Coach, cat: ArrayCat, maxWords = IN_GAME_WORDS): Spo
   return said(`${coach.id}-${cat}-${i}`, arr[i]);
 }
 
+/** Meme moments: what the coach screams when you blunder, before the laser eyes fire. */
+export function rageLine(coach: Coach): Spoken | null {
+  const arr = COACH_RAGE[coach.id];
+  if (!arr?.length) return null;
+  const i = nextIndex(`${coach.id}:memerage`, arr.length);
+  return said(`${coach.id}-memerage-${i}`, arr[i]);
+}
+
 export function praiseLine(coach: Coach, cat: PraiseCat): Spoken {
   // Roast mode: every bit of praise is backhanded.
   const r = roast(coach, cat === 'book' ? 'book' : 'praise', 1, IN_GAME_WORDS);
@@ -464,6 +473,8 @@ export function allCoachVoiceLines(): { key: string; who: string; text: string }
       out.push({ key: `${c.id}-detail.${id}-0`, who: c.id, text });
       (DETAIL_VARIANTS[id] ?? []).forEach((t, i) => out.push({ key: `${c.id}-detail.${id}-${i + 1}`, who: c.id, text: t }));
     }
+    // Meme moments: screamed, in the furious voice.
+    (COACH_RAGE[c.id] ?? []).forEach((text, i) => out.push({ key: `${c.id}-memerage-${i}`, who: `${c.id}-angry`, text }));
     // Blunders are screamed: the brutal blunder lines, and a second, screamed recording of the
     // brutal explanations ("roastrage"), use the coach's furious voice (make-voices.py: "<id>-angry").
     // Everything else keeps the normal voice.

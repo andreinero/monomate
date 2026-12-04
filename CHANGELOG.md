@@ -16,6 +16,9 @@ before that is written down here from the work log, because no copies of the old
   - **Horror ending:** checkmate a bot and, half the time, the lights go out. The bot's face turns
     dark with red eyes, its king glows pink, and it whispers a creepy line.
   - New sounds for both (scripts/make-meme-sounds.py) and new voice lines in English and German.
+- Changed the laser eyes: now the **coach** does it, not the bots. Blunder in a coach game, or reach
+  one of your blunders in game review, and the coach screams "Fuck you!" in its angry voice, fires
+  lasers at your piece, and the board fills up with rooks. The bots no longer swear.
 
 ## 30 November 2026
 - **Bot pictures** and **Bot chat** switches in Me → settings. Turn off the bots' portraits (a letter
