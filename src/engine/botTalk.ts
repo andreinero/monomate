@@ -27,22 +27,45 @@ export function botSays(bot: Bot, kind: BotTalkKind): { text: string; voice: str
   return { text: voiceText(l.voice, l.text), voice: l.voice };
 }
 
+/** How the game looks to the bot, in centipawns from its side: now, and at its previous move. */
+export type BotView = { now: number; before?: number };
+
+// Mates count as ±10000; cap them so "mate in 3" vs "mate in 5" isn't a big swing.
+const cap = (cp: number) => Math.max(-2000, Math.min(2000, cp));
+
 /**
- * Should a chatty bot say something after its move? Reacts to checks and captures,
- * and now and then just muses — but never more often than every other move.
+ * Should the bot say something after its move? First it reacts to how the game is going:
+ * it gloats when you just threw away a lot, and gets nervous (or stubbornly refuses to resign)
+ * when you are winning. Chatty bots (Whiskas) also comment on checks and captures, and now and
+ * then just muse. Apart from gloating, never more often than every other move.
  */
-export function botReaction(bot: Bot, mv: Move, playerMove: Move | undefined, movesSinceTalk: number): BotTalkKind | null {
-  if (!bot.talk || movesSinceTalk < 2) return null;
+export function botReaction(bot: Bot, mv: Move, playerMove: Move | undefined, movesSinceTalk: number, view?: BotView): BotTalkKind | null {
+  const has = (k: BotTalkKind) => !!bot.talk?.[k]?.length;
+  if (view) {
+    const now = cap(view.now);
+    // Your last move swung the game by 3+ pawns in the bot's favour: a blunder.
+    if (view.before !== undefined && now - cap(view.before) >= 300 && has('gloat')) return 'gloat';
+    if (movesSinceTalk >= 2) {
+      if (now <= -800 && has('doomed') && Math.random() < 0.5) return 'doomed';
+      if (now <= -250 && has('nervous') && Math.random() < 0.4) return 'nervous';
+    }
+  }
+  if (movesSinceTalk < 2) return null;
   const piece = (p?: string) => !!p && p !== 'p';
-  if (mv.san.includes('+') && Math.random() < 0.5) return 'check';
-  if (piece(mv.captured) && Math.random() < 0.6) return 'capture';
-  if (piece(playerMove?.captured) && Math.random() < 0.5) return 'hurt';
-  if (movesSinceTalk >= 4 && Math.random() < 0.35) return 'move';
+  if (has('check') && mv.san.includes('+') && Math.random() < 0.5) return 'check';
+  if (has('capture') && piece(mv.captured) && Math.random() < 0.6) return 'capture';
+  if (has('hurt') && piece(playerMove?.captured) && Math.random() < 0.5) return 'hurt';
+  if (has('move') && movesSinceTalk >= 4 && Math.random() < 0.35) return 'move';
   return null;
+}
+
+/** The bot's face for how the game is going (from its side, in centipawns). */
+export function botFace(cp: number): 'happy' | 'surprised' | 'sad' {
+  return cp <= -800 ? 'sad' : cp <= -250 ? 'surprised' : 'happy';
 }
 
 /** Every recordable bot line, for scripts/export-voice-lines.ts. */
 export function allBotVoiceLines(bots: Bot[]): { key: string; who: string; text: string }[] {
-  const kinds: BotTalkKind[] = ['greeting', 'win', 'lose', 'draw', 'move', 'capture', 'check', 'hurt'];
+  const kinds: BotTalkKind[] = ['greeting', 'win', 'lose', 'draw', 'move', 'capture', 'check', 'hurt', 'nervous', 'doomed', 'gloat'];
   return bots.flatMap((b) => kinds.flatMap((k) => pool(b, k).map((l) => ({ key: l.voice, who: b.id, text: l.text }))));
 }

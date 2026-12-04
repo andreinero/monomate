@@ -1,10 +1,11 @@
 import { Chess } from 'chess.js';
 import type { AnalyzeOptions, EngineResult } from './EngineProvider';
 import { WHISKAS_TALK } from '../data/whiskasTalk';
+import { BOT_MOOD_TALK } from '../data/botMoodTalk';
 import { t } from '../lib/i18n';
 
 /** Things a bot can say: at the start/end, and (for chatty bots) during the game. */
-export type BotTalkKind = 'greeting' | 'win' | 'lose' | 'draw' | 'move' | 'capture' | 'check' | 'hurt';
+export type BotTalkKind = 'greeting' | 'win' | 'lose' | 'draw' | 'move' | 'capture' | 'check' | 'hurt' | 'nervous' | 'doomed' | 'gloat';
 export const DRAW_LINE = 'A draw — well fought.';
 
 export type Bot = {
@@ -137,6 +138,9 @@ export const BOTS: Bot[] = [
   },
 ];
 
+// Every bot reacts when the game turns against it, or when you blunder (src/data/botMoodTalk.ts).
+for (const b of BOTS) b.talk = { ...b.talk, ...BOT_MOOD_TALK[b.id] };
+
 export function getBot(id: string | undefined): Bot {
   return BOTS.find((b) => b.id === id) ?? BOTS.find((b) => b.id === 'juno')!;
 }
@@ -169,7 +173,15 @@ const moverCp = (cp: number, mover: 'w' | 'b') => Math.max(-10000, Math.min(1000
  * Pick a move for a bot (UCI). Weaker bots search less deeply and stray further from the best
  * move — but like real beginners they still grab a hanging queen nearly every time.
  */
-export async function chooseBotMove(analyze: Analyze, fen: string, bot: Bot, tag: string, timeLeftMs?: number): Promise<string | null> {
+export async function chooseBotMove(
+  analyze: Analyze,
+  fen: string,
+  bot: Bot,
+  tag: string,
+  timeLeftMs?: number,
+  /** Told how good the position is for the bot, in centipawns (mates count as huge). */
+  onEval?: (cp: number) => void,
+): Promise<string | null> {
   const chess = new Chess(fen);
   const legal = chess.moves({ verbose: true });
   if (!legal.length) return null;
@@ -192,6 +204,7 @@ export async function chooseBotMove(analyze: Analyze, fen: string, bot: Bot, tag
     const extra = timeLeftMs === undefined ? 10000 : Math.min((budget ?? 0) * 2, timeLeftMs - 10000);
     if (extra >= 500) r = await analyze(fen, { depth: bot.minDepth, movetime: extra, multipv: Math.min(bot.multipv, legal.length), tag });
   }
+  if (r.lines[0]) onEval?.(moverCp(r.lines[0].score.cp, chess.turn()));
   const lines = r.lines.filter((l) => l.pv.length);
   if (!lines.length) return r.bestmove ?? random();
   if (lines.length === 1 || bot.spread === 0) return lines[0].pv[0];

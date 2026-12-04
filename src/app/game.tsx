@@ -17,7 +17,8 @@ import { coachOnOpponentMove, coachOnPlayerMove, moodFor, type CoachFeedback } f
 import { fixedLine, getCoach, line, type Spoken } from '../engine/coaches';
 import { isWho, type Mood } from '../components/Portrait';
 import { hush, isSpeaking, playVoice, setVoiceEnabled, waitForVoice } from '../lib/voice';
-import { botReaction, botSays } from '../engine/botTalk';
+import { botFace, botReaction, botSays } from '../engine/botTalk';
+import { WinShine } from '../components/WinShine';
 import { bookDepth, openingName } from '../engine/openings';
 import { newId, store, useSettings, useStored, type SavedGame } from '../lib/storage';
 import { ratingDelta, signed } from '../lib/elo';
@@ -90,6 +91,10 @@ function GameScreenInner() {
   const [botLine, setBotLine] = useState(greeting?.text ?? voiceText(`${bot.id}-greeting-0`, bot.greeting));
   /** Bot moves since the bot last said something (chatty bots only). */
   const sinceTalk = useRef(0);
+  /** How good the game looked to the bot at its last move (centipawns, its side). */
+  const botEval = useRef<number | undefined>(undefined);
+  /** You beat the bot: the board shines before the result popup opens. */
+  const [shine, setShine] = useState(false);
   const [hello] = useState(() => line(coach, 'hello'));
   const [coachChips, setCoachChips] = useState<string[]>([]);
   const [botVoiceKey, setBotVoiceKey] = useState<string | undefined>(greeting?.voice);
@@ -165,7 +170,13 @@ function GameScreenInner() {
       setClock((c) => c && stopClock(c, Date.now()));
       setTimeout(() => playSound('end'), 260);
       setResult(r);
-      setShowResult(true);
+      const youWon = mode !== 'local' && r.result !== '1/2-1/2' && (r.result === '1-0') === (playerColor === 'w');
+      if (youWon) {
+        setShine(true);
+        setTimeout(() => {
+          if (alive.current) setShowResult(true);
+        }, 1900);
+      } else setShowResult(true);
       const g: SavedGame = {
         id: gameId.current,
         date: Date.now(),
@@ -267,7 +278,8 @@ function GameScreenInner() {
       // On the clock, the bot budgets its thinking time so it never loses on time.
       const c = clockRef.current;
       const timeLeft = c ? remaining(c, chess.turn() as Side, Date.now()) : undefined;
-      const uci = await chooseBotMove(engine.analyze, fenAtStart, bot, tag, timeLeft);
+      const seen: { cp?: number } = {};
+      const uci = await chooseBotMove(engine.analyze, fenAtStart, bot, tag, timeLeft, (cp) => (seen.cp = cp));
       const elapsed = Date.now() - t0;
       // A short, human-looking pause — but not when its clock is running low.
       if (elapsed < 700 && (timeLeft === undefined || timeLeft > 30000)) await wait(700 - elapsed + Math.random() * 400);
@@ -278,17 +290,20 @@ function GameScreenInner() {
       if (!alive.current || over.current || !uci || chess.fen() !== fenAtStart) return;
       const mv = applyMove(uciToMove(uci));
       setArrows([]);
-      // Chatty bots (Whiskas) comment on the game now and then.
+      // Bots react to how the game is going (nervous, stubborn, gloating); chatty bots (Whiskas)
+      // also comment on checks and captures now and then.
       if (mv && mode === 'bot' && !chess.isGameOver()) {
         sinceTalk.current++;
-        const kind = botReaction(bot, mv, chess.history({ verbose: true }).at(-2), sinceTalk.current);
+        const view = seen.cp === undefined ? undefined : { now: seen.cp, before: botEval.current };
+        botEval.current = seen.cp;
+        const kind = botReaction(bot, mv, chess.history({ verbose: true }).at(-2), sinceTalk.current, view);
         const s = kind && botSays(bot, kind);
         if (s) {
           sinceTalk.current = 0;
           setBotLine(s.text);
           setBotVoiceKey(s.voice);
-          setBotMood(kind === 'capture' || kind === 'check' ? 'happy' : 'neutral');
-        }
+          setBotMood(kind === 'doomed' ? 'sad' : kind === 'nervous' ? 'surprised' : kind === 'capture' || kind === 'check' || kind === 'gloat' ? 'happy' : 'neutral');
+        } else if (seen.cp !== undefined) setBotMood(botFace(seen.cp));
       }
       if (mv && mode === 'coach' && !chess.isGameOver()) {
         setFeedback(null);
@@ -469,6 +484,8 @@ function GameScreenInner() {
     setAwaiting(false);
     setArrows([]);
     setFeedback(null);
+    // The bot's last view of the game refers to moves that are gone now.
+    botEval.current = undefined;
     setCoachChips([]);
     // Anything the coach was about to say refers to moves that are gone now.
     if (mode === 'coach') hush();
@@ -587,16 +604,19 @@ function GameScreenInner() {
           {tagFor(orientation === 'w' ? 'b' : 'w')}
           <View style={{ flexDirection: 'row', alignSelf: 'center' }}>
             {mode === 'coach' && <EvalBar score={evalScore} height={size} flipped={orientation === 'b'} />}
-            <Board
-              fen={browse.position?.fen ?? fen}
-              hideLastMoveArrow
-              size={size}
-              orientation={orientation}
-              movable={browse.viewing ? null : movable}
-              onMove={onUserMove}
-              lastMove={browse.position ? browse.position.lastMove : lastMove}
-              arrows={browse.viewing ? undefined : arrows}
-            />
+            <View>
+              <Board
+                fen={browse.position?.fen ?? fen}
+                hideLastMoveArrow
+                size={size}
+                orientation={orientation}
+                movable={browse.viewing ? null : movable}
+                onMove={onUserMove}
+                lastMove={browse.position ? browse.position.lastMove : lastMove}
+                arrows={browse.viewing ? undefined : arrows}
+              />
+              {shine && <WinShine size={size} />}
+            </View>
           </View>
           {tagFor(orientation, opening && moves.length <= 14 ? opening.name.toUpperCase() : undefined)}
         </View>

@@ -3,6 +3,13 @@
 How MonoMate was built, day by day. Saved versions on GitHub start on 24 November 2026; everything
 before that is written down here from the work log, because no copies of the older code were kept.
 
+## 4 December 2026
+- **Bots react to the game.** Every bot now talks during the game, not just Whiskas: it gets nervous
+  when you are better, refuses to resign when you are crushing it, and gloats when you blunder.
+  Its face changes to match. New lines in each bot's voice, in English and German.
+- **Win animation:** when you beat a bot, the board flashes and a dark wave runs across it before
+  the result screen opens.
+
 ## 30 November 2026
 - **Bot pictures** and **Bot chat** switches in Me → settings. Turn off the bots' portraits (a letter
   is shown instead) and/or everything bots say: greetings, comments during the game and end-of-game

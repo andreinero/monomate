@@ -18565,6 +18565,71 @@
   "text": "The piece is gone. The plan remains."
  },
  {
+  "key": "biscuit-talk.nervous-0",
+  "who": "biscuit",
+  "text": "Hm. Something has changed. I can feel it in my whiskers."
+ },
+ {
+  "key": "biscuit-talk.nervous-1",
+  "who": "biscuit",
+  "text": "You are doing well. I am not sure I like it."
+ },
+ {
+  "key": "biscuit-talk.nervous-2",
+  "who": "biscuit",
+  "text": "I will have to stop thinking about life and start thinking about chess."
+ },
+ {
+  "key": "biscuit-talk.nervous-3",
+  "who": "biscuit",
+  "text": "Interesting. Usually it is me doing this to others."
+ },
+ {
+  "key": "biscuit-talk.doomed-0",
+  "who": "biscuit",
+  "text": "I should resign. But cats do not give up. We only lose interest."
+ },
+ {
+  "key": "biscuit-talk.doomed-1",
+  "who": "biscuit",
+  "text": "My king is cornered. Now I know how the mouse feels."
+ },
+ {
+  "key": "biscuit-talk.doomed-2",
+  "who": "biscuit",
+  "text": "It is lost. And yet, I am still here. So are you."
+ },
+ {
+  "key": "biscuit-talk.doomed-3",
+  "who": "biscuit",
+  "text": "A cat always lands on its feet. Usually."
+ },
+ {
+  "key": "biscuit-talk.doomed-4",
+  "who": "biscuit",
+  "text": "I will not resign. I will simply stare at you until you make a mistake."
+ },
+ {
+  "key": "biscuit-talk.gloat-0",
+  "who": "biscuit",
+  "text": "A mistake. I saw it from across the room."
+ },
+ {
+  "key": "biscuit-talk.gloat-1",
+  "who": "biscuit",
+  "text": "Thank you. I was only waiting."
+ },
+ {
+  "key": "biscuit-talk.gloat-2",
+  "who": "biscuit",
+  "text": "You looked away for one moment. That is all a cat needs."
+ },
+ {
+  "key": "biscuit-talk.gloat-3",
+  "who": "biscuit",
+  "text": "And now the mouse walks into the open."
+ },
+ {
   "key": "pip-greeting-0",
   "who": "pip",
   "text": "Hi hi! Is the castle the one that goes sideways?"
@@ -18583,6 +18648,71 @@
   "key": "pip-draw-0",
   "who": "pip",
   "text": "A draw — well fought."
+ },
+ {
+  "key": "pip-talk.nervous-0",
+  "who": "pip",
+  "text": "Uh oh. I think I am in trouble."
+ },
+ {
+  "key": "pip-talk.nervous-1",
+  "who": "pip",
+  "text": "Wait, wait, wait. Where did all my pieces go?"
+ },
+ {
+  "key": "pip-talk.nervous-2",
+  "who": "pip",
+  "text": "Okay. Do not panic, Pip. Do not panic."
+ },
+ {
+  "key": "pip-talk.nervous-3",
+  "who": "pip",
+  "text": "Hmm. This is getting a little bit scary."
+ },
+ {
+  "key": "pip-talk.doomed-0",
+  "who": "pip",
+  "text": "I should probably give up. But I really, really do not want to!"
+ },
+ {
+  "key": "pip-talk.doomed-1",
+  "who": "pip",
+  "text": "Is it okay if I just keep going? I like playing."
+ },
+ {
+  "key": "pip-talk.doomed-2",
+  "who": "pip",
+  "text": "My king is hiding. Please do not find him."
+ },
+ {
+  "key": "pip-talk.doomed-3",
+  "who": "pip",
+  "text": "This is fine. Everything is totally fine."
+ },
+ {
+  "key": "pip-talk.doomed-4",
+  "who": "pip",
+  "text": "I am not giving up! Grandma says never give up!"
+ },
+ {
+  "key": "pip-talk.gloat-0",
+  "who": "pip",
+  "text": "Ooh! Did you just give me that?"
+ },
+ {
+  "key": "pip-talk.gloat-1",
+  "who": "pip",
+  "text": "Yay! I get a present!"
+ },
+ {
+  "key": "pip-talk.gloat-2",
+  "who": "pip",
+  "text": "Wait, really? Thank you!"
+ },
+ {
+  "key": "pip-talk.gloat-3",
+  "who": "pip",
+  "text": "Hehe. I saw that one!"
  },
  {
   "key": "rosa-greeting-0",
@@ -18605,6 +18735,71 @@
   "text": "A draw — well fought."
  },
  {
+  "key": "rosa-talk.nervous-0",
+  "who": "rosa",
+  "text": "Oh dear. Oh dear, oh dear."
+ },
+ {
+  "key": "rosa-talk.nervous-1",
+  "who": "rosa",
+  "text": "My goodness, you are playing rather well today."
+ },
+ {
+  "key": "rosa-talk.nervous-2",
+  "who": "rosa",
+  "text": "I think I need my reading glasses for this one."
+ },
+ {
+  "key": "rosa-talk.nervous-3",
+  "who": "rosa",
+  "text": "Hmm. This is not going the way I planned, dear."
+ },
+ {
+  "key": "rosa-talk.doomed-0",
+  "who": "rosa",
+  "text": "I really ought to resign. But where is the fun in that?"
+ },
+ {
+  "key": "rosa-talk.doomed-1",
+  "who": "rosa",
+  "text": "I have survived worse. I have survived three winters in that garden."
+ },
+ {
+  "key": "rosa-talk.doomed-2",
+  "who": "rosa",
+  "text": "Go on then, dear. Finish it. If you can."
+ },
+ {
+  "key": "rosa-talk.doomed-3",
+  "who": "rosa",
+  "text": "My poor king. He only wanted a quiet afternoon."
+ },
+ {
+  "key": "rosa-talk.doomed-4",
+  "who": "rosa",
+  "text": "I am not giving up yet. I am far too stubborn for that."
+ },
+ {
+  "key": "rosa-talk.gloat-0",
+  "who": "rosa",
+  "text": "Oh! Thank you, dear. How generous."
+ },
+ {
+  "key": "rosa-talk.gloat-1",
+  "who": "rosa",
+  "text": "Ooh, I will take that, if you do not mind."
+ },
+ {
+  "key": "rosa-talk.gloat-2",
+  "who": "rosa",
+  "text": "Careful, dear. Grandmas notice everything."
+ },
+ {
+  "key": "rosa-talk.gloat-3",
+  "who": "rosa",
+  "text": "Well, well. That was a little gift for me."
+ },
+ {
   "key": "theo-greeting-0",
   "who": "theo",
   "text": "I've got a trick or two up my sleeve."
@@ -18623,6 +18818,71 @@
   "key": "theo-draw-0",
   "who": "theo",
   "text": "A draw — well fought."
+ },
+ {
+  "key": "theo-talk.nervous-0",
+  "who": "theo",
+  "text": "Okay. That trick did not work. I have others."
+ },
+ {
+  "key": "theo-talk.nervous-1",
+  "who": "theo",
+  "text": "Hm. You are sharper than you look."
+ },
+ {
+  "key": "theo-talk.nervous-2",
+  "who": "theo",
+  "text": "Right. Time for plan B. Or plan C."
+ },
+ {
+  "key": "theo-talk.nervous-3",
+  "who": "theo",
+  "text": "Do not get comfortable. I am still here."
+ },
+ {
+  "key": "theo-talk.doomed-0",
+  "who": "theo",
+  "text": "I should resign. I will not. That is my last trick."
+ },
+ {
+  "key": "theo-talk.doomed-1",
+  "who": "theo",
+  "text": "Fine, you are winning. For now."
+ },
+ {
+  "key": "theo-talk.doomed-2",
+  "who": "theo",
+  "text": "One more trick. Just one more. Any second now."
+ },
+ {
+  "key": "theo-talk.doomed-3",
+  "who": "theo",
+  "text": "My king has seen better days. Much better days."
+ },
+ {
+  "key": "theo-talk.doomed-4",
+  "who": "theo",
+  "text": "Keep going. Let us see if you can actually finish it."
+ },
+ {
+  "key": "theo-talk.gloat-0",
+  "who": "theo",
+  "text": "Ha! And there it is."
+ },
+ {
+  "key": "theo-talk.gloat-1",
+  "who": "theo",
+  "text": "Oh, you did not see that coming, did you?"
+ },
+ {
+  "key": "theo-talk.gloat-2",
+  "who": "theo",
+  "text": "Thank you very much. I will be taking that."
+ },
+ {
+  "key": "theo-talk.gloat-3",
+  "who": "theo",
+  "text": "The fox is back in the game."
  },
  {
   "key": "juno-greeting-0",
@@ -18645,6 +18905,71 @@
   "text": "A draw — well fought."
  },
  {
+  "key": "juno-talk.nervous-0",
+  "who": "juno",
+  "text": "Hm. My plan is falling apart."
+ },
+ {
+  "key": "juno-talk.nervous-1",
+  "who": "juno",
+  "text": "I did not prepare for this position."
+ },
+ {
+  "key": "juno-talk.nervous-2",
+  "who": "juno",
+  "text": "Stay calm. Think it through."
+ },
+ {
+  "key": "juno-talk.nervous-3",
+  "who": "juno",
+  "text": "You have found a good idea. I am a little worried."
+ },
+ {
+  "key": "juno-talk.doomed-0",
+  "who": "juno",
+  "text": "I should resign. Something in me refuses."
+ },
+ {
+  "key": "juno-talk.doomed-1",
+  "who": "juno",
+  "text": "This is lost. I will play it out anyway."
+ },
+ {
+  "key": "juno-talk.doomed-2",
+  "who": "juno",
+  "text": "Even a lost position deserves the right moves."
+ },
+ {
+  "key": "juno-talk.doomed-3",
+  "who": "juno",
+  "text": "My king is running out of squares."
+ },
+ {
+  "key": "juno-talk.doomed-4",
+  "who": "juno",
+  "text": "Not yet. Win it on the board."
+ },
+ {
+  "key": "juno-talk.gloat-0",
+  "who": "juno",
+  "text": "A small slip. I noticed."
+ },
+ {
+  "key": "juno-talk.gloat-1",
+  "who": "juno",
+  "text": "Thank you. The balance has shifted."
+ },
+ {
+  "key": "juno-talk.gloat-2",
+  "who": "juno",
+  "text": "Patience. And there it is."
+ },
+ {
+  "key": "juno-talk.gloat-3",
+  "who": "juno",
+  "text": "That was not part of your plan, was it?"
+ },
+ {
   "key": "marcus-greeting-0",
   "who": "marcus",
   "text": "Let’s see what you’ve got."
@@ -18663,6 +18988,71 @@
   "key": "marcus-draw-0",
   "who": "marcus",
   "text": "A draw — well fought."
+ },
+ {
+  "key": "marcus-talk.nervous-0",
+  "who": "marcus",
+  "text": "Hold on. Who is attacking whom here?"
+ },
+ {
+  "key": "marcus-talk.nervous-1",
+  "who": "marcus",
+  "text": "Okay. I do not like this at all."
+ },
+ {
+  "key": "marcus-talk.nervous-2",
+  "who": "marcus",
+  "text": "You have real pressure going. I need to defend."
+ },
+ {
+  "key": "marcus-talk.nervous-3",
+  "who": "marcus",
+  "text": "Three years club champion, and look at me now."
+ },
+ {
+  "key": "marcus-talk.doomed-0",
+  "who": "marcus",
+  "text": "Resign? Me? Never. Not today."
+ },
+ {
+  "key": "marcus-talk.doomed-1",
+  "who": "marcus",
+  "text": "I am lost, and I know it. I am playing on anyway."
+ },
+ {
+  "key": "marcus-talk.doomed-2",
+  "who": "marcus",
+  "text": "Come on then. Finish me off. Show me the mate."
+ },
+ {
+  "key": "marcus-talk.doomed-3",
+  "who": "marcus",
+  "text": "My king is out in the open. Not my best idea."
+ },
+ {
+  "key": "marcus-talk.doomed-4",
+  "who": "marcus",
+  "text": "A champion goes down fighting."
+ },
+ {
+  "key": "marcus-talk.gloat-0",
+  "who": "marcus",
+  "text": "There it is! I am back in the game!"
+ },
+ {
+  "key": "marcus-talk.gloat-1",
+  "who": "marcus",
+  "text": "Ha! That is a mistake, my friend."
+ },
+ {
+  "key": "marcus-talk.gloat-2",
+  "who": "marcus",
+  "text": "Now the attack begins."
+ },
+ {
+  "key": "marcus-talk.gloat-3",
+  "who": "marcus",
+  "text": "You just handed me the initiative. Thank you."
  },
  {
   "key": "ingrid-greeting-0",
@@ -18685,6 +19075,71 @@
   "text": "A draw — well fought."
  },
  {
+  "key": "ingrid-talk.nervous-0",
+  "who": "ingrid",
+  "text": "This is not precise. Not precise at all."
+ },
+ {
+  "key": "ingrid-talk.nervous-1",
+  "who": "ingrid",
+  "text": "I miscalculated something. Annoying."
+ },
+ {
+  "key": "ingrid-talk.nervous-2",
+  "who": "ingrid",
+  "text": "Your position is better. I admit it."
+ },
+ {
+  "key": "ingrid-talk.nervous-3",
+  "who": "ingrid",
+  "text": "Now I must find the only moves."
+ },
+ {
+  "key": "ingrid-talk.doomed-0",
+  "who": "ingrid",
+  "text": "Any sensible player would resign now. I will not."
+ },
+ {
+  "key": "ingrid-talk.doomed-1",
+  "who": "ingrid",
+  "text": "The position is lost. The game is not over."
+ },
+ {
+  "key": "ingrid-talk.doomed-2",
+  "who": "ingrid",
+  "text": "Prove it. Convert the win."
+ },
+ {
+  "key": "ingrid-talk.doomed-3",
+  "who": "ingrid",
+  "text": "Many players fail to win a won position. Let us see."
+ },
+ {
+  "key": "ingrid-talk.doomed-4",
+  "who": "ingrid",
+  "text": "My king is cold. Colder than usual."
+ },
+ {
+  "key": "ingrid-talk.gloat-0",
+  "who": "ingrid",
+  "text": "An inaccuracy. I will punish it."
+ },
+ {
+  "key": "ingrid-talk.gloat-1",
+  "who": "ingrid",
+  "text": "That pawn mattered. Now it is mine."
+ },
+ {
+  "key": "ingrid-talk.gloat-2",
+  "who": "ingrid",
+  "text": "A mistake. Thank you."
+ },
+ {
+  "key": "ingrid-talk.gloat-3",
+  "who": "ingrid",
+  "text": "Precision always finds the mistakes."
+ },
+ {
   "key": "kenji-greeting-0",
   "who": "kenji",
   "text": "Ready for some fireworks?"
@@ -18703,6 +19158,71 @@
   "key": "kenji-draw-0",
   "who": "kenji",
   "text": "A draw — well fought."
+ },
+ {
+  "key": "kenji-talk.nervous-0",
+  "who": "kenji",
+  "text": "Wait. Something is wrong with my calculation."
+ },
+ {
+  "key": "kenji-talk.nervous-1",
+  "who": "kenji",
+  "text": "You found a combination. I am impressed. And worried."
+ },
+ {
+  "key": "kenji-talk.nervous-2",
+  "who": "kenji",
+  "text": "Too many threats. Let me think."
+ },
+ {
+  "key": "kenji-talk.nervous-3",
+  "who": "kenji",
+  "text": "The fireworks are going off on my side of the board."
+ },
+ {
+  "key": "kenji-talk.doomed-0",
+  "who": "kenji",
+  "text": "I should resign. But I can still see a trick or two."
+ },
+ {
+  "key": "kenji-talk.doomed-1",
+  "who": "kenji",
+  "text": "Lost? Maybe. But one slip from you and it is over."
+ },
+ {
+  "key": "kenji-talk.doomed-2",
+  "who": "kenji",
+  "text": "Mate is coming. I can see it as well as you can."
+ },
+ {
+  "key": "kenji-talk.doomed-3",
+  "who": "kenji",
+  "text": "My king is running out of places to hide."
+ },
+ {
+  "key": "kenji-talk.doomed-4",
+  "who": "kenji",
+  "text": "Not resigning. Give me one chance."
+ },
+ {
+  "key": "kenji-talk.gloat-0",
+  "who": "kenji",
+  "text": "Boom. There it is."
+ },
+ {
+  "key": "kenji-talk.gloat-1",
+  "who": "kenji",
+  "text": "You missed a tactic. I did not."
+ },
+ {
+  "key": "kenji-talk.gloat-2",
+  "who": "kenji",
+  "text": "Thank you. The combination is mine now."
+ },
+ {
+  "key": "kenji-talk.gloat-3",
+  "who": "kenji",
+  "text": "And the fireworks begin."
  },
  {
   "key": "vex-greeting-0",
@@ -18725,6 +19245,71 @@
   "text": "A draw — well fought."
  },
  {
+  "key": "vex-talk.nervous-0",
+  "who": "vex",
+  "text": "Hm. You are better than I expected."
+ },
+ {
+  "key": "vex-talk.nervous-1",
+  "who": "vex",
+  "text": "I do not lose positions like this. Usually."
+ },
+ {
+  "key": "vex-talk.nervous-2",
+  "who": "vex",
+  "text": "Interesting. I am under pressure."
+ },
+ {
+  "key": "vex-talk.nervous-3",
+  "who": "vex",
+  "text": "Fine. You have my attention."
+ },
+ {
+  "key": "vex-talk.doomed-0",
+  "who": "vex",
+  "text": "I do not resign. Make me."
+ },
+ {
+  "key": "vex-talk.doomed-1",
+  "who": "vex",
+  "text": "Lost. So what. Finish it."
+ },
+ {
+  "key": "vex-talk.doomed-2",
+  "who": "vex",
+  "text": "You have to see the win first. Can you?"
+ },
+ {
+  "key": "vex-talk.doomed-3",
+  "who": "vex",
+  "text": "Every hunter misses sometimes. Not twice."
+ },
+ {
+  "key": "vex-talk.doomed-4",
+  "who": "vex",
+  "text": "Go on. I can see your hand shaking."
+ },
+ {
+  "key": "vex-talk.gloat-0",
+  "who": "vex",
+  "text": "There it is. I knew you would slip."
+ },
+ {
+  "key": "vex-talk.gloat-1",
+  "who": "vex",
+  "text": "One mistake. That is all I need."
+ },
+ {
+  "key": "vex-talk.gloat-2",
+  "who": "vex",
+  "text": "Thank you. Now the hunt is mine."
+ },
+ {
+  "key": "vex-talk.gloat-3",
+  "who": "vex",
+  "text": "And now you are the prey."
+ },
+ {
   "key": "titan-greeting-0",
   "who": "titan",
   "text": "INITIALIZING. GOOD LUCK, HUMAN."
@@ -18743,5 +19328,70 @@
   "key": "titan-draw-0",
   "who": "titan",
   "text": "A draw — well fought."
+ },
+ {
+  "key": "titan-talk.nervous-0",
+  "who": "titan",
+  "text": "WARNING. EVALUATION DROPPING."
+ },
+ {
+  "key": "titan-talk.nervous-1",
+  "who": "titan",
+  "text": "RECALCULATING. RECALCULATING."
+ },
+ {
+  "key": "titan-talk.nervous-2",
+  "who": "titan",
+  "text": "THIS WAS NOT IN THE PREDICTION."
+ },
+ {
+  "key": "titan-talk.nervous-3",
+  "who": "titan",
+  "text": "ALERT. THE HUMAN IS PLAYING WELL."
+ },
+ {
+  "key": "titan-talk.doomed-0",
+  "who": "titan",
+  "text": "RESIGN BUTTON NOT FOUND."
+ },
+ {
+  "key": "titan-talk.doomed-1",
+  "who": "titan",
+  "text": "CHANCE OF VICTORY: LOW. CONTINUING ANYWAY."
+ },
+ {
+  "key": "titan-talk.doomed-2",
+  "who": "titan",
+  "text": "ERROR. KING SAFETY CRITICAL."
+ },
+ {
+  "key": "titan-talk.doomed-3",
+  "who": "titan",
+  "text": "THE SYSTEM REFUSES TO GIVE UP."
+ },
+ {
+  "key": "titan-talk.doomed-4",
+  "who": "titan",
+  "text": "PLEASE STOP. I MEAN, YOUR MOVE."
+ },
+ {
+  "key": "titan-talk.gloat-0",
+  "who": "titan",
+  "text": "MISTAKE DETECTED. EXPLOITING."
+ },
+ {
+  "key": "titan-talk.gloat-1",
+  "who": "titan",
+  "text": "THANK YOU FOR THE MATERIAL, HUMAN."
+ },
+ {
+  "key": "titan-talk.gloat-2",
+  "who": "titan",
+  "text": "EVALUATION RESTORED. VICTORY CHANCE RISING."
+ },
+ {
+  "key": "titan-talk.gloat-3",
+  "who": "titan",
+  "text": "THE ERROR IS IN THE HUMAN. NOT IN ME."
  }
 ]
