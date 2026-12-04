@@ -143,7 +143,7 @@ const de: Record<string, string> = {
     'Engine: Stockfish.js (GPLv3) · Figuren: cburnett von Colin M.L. Burnett (GPLv2+/BSD/GFDL)',
   'Puzzles & opening names: Lichess open data (CC0) · Online play: lichess.org · chess.js (BSD-2)':
     'Puzzles & Eröffnungsnamen: offene Lichess-Daten (CC0) · Online-Spiel: lichess.org · chess.js (BSD-2)',
-  'Horror music: "Satiate" by Kevin MacLeod (incompetech.com), CC BY 4.0': 'Horror-Musik: „Satiate“ von Kevin MacLeod (incompetech.com), CC BY 4.0',
+  'Horror music: "The Dread" by Kevin MacLeod (incompetech.com), CC BY 4.0': 'Horror-Musik: „The Dread“ von Kevin MacLeod (incompetech.com), CC BY 4.0',
   'Fonts: Space Grotesk & Space Mono (SIL OFL) · Sounds: Kenney Impact Sounds (CC0)':
     'Schriften: Space Grotesk & Space Mono (SIL OFL) · Sounds: Kenney Impact Sounds (CC0)',
   'Portraits: Notionists by Zoish (CC0) · Voices: Qwen3-TTS (Apache-2.0)': 'Porträts: Notionists von Zoish (CC0) · Stimmen: Qwen3-TTS (Apache-2.0)',

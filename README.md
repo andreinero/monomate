@@ -108,4 +108,4 @@ Checks: `npx tsc --noEmit`, `npx eslint src`, `npx tsx scripts/engine-smoke-test
 - Pieces: cburnett set by Colin M.L. Burnett — GPLv2+/BSD/GFDL.
 - Puzzles: [Lichess puzzle database](https://database.lichess.org/#puzzles) — CC0.
 - Rules: [chess.js](https://github.com/jhlywa/chess.js) — BSD-2.
-- Horror-moment music: "Satiate" by Kevin MacLeod ([incompetech.com](https://incompetech.com)), licensed under [Creative Commons: By Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). A 10-second excerpt, cut by `scripts/make-horror-sound.sh`.
+- Horror-moment music: "The Dread" by Kevin MacLeod ([incompetech.com](https://incompetech.com)), licensed under [Creative Commons: By Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). A 10-second excerpt, cut by `scripts/make-horror-sound.sh`.

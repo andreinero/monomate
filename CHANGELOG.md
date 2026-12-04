@@ -37,6 +37,8 @@ before that is written down here from the work log, because no copies of the old
 - New music for the horror moment: the closest free match to the meme clip's music. Out of 123
   slow, eerie tracks by Kevin MacLeod (free to use, CC BY 4.0), 10 seconds of "Satiate" came out
   closest (a dense, pulsing low band with eerie notes above). Credited in Me → settings and the README.
+- Creepier horror music: 10 seconds of "The Dread" by Kevin MacLeod (CC BY 4.0), the most
+  dissonant of the 123 eerie tracks (a dark drone with clashing tones), instead of "Satiate".
 
 ## 30 November 2026
 - **Bot pictures** and **Bot chat** switches in Me → settings. Turn off the bots' portraits (a letter
