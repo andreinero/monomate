@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Animated, Easing, Modal, StyleSheet, View, useWindowDimensions } from 'react-native';
-import Svg, { Circle, Polygon, Polyline } from 'react-native-svg';
+import { Animated, Easing, Image, Modal, StyleSheet, View, useWindowDimensions } from 'react-native';
+import Svg, { Polyline } from 'react-native-svg';
 import type { Who } from './Portrait';
 import { B } from '../lib/theme';
 import { playSound } from '../lib/sound';
@@ -54,11 +54,6 @@ export function FullScreen({ children }: { children: React.ReactNode }) {
   );
 }
 
-/**
- * The timeline (ms after the coach starts screaming), after the meme clip: white flash, the
- * coach's eyes start glowing, lightning from its eyes blows up your piece, a last white flash
- * fading to black — then back to the game. (The clip's board full of rooks is left out.)
- */
 /** The rage is a rare surprise: about 1 blunder in 5 sets it off. */
 export const RAGE_CHANCE = 0.2;
 
@@ -67,12 +62,35 @@ export function rollRage(): boolean {
   return Math.random() < RAGE_CHANCE;
 }
 
-export const RAGE = { flash1: 1100, laser: 3200, laserEnd: 4400, fireEnd: 5000, flash2: 5600, total: 7800 };
-const { flash1: F1, laser: L, laserEnd: LE, fireEnd: FE, flash2: F2, total: END } = RAGE;
+/**
+ * The timeline (ms after the coach's "Fuck you." starts), measured from the meme clip: white flash
+ * at 0.86 s and the coach's eyes start glowing, lightning from its eyes blows up your piece at
+ * 2.96 s, a last white flash at 5.33 s fading to black — then back to the game. (The clip's board
+ * full of rooks in between is left out.)
+ */
+export const RAGE = { flash1: 860, laser: 2960, laserEnd: 3860, flash2: 5330, total: 7800 };
+const { flash1: F1, laser: L, laserEnd: LE, flash2: F2, total: END } = RAGE;
 
-const YELLOW = '#FFE14D';
-/** How often the lightning and fire are redrawn (ms): a jumpy, cheap-looking flicker. */
-const TICK = 45;
+/** How often the lightning and the explosion get a new frame (ms), about the clip's 30 fps. */
+const TICK = 33;
+
+/** The explosion animation (scripts/make-explosion.py), played once over the piece. */
+const EXPLOSION = [
+  require('../../assets/explosion/0.png'),
+  require('../../assets/explosion/1.png'),
+  require('../../assets/explosion/2.png'),
+  require('../../assets/explosion/3.png'),
+  require('../../assets/explosion/4.png'),
+  require('../../assets/explosion/5.png'),
+  require('../../assets/explosion/6.png'),
+  require('../../assets/explosion/7.png'),
+  require('../../assets/explosion/8.png'),
+  require('../../assets/explosion/9.png'),
+  require('../../assets/explosion/10.png'),
+  require('../../assets/explosion/11.png'),
+  require('../../assets/explosion/12.png'),
+  require('../../assets/explosion/13.png'),
+];
 
 type Pt = { x: number; y: number };
 
@@ -85,36 +103,22 @@ function rand(seed: number) {
   };
 }
 
-/** A jagged lightning bolt from `a` to `b`, as a list of points. */
-function bolt(a: Pt, b: Pt, r: () => number, wild = 1): Pt[] {
+/** A thin, jittery lightning strand from `a` to `b`, as a list of points. */
+function bolt(a: Pt, b: Pt, r: () => number): Pt[] {
   const dx = b.x - a.x;
   const dy = b.y - a.y;
   const len = Math.hypot(dx, dy) || 1;
   const nx = -dy / len;
   const ny = dx / len;
-  const n = 12;
+  const n = 16;
   const pts = [a];
   for (let i = 1; i < n; i++) {
     const t = i / n;
-    const off = (r() * 2 - 1) * Math.min(38, len * 0.08) * wild;
+    const off = (r() * 2 - 1) * Math.min(9, len * 0.025);
     pts.push({ x: a.x + dx * t + nx * off, y: a.y + dy * t + ny * off });
   }
   pts.push(b);
   return pts;
-}
-
-/** Side branches off a bolt: short jagged forks shooting out from random points along it. */
-function forks(pts: Pt[], r: () => number, count: number): Pt[][] {
-  const out: Pt[][] = [];
-  for (let k = 0; k < count; k++) {
-    const i = 1 + Math.floor(r() * (pts.length - 3));
-    const a = pts[i];
-    const next = pts[i + 1];
-    const dir = Math.atan2(next.y - a.y, next.x - a.x) + (r() < 0.5 ? -1 : 1) * (0.4 + r() * 0.7);
-    const len = 25 + r() * 60;
-    out.push(bolt(a, { x: a.x + Math.cos(dir) * len, y: a.y + Math.sin(dir) * len }, r, 0.8));
-  }
-  return out;
 }
 
 const line = (pts: Pt[]) => pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
@@ -124,9 +128,9 @@ const line = (pts: Pt[]) => pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`
  * plays. `onBlank`: the speech bubble should go empty (first flash). `onHit`: the lightning hit —
  * hide the blown-up piece. `onDone`: it's over. Pass stable callbacks.
  *
- * Made to look like the meme clip's cheap stock effect on purpose: fat bundles of crackling
- * lightning from both eyes (with forks and stray strikes) and a big, ragged, flickering fireball
- * redrawn from random blobs every frame.
+ * Matched to the meme clip frame by frame: thin yellow lightning strands from both eyes (strong
+ * for a third of a second, then fading out) and a stock-looking explosion on the piece, both gone
+ * after 0.9 s.
  */
 export function MemeRage({
   spot,
@@ -147,25 +151,24 @@ export function MemeRage({
 }) {
   const [clock] = useState(() => new Animated.Value(0));
   const { width, height } = useWindowDimensions();
-  // While the lightning and fire are on: a new random frame every TICK ms, and how long they've been going.
-  const [tick, setTick] = useState({ n: 1, ms: 0 });
+  // While the lightning is on: a new frame every TICK ms (0 = not on).
+  const [tick, setTick] = useState(0);
 
   useEffect(() => {
     Animated.timing(clock, { toValue: END, duration: END, easing: Easing.linear, useNativeDriver: true }).start();
     let zap: ReturnType<typeof setInterval> | undefined;
     const timers = [
       ...[F1, L, F2].map((ms) => setTimeout(() => playSound('boom'), ms)),
-      setTimeout(() => onBlank?.(), F1 + 100),
+      setTimeout(() => onBlank?.(), F1 + 30),
       setTimeout(() => {
-        const t0 = Date.now();
-        setTick({ n: 2, ms: 0 });
-        zap = setInterval(() => setTick((t) => ({ n: t.n + 1, ms: Date.now() - t0 })), TICK);
+        setTick(1);
+        zap = setInterval(() => setTick((t) => t + 1), TICK);
       }, L),
-      setTimeout(() => onHit?.(), L + 120),
+      setTimeout(() => onHit?.(), L + 20),
       setTimeout(() => {
         if (zap) clearInterval(zap);
-        setTick({ n: 0, ms: FE - L });
-      }, FE),
+        setTick(0);
+      }, LE),
       setTimeout(onDone, END),
     ];
     return () => {
@@ -176,10 +179,14 @@ export function MemeRage({
   }, [clock, onBlank, onHit, onDone]);
 
   const at = (input: number[], output: number[]) => clock.interpolate({ inputRange: input, outputRange: output, extrapolate: 'clamp' });
-  const white = at([F1 - 1, F1, F1 + 300, F1 + 1000, F2 - 1, F2, F2 + 300, F2 + 1100], [0, 1, 1, 0, 0, 1, 1, 0]);
+  // The flashes: full white for a quarter of a second, then fading out over about 0.75 s.
+  const white = at([F1 - 1, F1, F1 + 270, F1 + 1000, F2 - 1, F2, F2 + 230, F2 + 980], [0, 1, 1, 0, 0, 1, 1, 0]);
   // Behind the last flash: black, which shows as the flash fades, then lifts off the game.
   const black = at([F2 - 1, F2, END - 500, END], [0, 1, 1, 0]);
-  const eyeGlow = at([F1 + 150, F1 + 250], [0, 1]);
+  const eyeGlow = at([F1 + 100, F1 + 200], [0, 1]);
+  // Lightning and explosion: full for the first third of a second, then fading out.
+  const zapFade = at([L - 1, L, L + 330, LE], [0, 1, 1, 0]);
+  const boomFade = at([L - 1, L, L + 400, LE], [0, 1, 1, 0]);
 
   const { board, face } = spot;
   const sq = board.size / 8;
@@ -189,96 +196,50 @@ export function MemeRage({
   const inner = face ? face.size - 2 * B.w : 0;
   const eyePts = face ? [eyes.l, eyes.r].map((ex) => ({ x: face.x + B.w + inner * ex, y: face.y + B.w + inner * eyes.y })) : [];
 
-  // --- This frame's lightning and fire (nothing outside the laser window). ---
-  const on = tick.n > 0;
-  const zapping = on && tick.ms < LE - L;
-  const r = rand(tick.n);
-  const bolts: Pt[][] = [];
-  if (zapping) {
-    for (const e of eyePts) {
-      for (let k = 0; k < 3; k++) {
-        // Each bolt lands somewhere on the piece, not all on the exact centre.
-        const end = { x: hit.x + (r() - 0.5) * sq * 0.5, y: hit.y + (r() - 0.5) * sq * 0.5 };
-        const b = bolt(e, end, r);
-        bolts.push(b, ...forks(b, r, 2));
-      }
-      // A stray strike or two: off to a random spot near the target, just because.
-      if (r() < 0.7) bolts.push(bolt(e, { x: hit.x + (r() - 0.5) * sq * 3, y: hit.y + (r() - 0.5) * sq * 3 }, r, 1.3));
-    }
-  }
-  // The fireball grows fast, then flickers at full size, then dies down at the end.
-  const grow = Math.min(1, tick.ms / 250);
-  const fade = tick.ms > FE - L - 400 ? Math.max(0, (FE - L - tick.ms) / 400) : 1;
-  const R = sq * (0.5 + 0.9 * grow) * (0.85 + 0.3 * fade);
-  type Blob = { x: number; y: number; r: number; fill: string; o: number };
-  const blobs: Blob[] = [];
-  /** Ragged flame tongues sticking out of the fireball (points, colour). */
-  const flames: { pts: string; fill: string; o: number }[] = [];
-  if (on) {
-    for (let i = 0; i < 18; i++) {
-      const a = (i / 18) * Math.PI * 2 + r() * 0.3;
-      const w = 0.18 + r() * 0.2;
-      const tip = R * (1.0 + r() * 0.75);
-      const base = R * 0.35;
-      const p = (ang: number, d: number) => `${(hit.x + Math.cos(ang) * d).toFixed(1)},${(hit.y + Math.sin(ang) * d * 0.85).toFixed(1)}`;
-      const fill = ['#C81E00', '#E8480A', '#FF7A00', '#FFB000'][Math.floor(r() * 4)];
-      flames.push({ pts: `${p(a - w, base)} ${p(a - w * 0.3, tip * 0.7)} ${p(a + (r() - 0.5) * 0.15, tip)} ${p(a + w * 0.3, tip * 0.7)} ${p(a + w, base)}`, fill, o: 0.9 * fade });
-    }
-    const ring = (n: number, spread: number, size: [number, number], colors: string[], o: number) => {
-      for (let i = 0; i < n; i++) {
-        const a = r() * Math.PI * 2;
-        const d = Math.sqrt(r()) * R * spread;
-        blobs.push({ x: hit.x + Math.cos(a) * d, y: hit.y + Math.sin(a) * d * 0.85, r: R * (size[0] + r() * (size[1] - size[0])), fill: colors[Math.floor(r() * colors.length)], o: o * fade });
-      }
-    };
-    ring(7, 1.05, [0.18, 0.32], ['#2A1208', '#4A1E0A', '#5C2A10'], 0.55); // smoke at the edges
-    ring(20, 0.85, [0.25, 0.45], ['#B31400', '#D42A00', '#E8480A'], 0.9); // red-orange flames
-    ring(16, 0.55, [0.22, 0.4], ['#FF7A00', '#FF9A1A', '#FFB000'], 0.95); // orange
-    ring(10, 0.3, [0.18, 0.32], ['#FFD21F', '#FFE14D', '#FFF2A0'], 1); // yellow
-    ring(5, 0.12, [0.15, 0.26], ['#FFFFFF', '#FFFBE0'], 1); // white-hot core
-    // Sparks flung out.
-    for (let i = 0; i < 14; i++) {
-      const a = r() * Math.PI * 2;
-      const d = R * (0.9 + r() * 0.9);
-      blobs.push({ x: hit.x + Math.cos(a) * d, y: hit.y + Math.sin(a) * d, r: 1.5 + r() * 3, fill: r() < 0.5 ? '#FFE14D' : '#FF7A00', o: fade });
-    }
-  }
+  const r = rand(tick);
+  // Two strands from each eye, landing on the piece.
+  const bolts = tick > 0 ? eyePts.flatMap((e) => [0, 1].map(() => bolt(e, { x: hit.x + (r() - 0.5) * sq * 0.4, y: hit.y + (r() - 0.5) * sq * 0.3 }, r))) : [];
+  const frame = Math.min(EXPLOSION.length - 1, Math.floor(((tick - 1) * TICK * EXPLOSION.length) / (LE - L)));
+  const boomSize = sq * 2.3;
 
   const glow = (x: number, y: number, d: number, color: string, opacity: number, key: string) => (
     <View key={key} style={{ position: 'absolute', left: x - d / 2, top: y - d / 2, width: d, height: d, borderRadius: d / 2, backgroundColor: color, opacity }} />
   );
+  const k = tick > 0 ? 1.25 : 1;
 
   return (
     <FullScreen>
-      {/* The coach's eyes glow from the first flash on (brighter and bigger while it fires). */}
+      {/* The coach's eyes glow white from the first flash on (a bit brighter while it fires). */}
       {face && (
         <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { opacity: eyeGlow }]}>
-          {eyePts.flatMap((e, i) => {
-            const k = zapping ? 1.6 + r() * 0.6 : 1;
-            return [glow(e.x, e.y, inner * 0.36 * k, YELLOW, 0.35, `a${i}`), glow(e.x, e.y, inner * 0.2 * k, '#FFF6B0', 0.9, `b${i}`), glow(e.x, e.y, inner * 0.1 * k, '#FFFFFF', 1, `c${i}`)];
-          })}
+          {eyePts.flatMap((e, i) => [
+            glow(e.x, e.y, inner * 0.34 * k, '#FFF8D8', 0.35, `a${i}`),
+            glow(e.x, e.y, inner * 0.19 * k, '#FFFDF0', 0.85, `b${i}`),
+            glow(e.x, e.y, inner * 0.1 * k, '#FFFFFF', 1, `c${i}`),
+          ])}
         </Animated.View>
       )}
-      {on && (
-        <Svg pointerEvents="none" width={width} height={height} style={StyleSheet.absoluteFill}>
-          {/* Fire under the lightning: flame tongues, then the blobs on top. */}
-          {flames.map((f, i) => (
-            <Polygon key={`t${i}`} points={f.pts} fill={f.fill} opacity={f.o} />
-          ))}
-          {blobs.map((b, i) => (
-            <Circle key={`f${i}`} cx={b.x} cy={b.y} r={b.r} fill={b.fill} opacity={b.o} />
-          ))}
-          {/* Lightning: a wide soft glow, a fat yellow body and a white-hot core. */}
-          {bolts.map((pts, i) => (
-            <Polyline key={`g${i}`} points={line(pts)} fill="none" stroke="#FFB800" strokeOpacity={0.28} strokeWidth={i % 3 === 0 ? 20 : 12} strokeLinejoin="round" strokeLinecap="round" />
-          ))}
-          {bolts.map((pts, i) => (
-            <Polyline key={`y${i}`} points={line(pts)} fill="none" stroke="#FFD21F" strokeWidth={i % 3 === 0 ? 6 : 3.5} strokeLinejoin="round" strokeLinecap="round" />
-          ))}
-          {bolts.map((pts, i) => (
-            <Polyline key={`w${i}`} points={line(pts)} fill="none" stroke="#FFFFFF" strokeWidth={i % 3 === 0 ? 2.5 : 1.4} strokeLinejoin="round" strokeLinecap="round" />
-          ))}
-        </Svg>
+      {/* The explosion on the piece: every frame is mounted (so none has to load mid-way), only the current one shows. */}
+      <Animated.View pointerEvents="none" style={{ position: 'absolute', left: hit.x - boomSize / 2, top: hit.y - boomSize / 2, width: boomSize, height: boomSize, opacity: boomFade }}>
+        {EXPLOSION.map((src, i) => (
+          <Image key={i} source={src} style={[StyleSheet.absoluteFill, { width: boomSize, height: boomSize, opacity: tick > 0 && i === frame ? 1 : 0 }]} />
+        ))}
+      </Animated.View>
+      {/* Lightning from both eyes: a soft glow, a yellow body and a white core. */}
+      {tick > 0 && (
+        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { opacity: zapFade }]}>
+          <Svg width={width} height={height}>
+            {bolts.map((pts, i) => (
+              <Polyline key={`g${i}`} points={line(pts)} fill="none" stroke="#FFC400" strokeOpacity={0.45} strokeWidth={8} strokeLinejoin="round" strokeLinecap="round" />
+            ))}
+            {bolts.map((pts, i) => (
+              <Polyline key={`y${i}`} points={line(pts)} fill="none" stroke="#FFD400" strokeWidth={3} strokeLinejoin="round" strokeLinecap="round" />
+            ))}
+            {bolts.map((pts, i) => (
+              <Polyline key={`w${i}`} points={line(pts)} fill="none" stroke="#FFFDE0" strokeWidth={1.2} strokeLinejoin="round" strokeLinecap="round" />
+            ))}
+          </Svg>
+        </Animated.View>
       )}
       <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: '#000000', opacity: black }]} />
       <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: '#FFFFFF', opacity: white }]} />

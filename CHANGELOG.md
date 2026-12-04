@@ -56,6 +56,11 @@ before that is written down here from the work log, because no copies of the old
 - Coach rage: much more fire and lightning, made to look as cheap and over the top as the meme
   clip. Fat bundles of crackling lightning from both eyes with forks and stray strikes, a big,
   ragged, flickering fireball with flame tongues, smoke and sparks, and it lasts longer.
+- Coach rage matched 1:1 to the meme clip again, frame by frame: the flashes, lightning and last
+  flash now come at the clip's exact times after "Fuck you." (0.86 s, 2.96 s, 5.33 s); the
+  lightning is the clip's thin yellow strands from both glowing eyes, strong for a third of a
+  second, then fading; the fire is a photo-like stock-style explosion on the piece (new frames,
+  scripts/make-explosion.py), gone after 0.9 s. The eyes glow white like in the clip.
 
 ## 30 November 2026
 - **Bot pictures** and **Bot chat** switches in Me → settings. Turn off the bots' portraits (a letter
