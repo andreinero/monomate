@@ -19,6 +19,11 @@ before that is written down here from the work log, because no copies of the old
 - Changed the laser eyes: now the **coach** does it, not the bots. Blunder in a coach game, or reach
   one of your blunders in game review, and the coach screams "Fuck you!" in its angry voice, fires
   lasers at your piece, and the board fills up with rooks. The bots no longer swear.
+- Remade the coach's blunder rage to match the meme clip frame by frame: the coach just says
+  "Fuck you!", a white flash with a loud boom, its eyes start glowing, yellow lightning from its
+  picture blows up your piece, a flash into a black screen with a board full of rooks (and the
+  enemy king in the corner), a last flash fading to black, then back to the game and the coach's
+  explanation. New boom sound; the old face-over-the-board version is gone.
 
 ## 30 November 2026
 - **Bot pictures** and **Bot chat** switches in Me → settings. Turn off the bots' portraits (a letter

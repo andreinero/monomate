@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Animated, StyleSheet, View } from 'react-native';
 import { router, useLocalSearchParams, Stack } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -405,14 +405,15 @@ export default function PuzzleScreen() {
 /** Full-width status strip that snaps in whenever its message changes. */
 function Banner({ text, bg, fg }: { text: string; bg: string; fg: string }) {
   const [v] = useState(() => new Animated.Value(1));
-  const [shown, setShown] = useState(text);
-  if (shown !== text) {
-    setShown(text);
+  // Restart the pop-in when the text changes. Reset before the screen paints (a layout effect),
+  // not while rendering: changing an animated value mid-render makes React complain.
+  const shown = useRef(text);
+  useLayoutEffect(() => {
+    if (shown.current === text) return;
+    shown.current = text;
     v.setValue(0);
-  }
-  useEffect(() => {
     Animated.spring(v, { toValue: 1, useNativeDriver: true, speed: 30, bounciness: 10 }).start();
-  }, [shown, v]);
+  }, [text, v]);
   return (
     <View style={[styles.banner, { backgroundColor: bg }]}>
       <Animated.View style={{ opacity: v, transform: [{ scale: v.interpolate({ inputRange: [0, 1], outputRange: [0.92, 1] }) }] }}>

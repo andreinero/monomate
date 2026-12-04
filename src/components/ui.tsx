@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   Animated,
   Easing,
@@ -380,6 +380,7 @@ export function SpeechBubble({
   portraitSize = 56,
   badge,
   skippable,
+  portraitRef,
 }: {
   avatar?: string;
   name: string;
@@ -394,19 +395,24 @@ export function SpeechBubble({
   badge?: React.ReactNode;
   /** Show a SKIP button while a voice line is playing. */
   skippable?: boolean;
+  /** Lets the screen find the portrait (the coach's laser eyes fire from it). */
+  portraitRef?: React.Ref<React.ComponentRef<typeof View>>;
 }) {
   const [v] = useState(() => new Animated.Value(1));
-  const [shown, setShown] = useState(text);
-  if (shown !== text) {
-    setShown(text);
+  // Restart the pop-in when the text changes. Reset before the screen paints (a layout effect),
+  // not while rendering: changing an animated value mid-render makes React complain.
+  const shown = useRef(text);
+  useLayoutEffect(() => {
+    if (shown.current === text) return;
+    shown.current = text;
     v.setValue(0);
-  }
-  useEffect(() => {
     Animated.timing(v, { toValue: 1, duration: 260, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
-  }, [shown, v]);
+  }, [text, v]);
   return (
     <View style={styles.bubbleRow}>
-      {who ? <Portrait who={who} size={portraitSize} mood={mood} talkKey={text} /> : <Monogram name={name} size={42} />}
+      <View ref={portraitRef} collapsable={false}>
+        {who ? <Portrait who={who} size={portraitSize} mood={mood} talkKey={text} /> : <Monogram name={name} size={42} />}
+      </View>
       <Slab outerStyle={{ flex: 1 }} style={styles.bubble}>
         <View style={styles.bubbleHead}>
           <Text style={styles.bubbleName} numberOfLines={1}>

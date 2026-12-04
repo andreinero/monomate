@@ -19,7 +19,7 @@ import { isWho, type Mood } from '../components/Portrait';
 import { hush, isSpeaking, playVoice, setVoiceEnabled, waitForVoice } from '../lib/voice';
 import { botFace, botReaction, botSays } from '../engine/botTalk';
 import { WinShine } from '../components/WinShine';
-import { LASER_HIT_MS, LaserEyes } from '../components/LaserEyes';
+import { MemeRage, measureRage, type RageSpot } from '../components/MemeRage';
 import { HorrorEnding } from '../components/HorrorEnding';
 import { bookDepth, openingName } from '../engine/openings';
 import { newId, store, useSettings, useStored, type SavedGame } from '../lib/storage';
@@ -98,17 +98,31 @@ function GameScreenInner() {
   const botEval = useRef<number | undefined>(undefined);
   /** You beat the bot: the board shines before the result popup opens. */
   const [shine, setShine] = useState(false);
-  // Meme moments: the bot's laser eyes (aimed at a square), and the horror ending.
-  const [laser, setLaser] = useState<{ target: string; key: number } | null>(null);
+  // Meme moments: the coach's blunder rage (aimed at a square), and the horror ending.
+  const [rage, setRage] = useState<{ spot: RageSpot; target: string; key: number } | null>(null);
+  /** The lightning hit: the blown-up piece stays hidden until the rage is over. */
+  const [rageHit, setRageHit] = useState(false);
+  const rageDone = useRef<(() => void) | null>(null);
   const [horror, setHorror] = useState<{ board: { x: number; y: number; size: number }; kingSquare: string; line?: string } | null>(null);
-  const [shakeX] = useState(() => new Animated.Value(0));
   const rootRef = useRef<React.ComponentRef<typeof View>>(null);
-  const endLaser = useCallback(() => setLaser(null), []);
-  const shakeBoard = useCallback(
-    () => Animated.sequence([10, -9, 7, -5, 3, 0].map((v) => Animated.timing(shakeX, { toValue: v, duration: 45, useNativeDriver: true }))).start(),
-    [shakeX],
-  );
   const boardRef = useRef<React.ComponentRef<typeof View>>(null);
+  const faceRef = useRef<React.ComponentRef<typeof View>>(null);
+  const onRageHit = useCallback(() => setRageHit(true), []);
+  const endRage = useCallback(() => {
+    setRage(null);
+    setRageHit(false);
+    rageDone.current?.();
+    rageDone.current = null;
+  }, []);
+  /** Plays the rage at `target`; resolves when it's over (at once if the screen can't be measured). */
+  const showRage = useCallback(async (target: string) => {
+    const spot = await measureRage(rootRef.current, boardRef.current, faceRef.current);
+    if (!spot || !alive.current) return;
+    await new Promise<void>((resolve) => {
+      rageDone.current = resolve;
+      setRage({ spot, target, key: Date.now() });
+    });
+  }, []);
   const [hello] = useState(() => line(coach, 'hello'));
   const [coachChips, setCoachChips] = useState<string[]>([]);
   const [botVoiceKey, setBotVoiceKey] = useState<string | undefined>(greeting?.voice);
@@ -117,6 +131,8 @@ function GameScreenInner() {
   const [coachText, setCoachText] = useState(
     () => hello.text,
   );
+  /** After the first flash the coach's bubble is empty, like in the clip. */
+  const blankCoach = useCallback(() => setCoachText(''), []);
   const [feedback, setFeedback] = useState<CoachFeedback | null>(null);
   /** Classification tag shown in the coach's bubble (with the line that explains it). */
   const [bubbleClass, setBubbleClass] = useState<CoachFeedback['classification'] | null>(null);
@@ -423,13 +439,14 @@ function GameScreenInner() {
           setFeedback(fb);
           explaining.current = isError(classification);
           const explain = settings.coachDetails !== false ? explainError({ classification, before, after, uci, mover: mv.color }) : null;
-          // Meme moments: on a blunder the coach loses it. It screams, lasers fly from its eyes at the
-          // piece you just moved, and the board fills with rooks. Then it explains as usual.
+          // Meme moments: on a blunder the coach loses it, like in the meme clip: it says "Fuck you!",
+          // the screen flashes, lightning from its eyes blows up the piece you just moved, and the
+          // board fills with rooks. Then it explains as usual.
           if (classification === 'blunder' && memes) {
             const scream = rageLine(coach);
             if (scream) say(scream, 'surprised', { interrupt: true });
-            setLaser({ target: mv.to, key: Date.now() });
-            setTimeout(() => alive.current && shakeBoard(), LASER_HIT_MS);
+            await showRage(mv.to);
+            if (!alive.current) return;
           }
           say({ text: fb.text, voice: fb.voice, chips: fb.chips }, moodFor(classification), { cls: classification, arrow: fb.arrow, explain });
           if (fb.suggestRetry && !chess.isGameOver()) {
@@ -445,7 +462,7 @@ function GameScreenInner() {
       }
       botTurn();
     },
-    [applyMove, awaiting, botTurn, chess, coach, engine, memes, mode, playerColor, result, say, settings.coachDetails, shakeBoard, tag, thinking],
+    [applyMove, awaiting, botTurn, chess, coach, engine, memes, mode, playerColor, result, say, settings.coachDetails, showRage, tag, thinking],
   );
 
   const retry = () => {
@@ -649,7 +666,7 @@ function GameScreenInner() {
           {tagFor(orientation === 'w' ? 'b' : 'w')}
           <View style={{ flexDirection: 'row', alignSelf: 'center' }}>
             {mode === 'coach' && <EvalBar score={evalScore} height={size} flipped={orientation === 'b'} />}
-            <Animated.View ref={boardRef} style={{ transform: [{ translateX: shakeX }] }}>
+            <View ref={boardRef} collapsable={false}>
               <Board
                 fen={browse.position?.fen ?? fen}
                 hideLastMoveArrow
@@ -659,21 +676,10 @@ function GameScreenInner() {
                 onMove={onUserMove}
                 lastMove={browse.position ? browse.position.lastMove : lastMove}
                 arrows={browse.viewing ? undefined : arrows}
+                hide={rage && rageHit ? rage.target : null}
               />
               {shine && <WinShine size={size} />}
-              {laser && (
-                <LaserEyes
-                  key={laser.key}
-                  size={size}
-                  orientation={orientation}
-                  target={laser.target}
-                  who={coach.who}
-                  initial={coach.name.replace('Coach ', '')[0]}
-                  rookColor={playerColor}
-                  onDone={endLaser}
-                />
-              )}
-            </Animated.View>
+            </View>
           </View>
           {tagFor(orientation, opening && moves.length <= 14 ? opening.name.toUpperCase() : undefined)}
         </View>
@@ -694,6 +700,7 @@ function GameScreenInner() {
           who={coach.who}
           mood={coachMood}
           portraitSize={48}
+          portraitRef={faceRef}
           text={coachText}
           skippable
           badge={
@@ -807,6 +814,19 @@ function GameScreenInner() {
           who={botWho}
           initial={bot.name[0]}
           line={botChat ? horror.line : undefined}
+        />
+      )}
+      {rage && (
+        <MemeRage
+          key={rage.key}
+          spot={rage.spot}
+          orientation={orientation}
+          target={rage.target}
+          who={coach.who}
+          rookColor={playerColor}
+          onBlank={blankCoach}
+          onHit={onRageHit}
+          onDone={endRage}
         />
       )}
     </View>

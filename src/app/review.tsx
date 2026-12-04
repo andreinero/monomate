@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { useMyName } from '../lib/myName';
 import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useLocalSearchParams, Stack } from 'expo-router';
@@ -12,7 +12,7 @@ import { material } from '../lib/material';
 import { CLASS_META, isError, accuracyToRating, formatScore, gameAccuracy, reviewGame, type Classification, type GameReview, type ReviewStep } from '../engine/analysis';
 import { coachOnOpponentReviewMove, coachOnPlayerMove, moodFor } from '../engine/coach';
 import { detail, getCoach, joinSpoken, rageLine, reviewLine, type Coach, type Spoken } from '../engine/coaches';
-import { LaserEyes } from '../components/LaserEyes';
+import { MemeRage, measureRage, type RageSpot } from '../components/MemeRage';
 import { hush, isSpeaking, playVoice, setVoiceEnabled, waitForVoice } from '../lib/voice';
 import { Portrait, type Mood } from '../components/Portrait';
 import { bookDepth, openingName } from '../engine/openings';
@@ -190,25 +190,50 @@ export default function ReviewScreen() {
 
   // The coach picks one of several lines at random — once per move (and once for the summary),
   // so re-renders never swap the line mid-sentence.
-  // Meme moments: on one of your blunders the coach screams first, and fires lasers from its eyes.
+  // Meme moments: on one of your blunders the coach says "Fuck you!" and goes into its rage (the
+  // meme clip: flashes, lightning from its eyes, a board full of rooks) before it explains.
   const memes = settings.memes !== false;
   const step = useMemo(() => {
     if (!review || !game || showSummary) return null;
     const s = stepView(review, game, ply, coach, settings.coachDetails !== false);
     const blunder = ply > 0 && review.moves[ply - 1].classification === 'blunder' && !s.theirs;
-    const scream = memes && blunder ? rageLine(coach) : null;
-    if (!scream) return { ...s, scream: false };
-    return { ...s, text: `${scream.text} ${s.text}`, voice: [...(scream.voice ?? []), ...(s.voice ?? [])], scream: true };
+    return { ...s, scream: memes && blunder ? rageLine(coach) : null };
   }, [review, game, ply, coach, settings.coachDetails, showSummary, memes]);
-  /** The move whose laser show has already played (so it plays once each time you arrive). */
-  const [laserDone, setLaserDone] = useState<number | null>(null);
-  const endLaser = useCallback(() => setLaserDone(ply), [ply]);
+  /** The move whose rage has already played (it plays again when you come back to it later). */
+  const [rageDone, setRageDone] = useState<number | null>(null);
+  const raging = !!step?.scream && !fastForward && rageDone !== ply;
+  const [rage, setRage] = useState<{ spot: RageSpot; ply: number } | null>(null);
+  /** The move whose bubble went blank (first flash) and whose piece was blown up. */
+  const [rageBlank, setRageBlank] = useState<number | null>(null);
+  const [rageHit, setRageHit] = useState<number | null>(null);
+  const endRage = useCallback(() => setRageDone(ply), [ply]);
+  const blankRage = useCallback(() => setRageBlank(ply), [ply]);
+  const hitRage = useCallback(() => setRageHit(ply), [ply]);
+  const rootRef = useRef<ComponentRef<typeof View>>(null);
+  const boardRef = useRef<ComponentRef<typeof View>>(null);
+  const faceRef = useRef<ComponentRef<typeof View>>(null);
+  useEffect(() => {
+    if (!raging) return;
+    let cancelled = false;
+    // Let the screen settle on the new move first, so the measurements are right.
+    const id = setTimeout(async () => {
+      const spot = await measureRage(rootRef.current, boardRef.current, faceRef.current);
+      if (cancelled) return;
+      if (spot) setRage({ spot, ply });
+      else setRageDone(ply);
+    }, 50);
+    return () => {
+      cancelled = true;
+      clearTimeout(id);
+    };
+  }, [raging, ply]);
   const summaryLine = useMemo(() => (review && game ? summary(review, game, coach) : null), [review, game, coach]);
 
   const total = review?.moves.length ?? 0;
   const stepText = step?.text ?? '';
   useEffect(() => {
-    if (!auto) return;
+    // During the coach's rage Auto waits; it goes on once the coach has explained the move.
+    if (!auto || raging) return;
     let cancelled = false;
     const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
     (async () => {
@@ -226,7 +251,7 @@ export default function ReviewScreen() {
     return () => {
       cancelled = true;
     };
-  }, [auto, ply, total, stepText]);
+  }, [auto, ply, total, stepText, raging]);
 
   if (error) return <Text style={[styles.center, { color: C.danger }]}>{error}</Text>;
   if (game && !review && scan) {
@@ -386,9 +411,10 @@ export default function ReviewScreen() {
     arrows.push({ from: move.bestUci.slice(0, 2), to: move.bestUci.slice(2, 4) });
   }
 
-  const explanation = step?.text ?? '';
-  const explanationVoice = step?.voice;
-  const explanationChips = step?.chips ?? [];
+  // While the coach rages it says only the scream (the bubble then goes blank); the explanation follows.
+  const spoken = raging && step?.scream ? step.scream : { text: step?.text ?? '', voice: step?.voice };
+  const explanation = raging && rageBlank === ply ? '' : spoken.text;
+  const explanationChips = raging ? [] : (step?.chips ?? []);
   const theirMove = !!step?.theirs;
   const explanation_ = step?.explain ?? null;
 
@@ -441,13 +467,14 @@ export default function ReviewScreen() {
   const keys = <ArrowKeys onLeft={() => goPly((p) => Math.max(0, p - 1))} onRight={() => goPly((p) => Math.min(review.moves.length, p + 1))} />;
   const coachBubble = (
     <ScrollView style={wide ? styles.coachBoxWide : styles.coachBox} contentContainerStyle={{ paddingVertical: 8 }}>
-      <Speak voice={fastForward ? undefined : explanationVoice} text={fastForward ? '' : explanation} />
+      <Speak voice={fastForward ? undefined : spoken.voice} text={fastForward ? '' : spoken.text} />
       <SpeechBubble
         name={coach.name}
         who={coach.who}
         // Your opponent's mistakes are good news for you.
         mood={!move ? 'neutral' : theirMove ? (isError(move.classification) ? 'happy' : 'neutral') : moodFor(move.classification)}
         portraitSize={48}
+        portraitRef={faceRef}
         text={explanation}
         skippable
         badge={
@@ -474,7 +501,7 @@ export default function ReviewScreen() {
           <NameLine name={(orientation === 'w' ? names.b : names.w).toUpperCase()} fen={fens[ply]} color={orientation === 'w' ? 'b' : 'w'} />
           <View style={{ flexDirection: 'row', alignSelf: 'center' }}>
             <EvalBar score={review.evals[ply]} height={size} flipped={orientation === 'b'} />
-            <View>
+            <View ref={boardRef} collapsable={false}>
               <Board
                 fen={fens[ply]}
                 size={size}
@@ -482,19 +509,8 @@ export default function ReviewScreen() {
                 lastMove={move ? { from: move.uci.slice(0, 2), to: move.uci.slice(2, 4) } : null}
                 arrows={arrows}
                 badge={move && meta ? { square: move.uci.slice(2, 4), color: meta.color, symbol: meta.symbol } : null}
+                hide={move && raging && rageHit === ply ? move.uci.slice(2, 4) : null}
               />
-              {move && step?.scream && !fastForward && laserDone !== ply && (
-                <LaserEyes
-                  key={ply}
-                  size={size}
-                  orientation={orientation}
-                  target={move.uci.slice(2, 4)}
-                  who={coach.who}
-                  initial={coach.name.replace('Coach ', '')[0]}
-                  rookColor={move.color}
-                  onDone={endLaser}
-                />
-              )}
             </View>
           </View>
           <NameLine name={(orientation === 'w' ? names.w : names.b).toUpperCase()} fen={fens[ply]} color={orientation} />
@@ -502,6 +518,20 @@ export default function ReviewScreen() {
       )}
     </BoardFrame>
   );
+  const rageView =
+    move && raging && rage?.ply === ply ? (
+      <MemeRage
+        key={ply}
+        spot={rage.spot}
+        orientation={orientation}
+        target={move.uci.slice(2, 4)}
+        who={coach.who}
+        rookColor={move.color}
+        onBlank={blankRage}
+        onHit={hitRage}
+        onDone={endRage}
+      />
+    ) : null;
   const toolbar = (
     <Toolbar>
       <IconBtn icon="«" label={t('Start')} onPress={() => goPly(0)} disabled={ply === 0} />
@@ -516,7 +546,7 @@ export default function ReviewScreen() {
 
   if (wide) {
     return (
-      <View style={[styles.wide, { paddingBottom: insets.bottom + 16 }]}>
+      <View ref={rootRef} style={[styles.wide, { paddingBottom: insets.bottom + 16 }]}>
         <Stack.Screen options={{ title: t('GAME REVIEW') }} />
         {keys}
         <WideBoard reserved={NAME_H * 2} inset={EVAL_BAR_WIDTH}>{boardArea}</WideBoard>
@@ -527,12 +557,13 @@ export default function ReviewScreen() {
           <View style={styles.wideControls}>{toolbar}</View>
         </View>
         <ExplainSheet explanation={whyOpen ? explanation_ : null} coachName={coach.name} onClose={() => setWhyOpen(false)} />
+        {rageView}
       </View>
     );
   }
 
   return (
-    <View style={{ flex: 1, paddingBottom: insets.bottom }}>
+    <View ref={rootRef} style={{ flex: 1, paddingBottom: insets.bottom }}>
       <Stack.Screen options={{ title: t('GAME REVIEW') }} />
       {keys}
       <MoveList moves={moveItems} current={ply} onSelect={goPly} />
@@ -543,6 +574,7 @@ export default function ReviewScreen() {
       </View>
       {toolbar}
       <ExplainSheet explanation={whyOpen ? explanation_ : null} coachName={coach.name} onClose={() => setWhyOpen(false)} />
+      {rageView}
     </View>
   );
 }

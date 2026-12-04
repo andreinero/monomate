@@ -1765,11 +1765,6 @@
   "text": "Fuck you!"
  },
  {
-  "key": "sage-memerage-1",
-  "who": "sage-angry",
-  "text": "Oh, fuck you, my friend!"
- },
- {
   "key": "sage-roast.hello-0",
   "who": "sage",
   "text": "Ah, welcome back. Do try not to embarrass us both too badly today, there's a dear."
@@ -6336,11 +6331,6 @@
  },
  {
   "key": "bolt-memerage-0",
-  "who": "bolt-angry",
-  "text": "Fuck you! What was that?!"
- },
- {
-  "key": "bolt-memerage-1",
   "who": "bolt-angry",
   "text": "Fuck you!"
  },
@@ -10912,11 +10902,6 @@
  {
   "key": "nova-memerage-0",
   "who": "nova-angry",
-  "text": "Fuck you! Seriously?!"
- },
- {
-  "key": "nova-memerage-1",
-  "who": "nova-angry",
   "text": "Fuck you!"
  },
  {
@@ -15486,11 +15471,6 @@
  },
  {
   "key": "knox-memerage-0",
-  "who": "knox-angry",
-  "text": "Fuck you, soldier!"
- },
- {
-  "key": "knox-memerage-1",
   "who": "knox-angry",
   "text": "Fuck you!"
  },

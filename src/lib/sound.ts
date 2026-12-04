@@ -12,7 +12,7 @@ const SOURCES = {
   start: require('../../assets/sounds/start.wav'),
   end: require('../../assets/sounds/end.wav'),
   // Meme moments (synthesized, scripts/make-meme-sounds.py).
-  laser: require('../../assets/sounds/laser.wav'),
+  boom: require('../../assets/sounds/boom.wav'),
   horror: require('../../assets/sounds/horror.wav'),
 } as const;
 
@@ -36,7 +36,7 @@ function load() {
     setAudioModeAsync({ playsInSilentMode: true, interruptionMode: 'mixWithOthers' }).catch(() => {});
     for (const name of Object.keys(SOURCES) as SoundName[]) {
       const pool: AudioPlayer[] = [];
-      for (let i = 0; i < (name === 'start' || name === 'end' || name === 'laser' || name === 'horror' ? 1 : POOL); i++) {
+      for (let i = 0; i < (name === 'start' || name === 'end' || name === 'horror' ? 1 : name === 'boom' ? 2 : POOL); i++) {
         const p = createAudioPlayer(SOURCES[name]);
         p.volume = name === 'end' || name === 'start' ? 0.8 : 1;
         p.addListener('playbackStatusUpdate', (st) => {

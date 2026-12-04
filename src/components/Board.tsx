@@ -78,6 +78,8 @@ type Props = {
   silent?: boolean;
   /** Live games: no last-move arrow (the from/to squares are still tinted). */
   hideLastMoveArrow?: boolean;
+  /** Draw this square without its piece (the coach's lightning just blew it up). */
+  hide?: string | null;
 };
 
 const FILES = 'abcdefgh';
@@ -117,6 +119,7 @@ function BoardView({
   badge,
   silent,
   hideLastMoveArrow,
+  hide,
 }: Props) {
   const settings = useSettings();
   // Last move as a white arrow (under any hint arrows), like the move markers on big chess sites.
@@ -317,7 +320,7 @@ function BoardView({
           {checkSquare === name && <View style={styles.check} />}
           {col === 0 && <Text style={[styles.rankLabel, { color: coordColor, fontSize: sq * 0.19 }]}>{name[1]}</Text>}
           {row === 7 && <Text style={[styles.fileLabel, { color: coordColor, fontSize: sq * 0.19 }]}>{name[0]}</Text>}
-          {piece && dragFrom !== name && !animTo.has(name) && (
+          {piece && dragFrom !== name && !animTo.has(name) && hide !== name && (
             <View style={selected === name ? { transform: [{ scale: 1.1 }, { translateY: -sq * 0.04 }] } : undefined}>
               <PieceView code={piece.color + piece.type} size={sq} />
             </View>
@@ -362,7 +365,7 @@ function BoardView({
             );
           })}
           {anim?.movers.map((m) => {
-            if (dragFrom === m.to) return null;
+            if (dragFrom === m.to || hide === m.to) return null;
             const f = squarePos(m.from, orientation);
             const t = squarePos(m.to, orientation);
             return (

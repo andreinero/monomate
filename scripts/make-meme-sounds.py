@@ -1,5 +1,6 @@
 """Builds the two "meme moment" sounds (synthesized, unlike the wooden game sounds):
-- laser.wav: two quick laser zaps and a bang, for the bot's laser eyes.
+- boom.wav: a loud, distorted bass boom with a long tail. The coach's blunder rage plays it four
+  times: on each of the three white flashes and when the lasers hit.
 - horror.wav: a low, creepy hum with two heartbeats, for the horror ending.
 
 Run (Python with numpy, soundfile, scipy):  python scripts/make-meme-sounds.py
@@ -20,22 +21,18 @@ def t(seconds: float) -> np.ndarray:
     return np.arange(int(RATE * seconds)) / RATE
 
 
-def zap(length: float = 0.32) -> np.ndarray:
-    """A falling laser 'pew': the pitch drops fast, with a buzzy edge."""
+def boom(length: float = 2.4) -> np.ndarray:
+    """A blown-out explosion: a falling sub thump plus a wall of noise (bass-heavy, but reaching up
+    to the highs) that dies away slowly, all overdriven."""
     x = t(length)
-    freq = 2400 * np.exp(-x * 9) + 180
-    phase = 2 * np.pi * np.cumsum(freq) / RATE
-    tone = np.sin(phase) + 0.35 * np.sign(np.sin(phase * 2))
-    return tone * np.exp(-x * 7) * 0.5
-
-
-def bang(length: float = 0.7) -> np.ndarray:
-    """An explosion: low rumbling noise that dies away."""
-    x = t(length)
+    sub = np.sin(2 * np.pi * np.cumsum(38 + 70 * np.exp(-x * 6)) / RATE) * np.exp(-x * 1.2)
     noise = rng.standard_normal(len(x))
-    low = sosfilt(butter(4, 900, 'low', fs=RATE, output='sos'), noise)
-    thump = np.sin(2 * np.pi * (70 * np.exp(-x * 3)) * x)
-    return (low * 1.6 + thump) * np.exp(-x * 5)
+    low = sosfilt(butter(4, 500, 'low', fs=RATE, output='sos'), noise) * 3.0
+    wide = sosfilt(butter(4, 14000, 'low', fs=RATE, output='sos'), noise) * 0.9 * np.exp(-x * 2.6)
+    attack = np.minimum(1, x / 0.004)
+    out = np.tanh((sub * 1.3 + low * np.exp(-x * 1.1) + wide) * attack * 1.8)
+    out = sosfilt(butter(6, 15000, 'low', fs=RATE, output='sos'), out)  # like the clip: nothing above 15 kHz
+    return out * np.minimum(1, (length - x) / 0.3)  # no click at the end
 
 
 def heartbeat() -> np.ndarray:
@@ -64,11 +61,7 @@ def finish(track: np.ndarray, name: str) -> None:
     print('wrote', name, f'{len(track) / RATE:.1f}s')
 
 
-laser = np.zeros(int(RATE * 1.6))
-place(laser, zap(), 0.0)
-place(laser, zap(), 0.18, 0.8)
-place(laser, bang(), 0.75, 0.9)
-finish(laser, 'laser.wav')
+finish(boom(), 'boom.wav')
 
 x = t(3.6)
 hum = np.sin(2 * np.pi * 49 * x) + np.sin(2 * np.pi * 51.5 * x)  # two close low notes "beat" slowly

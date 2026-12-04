@@ -3,7 +3,7 @@ import { Animated, Easing, Image, StyleSheet, View } from 'react-native';
 import { PORTRAITS } from '../assets/portraits';
 import type { Who } from './Portrait';
 import { PieceIcon } from './PieceIcon';
-import { eyesOf, squareCenter } from './LaserEyes';
+import { eyesOf, squareCenter } from './MemeRage';
 import { Text } from './ui';
 
 const PINK = '#FF4FD8';
