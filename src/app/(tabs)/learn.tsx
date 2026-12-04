@@ -7,6 +7,7 @@ import { OPENINGS, openingFamilies, searchOpenings, type Opening, type OpeningFa
 import { guideSubtitle, guideTitle, numbered } from '../../lib/lessons';
 import { store, useStored, type Learned } from '../../lib/storage';
 import { Label, PressSlab, Rise, Text } from '../../components/ui';
+import { LearnPath } from '../../components/LearnPath';
 import { B, C, F, themed } from '../../lib/theme';
 import { lang, t } from '../../lib/i18n';
 
@@ -21,7 +22,22 @@ const LEVEL = { beginner: 0, intermediate: 1, advanced: 2 };
 
 type Row = { kind: 'family'; f: OpeningFamily } | { kind: 'line'; o: Opening };
 
+/** The Learn tab: the learning path (default), or the openings. */
 export default function Learn() {
+  const [mode, setMode] = useState<'path' | 'openings'>('path');
+  const switcher = (
+    <View style={styles.switch}>
+      {(['path', 'openings'] as const).map((m) => (
+        <Pressable key={m} onPress={() => setMode(m)} style={[styles.switchHalf, mode === m && { backgroundColor: C.accent }]}>
+          <Text style={[styles.switchText, mode === m && { color: C.white }]}>{m === 'path' ? t('PATH') : t('OPENINGS')}</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+  return mode === 'path' ? <LearnPath header={switcher} /> : <Openings switcher={switcher} />;
+}
+
+function Openings({ switcher }: { switcher: React.ReactNode }) {
   const [q, setQ] = useState('');
   const [learned] = useStored(store.learned, {} as Learned);
   const families = openingFamilies();
@@ -33,6 +49,7 @@ export default function Learn() {
 
   const header = (
     <View style={{ gap: 10 }}>
+      {switcher}
       <View style={styles.searchWrap}>
         <Text style={styles.searchIcon}>⌕</Text>
         <TextInput
@@ -134,6 +151,9 @@ function GuideCard({ g, done }: { g: OpeningGuide; done: boolean }) {
 }
 
 const styles = themed(() => StyleSheet.create({
+  switch: { flexDirection: 'row', borderWidth: B.w, borderColor: C.border, backgroundColor: C.white },
+  switchHalf: { flex: 1, paddingVertical: 9, alignItems: 'center' },
+  switchText: { fontFamily: 'mono', fontWeight: '700', fontSize: 12, letterSpacing: 1.5 },
   searchWrap: { flexDirection: 'row', alignItems: 'center', borderWidth: B.w, borderColor: C.border, backgroundColor: C.white, paddingHorizontal: 10 },
   searchIcon: { fontSize: 18, marginRight: 6 },
   search: { flex: 1, minWidth: 0, paddingVertical: 11, fontFamily: F.mono, fontSize: 13, color: C.ink },

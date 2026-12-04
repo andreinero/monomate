@@ -134,7 +134,12 @@ function BoardView({
     try {
       return new Chess(fen);
     } catch {
-      return new Chess();
+      // Lesson drills (learning path) use boards without kings: allow those too.
+      try {
+        return new Chess(fen, { skipValidation: true });
+      } catch {
+        return new Chess();
+      }
     }
   }, [fen]);
   const board = chess.board();

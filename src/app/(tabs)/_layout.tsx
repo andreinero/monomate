@@ -42,9 +42,9 @@ export default function TabsLayout() {
         sceneStyle: { backgroundColor: C.bg },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: t('PLAY'), headerTitle: 'MONOMATE', tabBarIcon: icon('♞') }} />
+      <Tabs.Screen name="index" options={{ title: t('PLAY'), headerShown: false, tabBarIcon: icon('♞') }} />
       <Tabs.Screen name="puzzles" options={{ title: t('PUZZLES'), tabBarIcon: icon('♝') }} />
-      <Tabs.Screen name="learn" options={{ title: t('LEARN'), headerTitle: t('OPENINGS'), tabBarIcon: icon('♛') }} />
+      <Tabs.Screen name="learn" options={{ title: t('LEARN'), tabBarIcon: icon('♛') }} />
       <Tabs.Screen name="analysis" options={{ title: t('ANALYSIS'), tabBarIcon: icon('♜') }} />
       <Tabs.Screen name="profile" options={{ title: t('ME'), tabBarIcon: icon('♚') }} />
     </Tabs>

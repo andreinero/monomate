@@ -70,6 +70,20 @@ before that is written down here from the work log, because no copies of the old
   same pawn tile in each theme's colours for Black, Green, Wood and Ocean (iPhone shows a short
   "icon changed" note). Made by scripts/make-icons.swift; switched with expo-alternate-app-icons.
 - Fixed on iPhone: in the dark themes the status bar (clock, battery) was black on black.
+- **Learning path** (Learn tab → PATH): learn chess from the first move to grandmaster level in
+  short lessons. 10 units, 60 lessons, 455 steps: the pieces, check and mate, first mates, winning
+  material, opening principles, tactics, endgames, strategy, calculation and grandmaster ideas
+  (prophylaxis, exchange sacrifices, triangulation, opposite bishops). The coach explains on a
+  board; you make the moves, answer quick questions, play "capture every pawn" drills and solve
+  practice puzzles (from the Lichess puzzle database). Missed tasks come back at the end of a
+  lesson. XP, a daily streak, a test at the end of every unit, and "jump here" to test out of
+  units you already know. All text is new, in English and German; every position, move and
+  "best move" is checked automatically with Stockfish (scripts/check-path.ts).
+- **New home screen:** your streak, your rating, the learning path (next lesson, CONTINUE) and the
+  daily puzzle (on a small board) up top; then Play Online as the big button, Play Bots and Play
+  with Coach, and small tiles for Pass & Play, Chess Clock and Chess.com Review. It fills the
+  phone screen without scrolling; on wide screens it is two columns (play on the left, learning
+  path and daily puzzle on the right). The Analysis board stays in its tab.
 
 ## 30 November 2026
 - **Bot pictures** and **Bot chat** switches in Me → settings. Turn off the bots' portraits (a letter

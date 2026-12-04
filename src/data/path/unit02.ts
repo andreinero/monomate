@@ -1,0 +1,493 @@
+import type { Unit } from './types';
+
+/** Unit 2: check, checkmate, stalemate and the special moves (castling, en passant, promotion). */
+const unit: Unit = {
+  id: 'u2',
+  title: { en: 'Check and checkmate', de: 'Schach und Schachmatt' },
+  about: {
+    en: 'How to give and escape check, what checkmate and stalemate are, and the special moves.',
+    de: 'Wie man Schach gibt und abwehrt, was Matt und Patt sind, und die Sonderzüge.',
+  },
+  rating: '400–600',
+  lessons: [
+    {
+      id: 'u2-check',
+      title: { en: 'Check!', de: 'Schach!' },
+      icon: '♔',
+      steps: [
+        {
+          kind: 'learn',
+          text: {
+            en: 'When a piece attacks the king, that is called check. The king may never stay in check: you have to deal with it on your very next move.',
+            de: 'Greift eine Figur den König an, nennt man das Schach. Der König darf nie im Schach bleiben: Du musst es sofort mit deinem nächsten Zug abwehren.',
+          },
+          fen: '4k3/8/8/8/8/8/8/4R1K1 b - - 0 1',
+          arrows: ['e1e8'],
+        },
+        {
+          kind: 'learn',
+          text: {
+            en: 'There are exactly three ways out of check: move the king away, block the line with a piece, or capture the piece that gives check.',
+            de: 'Es gibt genau drei Wege aus dem Schach: Den König wegziehen, eine Figur dazwischenstellen oder die schachgebende Figur schlagen.',
+          },
+        },
+        {
+          kind: 'move',
+          text: { en: 'Black’s rook checks your king. Step out of the line with your king.', de: 'Der schwarze Turm gibt Schach. Zieh deinen König aus der Linie.' },
+          fen: '4r1k1/8/8/8/8/8/8/4K3 w - - 0 1',
+          line: ['e1d2'],
+          also: { 0: ['e1d1', 'e1f1', 'e1f2'] },
+          done: { en: 'Safe! The rook only attacks the e-file.', de: 'In Sicherheit! Der Turm greift nur die e-Linie an.' },
+        },
+        {
+          kind: 'move',
+          text: {
+            en: 'Now your king can’t move: his own pawns are in the way. Block the check with your bishop.',
+            de: 'Jetzt kann dein König nicht ziehen: Seine eigenen Bauern stehen im Weg. Blocke das Schach mit deinem Läufer.',
+          },
+          fen: '6k1/5ppp/8/8/8/8/4BPPP/r5K1 w - - 0 1',
+          line: ['e2f1'],
+          also: { 0: ['e2d1'] },
+          done: { en: 'Blocked! The bishop stands between rook and king.', de: 'Geblockt! Der Läufer steht zwischen Turm und König.' },
+        },
+        {
+          kind: 'move',
+          text: { en: 'A knight gives check. Capture it!', de: 'Ein Springer gibt Schach. Schlag ihn!' },
+          fen: '6k1/5ppp/8/8/8/5n2/5PPP/6K1 w - - 0 1',
+          line: ['g2f3'],
+          done: { en: 'The checker is gone, and you won a knight too.', de: 'Der Angreifer ist weg, und du hast dazu einen Springer gewonnen.' },
+        },
+        {
+          kind: 'quiz',
+          text: { en: 'A knight gives check. Which way out never works against a knight?', de: 'Ein Springer gibt Schach. Welcher Ausweg klappt gegen einen Springer nie?' },
+          options: [
+            { en: 'Blocking', de: 'Dazwischenstellen' },
+            { en: 'Moving the king', de: 'Den König wegziehen' },
+            { en: 'Capturing the knight', de: 'Den Springer schlagen' },
+          ],
+          answer: 0,
+          why: { en: 'A knight jumps, so there is no line to block.', de: 'Ein Springer springt, darum gibt es keine Linie zum Dazwischenstellen.' },
+        },
+        {
+          kind: 'quiz',
+          text: { en: 'May you move your king onto a square where it would be in check?', de: 'Darfst du deinen König auf ein Feld ziehen, auf dem er im Schach stünde?' },
+          options: [
+            { en: 'No, never', de: 'Nein, nie' },
+            { en: 'Yes, if it captures a piece', de: 'Ja, wenn er dabei schlägt' },
+            { en: 'Yes, once per game', de: 'Ja, einmal pro Partie' },
+          ],
+          answer: 0,
+          why: { en: 'A move that leaves your own king in check is not allowed at all.', de: 'Ein Zug, nach dem dein eigener König im Schach steht, ist gar nicht erlaubt.' },
+        },
+        {
+          kind: 'move',
+          text: {
+            en: 'Black’s queen checks your king. You could block or capture. Find the best way out.',
+            de: 'Die schwarze Dame gibt Schach. Du könntest blocken oder schlagen. Finde den besten Ausweg.',
+          },
+          fen: 'rnb1kbnr/pppp1ppp/8/8/4q3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 4',
+          line: ['c3e4'],
+          best: true,
+          hint: { en: 'Is the queen protected?', de: 'Ist die Dame gedeckt?' },
+          done: { en: 'You escaped the check and won the queen. Capturing is often the best answer.', de: 'Schach abgewehrt und die Dame gewonnen. Schlagen ist oft die beste Antwort.' },
+        },
+      ],
+    },
+    {
+      id: 'u2-mate',
+      title: { en: 'Checkmate and stalemate', de: 'Matt und Patt' },
+      icon: '♕',
+      steps: [
+        {
+          kind: 'learn',
+          text: {
+            en: 'Checkmate: the king is in check and none of the three ways out works. The game is over, and whoever gave mate wins.',
+            de: 'Schachmatt: Der König steht im Schach, und keiner der drei Auswege hilft. Die Partie ist vorbei, wer mattsetzt, gewinnt.',
+          },
+          fen: '3R2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1',
+          marks: ['g8'],
+          arrows: ['d8g8'],
+        },
+        {
+          kind: 'quiz',
+          text: { en: 'White’s rook gives check. Is Black checkmated?', de: 'Der weiße Turm gibt Schach. Ist Schwarz matt?' },
+          fen: '3R2k1/5pp1/7p/8/8/8/5PPP/6K1 b - - 0 1',
+          options: [
+            { en: 'Yes', de: 'Ja' },
+            { en: 'No, the king can escape to h7', de: 'Nein, der König kann nach h7 fliehen' },
+          ],
+          answer: 1,
+          why: { en: 'The pawn on h6 opened a door for the king.', de: 'Der Bauer auf h6 hat dem König eine Tür geöffnet.' },
+        },
+        {
+          kind: 'move',
+          text: { en: 'Give checkmate with your rook.', de: 'Setz mit deinem Turm matt.' },
+          fen: '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1',
+          line: ['d1d8'],
+          goal: 'mate',
+          best: true,
+          done: { en: 'Checkmate! Black’s own pawns lock the king in.', de: 'Schachmatt! Die eigenen Bauern sperren den König ein.' },
+        },
+        {
+          kind: 'learn',
+          text: {
+            en: 'Stalemate: the player to move is NOT in check but has no legal move. Then the game is a draw, even if one side has far more pieces.',
+            de: 'Patt: Wer am Zug ist, steht NICHT im Schach, hat aber keinen erlaubten Zug. Dann ist die Partie remis, auch wenn eine Seite viel mehr Figuren hat.',
+          },
+          fen: 'k7/2Q5/1K6/8/8/8/8/8 b - - 0 1',
+          marks: ['a8'],
+        },
+        {
+          kind: 'quiz',
+          text: { en: 'Black to move. What is this?', de: 'Schwarz am Zug. Was ist das?' },
+          fen: 'k7/8/1Q6/8/8/8/8/6K1 b - - 0 1',
+          options: [
+            { en: 'Checkmate', de: 'Schachmatt' },
+            { en: 'Stalemate: a draw', de: 'Patt: remis' },
+            { en: 'Nothing special', de: 'Nichts Besonderes' },
+          ],
+          answer: 1,
+          why: { en: 'Black is not in check, but every king move walks into the queen.', de: 'Schwarz steht nicht im Schach, aber jeder Königszug läuft in die Dame.' },
+        },
+        {
+          kind: 'quiz',
+          text: { en: 'Who wins after a stalemate?', de: 'Wer gewinnt nach einem Patt?' },
+          options: [
+            { en: 'The side with more pieces', de: 'Die Seite mit mehr Figuren' },
+            { en: 'Nobody: it’s a draw', de: 'Niemand: Es ist remis' },
+            { en: 'The side that is stalemated', de: 'Die Seite, die patt ist' },
+          ],
+          answer: 1,
+        },
+        {
+          kind: 'move',
+          text: { en: 'Careful: some queen moves give stalemate. Find a checkmate instead.', de: 'Vorsicht: Manche Damenzüge machen patt. Finde stattdessen ein Matt.' },
+          fen: 'k7/8/1K1Q4/8/8/8/8/8 w - - 0 1',
+          line: ['d6d8'],
+          goal: 'mate',
+          best: true,
+          hint: { en: 'Check the king along the back rank.', de: 'Gib dem König auf der Grundreihe Schach.' },
+          done: { en: 'Mate, not stalemate. Always make sure the king is in check.', de: 'Matt, nicht patt. Achte immer darauf, dass der König im Schach steht.' },
+        },
+        {
+          kind: 'move',
+          text: { en: 'Now you play Black. Mate the white king.', de: 'Jetzt spielst du Schwarz. Setz den weißen König matt.' },
+          fen: '1r4k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1',
+          line: ['b8b1'],
+          goal: 'mate',
+          best: true,
+        },
+      ],
+    },
+    {
+      id: 'u2-castle',
+      title: { en: 'Castling', de: 'Die Rochade' },
+      icon: '♖',
+      steps: [
+        {
+          kind: 'learn',
+          text: {
+            en: 'Castling is a special move of king and rook together: the king steps two squares towards a rook, and the rook jumps to the king’s other side.',
+            de: 'Die Rochade ist ein Sonderzug von König und Turm zusammen: Der König geht zwei Felder Richtung Turm, und der Turm springt auf seine andere Seite.',
+          },
+          fen: 'r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1',
+          arrows: ['e1g1', 'h1f1'],
+        },
+        {
+          kind: 'move',
+          text: { en: 'Castle kingside: move your king two squares to the right.', de: 'Mach die kurze Rochade: Zieh deinen König zwei Felder nach rechts.' },
+          fen: 'r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4',
+          line: ['e1g1'],
+          done: { en: 'Your king hides in the corner, and the rook joins the game.', de: 'Dein König versteckt sich in der Ecke, und der Turm kommt ins Spiel.' },
+        },
+        {
+          kind: 'learn',
+          text: {
+            en: 'Castling queenside works the same way: the king goes two squares to c1, and the rook from a1 lands on d1.',
+            de: 'Die lange Rochade geht genauso: Der König zieht zwei Felder nach c1, und der Turm von a1 landet auf d1.',
+          },
+          fen: 'r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1',
+          arrows: ['e1c1', 'a1d1'],
+        },
+        {
+          kind: 'move',
+          text: { en: 'Castle queenside.', de: 'Mach die lange Rochade.' },
+          fen: 'r3kb1r/pppqpppp/2n2n2/3p1b2/3P1B2/2N2N2/PPPQPPPP/R3KB1R w KQkq - 0 6',
+          line: ['e1c1'],
+          done: { en: 'Your rook now stands on the open d-file.', de: 'Dein Turm steht jetzt auf der d-Linie.' },
+        },
+        {
+          kind: 'learn',
+          text: {
+            en: 'The rules: king and rook must not have moved yet, and the squares between them must be empty.',
+            de: 'Die Regeln: König und Turm dürfen noch nicht gezogen haben, und die Felder zwischen ihnen müssen frei sein.',
+          },
+        },
+        {
+          kind: 'learn',
+          text: {
+            en: 'And: you may not castle out of check, through check or into check. The king’s start square, the square he crosses and his landing square must all be safe.',
+            de: 'Und: Du darfst nicht aus dem Schach, durchs Schach oder ins Schach rochieren. Start-, Durchgangs- und Zielfeld des Königs müssen sicher sein.',
+          },
+        },
+        {
+          kind: 'quiz',
+          text: { en: 'Can White castle kingside here?', de: 'Darf Weiß hier kurz rochieren?' },
+          fen: '4k3/8/8/8/2b5/8/8/4K2R w K - 0 1',
+          marks: ['f1'],
+          options: [
+            { en: 'Yes', de: 'Ja' },
+            { en: 'No: the king would cross an attacked square', de: 'Nein: Der König würde ein angegriffenes Feld überqueren' },
+            { en: 'No: the rook is too far away', de: 'Nein: Der Turm ist zu weit weg' },
+          ],
+          answer: 1,
+          why: { en: 'The bishop on c4 watches f1, and the king must pass over it.', de: 'Der Läufer auf c4 bewacht f1, und darüber muss der König gehen.' },
+        },
+        {
+          kind: 'quiz',
+          text: {
+            en: 'Your rook left h1 and later came back. Can you still castle on that side?',
+            de: 'Dein Turm hat h1 verlassen und ist später zurückgekehrt. Darfst du auf dieser Seite noch rochieren?',
+          },
+          options: [
+            { en: 'Yes, it is back home', de: 'Ja, er ist ja wieder da' },
+            { en: 'No, that right is gone for good', de: 'Nein, das Recht ist für immer weg' },
+          ],
+          answer: 1,
+        },
+        {
+          kind: 'move',
+          text: { en: 'You play Black. Castle kingside.', de: 'Du spielst Schwarz. Mach die kurze Rochade.' },
+          fen: 'rnbqk2r/pppp1ppp/5n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R b KQkq - 0 4',
+          line: ['e8g8'],
+        },
+      ],
+    },
+    {
+      id: 'u2-pawns',
+      title: { en: 'Special pawn moves', de: 'Besondere Bauernzüge' },
+      icon: '♙',
+      steps: [
+        {
+          kind: 'learn',
+          text: {
+            en: 'En passant: if a pawn jumps two squares and lands right beside your pawn, you may capture it as if it had moved only one square.',
+            de: 'En passant: Springt ein Bauer zwei Felder vor und landet direkt neben deinem Bauern, darfst du ihn schlagen, als wäre er nur ein Feld gezogen.',
+          },
+          fen: '4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1',
+          arrows: ['e5d6'],
+          marks: ['d5'],
+        },
+        {
+          kind: 'learn',
+          text: {
+            en: 'The catch: you must do it at once, on the very next move. If you wait, the chance is gone.',
+            de: 'Der Haken: Du musst es sofort tun, gleich im nächsten Zug. Wenn du wartest, ist die Chance weg.',
+          },
+        },
+        {
+          kind: 'move',
+          text: { en: 'Black just played d7–d5. Capture that pawn en passant!', de: 'Schwarz hat gerade d7–d5 gespielt. Schlag den Bauern en passant!' },
+          fen: 'rnbqkbnr/ppp1p1pp/5p2/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 3',
+          line: ['e5d6'],
+          hint: { en: 'Your pawn moves to d6, the square the black pawn skipped.', de: 'Dein Bauer zieht nach d6, auf das übersprungene Feld.' },
+          done: { en: 'The d5 pawn disappears, and your pawn stands on d6.', de: 'Der Bauer auf d5 verschwindet, und dein Bauer steht auf d6.' },
+        },
+        {
+          kind: 'move',
+          text: { en: 'You play Black. White just played b2–b4. Take it en passant.', de: 'Du spielst Schwarz. Weiß hat gerade b2–b4 gespielt. Schlag en passant.' },
+          fen: '8/5kp1/8/8/1Pp5/8/5KP1/8 b - b3 0 40',
+          line: ['c4b3'],
+          done: { en: 'And now your pawn races to b1.', de: 'Und jetzt rennt dein Bauer nach b1.' },
+        },
+        {
+          kind: 'quiz',
+          text: { en: 'When may you capture en passant?', de: 'Wann darfst du en passant schlagen?' },
+          options: [
+            { en: 'Any time later in the game', de: 'Irgendwann später in der Partie' },
+            { en: 'Only right after the pawn jumped two squares', de: 'Nur direkt nachdem der Bauer zwei Felder gezogen ist' },
+            { en: 'Only with the king', de: 'Nur mit dem König' },
+          ],
+          answer: 1,
+        },
+        {
+          kind: 'move',
+          text: { en: 'Promote your pawn, and give checkmate with the new piece.', de: 'Wandle deinen Bauern um und setz mit der neuen Figur matt.' },
+          fen: '6k1/1P3ppp/8/8/8/8/5PPP/6K1 w - - 0 1',
+          line: ['b7b8q'],
+          goal: 'mate',
+          best: true,
+          done: { en: 'A brand-new queen delivers mate.', de: 'Eine ganz neue Dame setzt matt.' },
+        },
+        {
+          kind: 'learn',
+          text: {
+            en: 'You don’t always have to take a queen. Promoting to a knight, rook or bishop is called underpromotion. A knight can give a check a queen can’t.',
+            de: 'Du musst nicht immer eine Dame nehmen. Die Umwandlung in Springer, Turm oder Läufer heißt Unterverwandlung. Ein Springer kann Schach geben, wo die Dame es nicht kann.',
+          },
+        },
+        {
+          kind: 'move',
+          text: {
+            en: 'A new queen gets you nowhere here. Promote to a knight with check, then win Black’s queen.',
+            de: 'Eine neue Dame bringt hier nichts. Wandle mit Schach in einen Springer um und gewinne dann die schwarze Dame.',
+          },
+          fen: '8/4P1k1/3q4/8/8/8/6PP/6K1 w - - 0 1',
+          line: ['e7e8n', 'g7f7', 'e8d6'],
+          best: true,
+          hint: { en: 'From e8, a knight attacks g7 and d6 at once.', de: 'Von e8 greift ein Springer g7 und d6 gleichzeitig an.' },
+          done: { en: 'A knight fork right on the promotion square!', de: 'Eine Springergabel direkt auf dem Umwandlungsfeld!' },
+        },
+        {
+          kind: 'puzzles',
+          text: { en: 'Practice: puzzles with pawn promotion.', de: 'Übung: Aufgaben mit Bauernumwandlung.' },
+          themes: ['promotion'],
+          min: 400,
+          max: 1200,
+          count: 3,
+        },
+      ],
+    },
+    {
+      id: 'u2-mate1',
+      title: { en: 'Mate in one', de: 'Matt in einem Zug' },
+      icon: '♕',
+      steps: [
+        {
+          kind: 'learn',
+          text: {
+            en: 'To find a mate, look at every check you can give first. For each one, ask: can the king escape, can they block, can they capture?',
+            de: 'Um ein Matt zu finden, schau dir zuerst jedes mögliche Schach an. Frag bei jedem: Kann der König fliehen, kann man blocken, kann man schlagen?',
+          },
+        },
+        {
+          kind: 'move',
+          text: { en: 'The fastest mate in chess. You play Black: find it.', de: 'Das schnellste Matt im Schach. Du spielst Schwarz: Finde es.' },
+          fen: 'rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2',
+          line: ['d8h4'],
+          goal: 'mate',
+          best: true,
+          done: { en: 'Mate in two moves! White weakened his king far too much.', de: 'Matt nach zwei Zügen! Weiß hat seinen König viel zu sehr geschwächt.' },
+        },
+        {
+          kind: 'move',
+          text: { en: 'The f7 pawn is only guarded by the king. Mate!', de: 'Der Bauer f7 ist nur vom König gedeckt. Matt!' },
+          fen: 'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4',
+          line: ['h5f7'],
+          goal: 'mate',
+          best: true,
+          hint: { en: 'Your bishop protects the queen on f7.', de: 'Dein Läufer deckt die Dame auf f7.' },
+        },
+        {
+          kind: 'move',
+          text: { en: 'Your pawn on f6 is a great helper. Mate in one.', de: 'Dein Bauer auf f6 ist ein toller Helfer. Matt in einem Zug.' },
+          fen: 'r5k1/pp3p1p/1qp2PpQ/8/8/8/PPP2PPP/6K1 w - - 0 1',
+          line: ['h6g7'],
+          goal: 'mate',
+          best: true,
+        },
+        {
+          kind: 'move',
+          text: { en: 'Your king takes three squares from Black’s king. The rook does the rest.', de: 'Dein König nimmt dem schwarzen König drei Felder. Der Turm erledigt den Rest.' },
+          fen: '4k3/8/4K3/8/8/8/8/R7 w - - 0 1',
+          line: ['a1a8'],
+          goal: 'mate',
+          best: true,
+        },
+        {
+          kind: 'move',
+          text: { en: 'Black to move and mate.', de: 'Schwarz zieht und setzt matt.' },
+          fen: '6k1/ppR2ppp/8/8/3q4/8/PP3PPP/6K1 b - - 0 1',
+          line: ['d4d1'],
+          goal: 'mate',
+          best: true,
+        },
+        {
+          kind: 'puzzles',
+          text: { en: 'Practice: mate in one.', de: 'Übung: Matt in einem Zug.' },
+          themes: ['mateIn1'],
+          min: 400,
+          max: 800,
+          count: 5,
+        },
+      ],
+    },
+    {
+      id: 'u2-test',
+      title: { en: 'Unit test', de: 'Abschlusstest' },
+      icon: '★',
+      test: { pass: 6 },
+      steps: [
+        {
+          kind: 'quiz',
+          text: { en: 'Which of these is NOT a way out of check?', de: 'Was ist KEIN Weg aus dem Schach?' },
+          options: [
+            { en: 'Move the king', de: 'Den König wegziehen' },
+            { en: 'Block the check', de: 'Dazwischenstellen' },
+            { en: 'Capture the checking piece', de: 'Die schachgebende Figur schlagen' },
+            { en: 'Attack the enemy queen', de: 'Die gegnerische Dame angreifen' },
+          ],
+          answer: 3,
+        },
+        {
+          kind: 'move',
+          text: { en: 'The black queen gives check. Get out of it.', de: 'Die schwarze Dame gibt Schach. Wehr es ab.' },
+          fen: 'rnb1kbnr/pppp1ppp/8/4p3/4P3/8/PPPP1qPP/RNBQKBNR w KQkq - 0 3',
+          line: ['e1f2'],
+          done: { en: 'The king himself can capture an unprotected checker.', de: 'Der König selbst kann eine ungedeckte Figur schlagen.' },
+        },
+        {
+          kind: 'quiz',
+          text: { en: 'Black to move. What is this?', de: 'Schwarz am Zug. Was ist das?' },
+          fen: '7k/5Q2/6K1/8/8/8/8/8 b - - 0 1',
+          options: [
+            { en: 'Checkmate', de: 'Schachmatt' },
+            { en: 'Stalemate', de: 'Patt' },
+            { en: 'Black can still move', de: 'Schwarz kann noch ziehen' },
+          ],
+          answer: 1,
+        },
+        {
+          kind: 'quiz',
+          text: { en: 'When may you NOT castle?', de: 'Wann darfst du NICHT rochieren?' },
+          options: [
+            { en: 'When your king is in check', de: 'Wenn dein König im Schach steht' },
+            { en: 'When your queen has moved', de: 'Wenn deine Dame schon gezogen hat' },
+            { en: 'When you have lost a pawn', de: 'Wenn du einen Bauern verloren hast' },
+          ],
+          answer: 0,
+        },
+        {
+          kind: 'move',
+          text: { en: 'Castle queenside.', de: 'Mach die lange Rochade.' },
+          fen: 'r3kbnr/pppqpppp/2n5/3p1b2/3P1B2/2N5/PPPQPPPP/R3KBNR w KQkq - 0 5',
+          line: ['e1c1'],
+        },
+        {
+          kind: 'move',
+          text: { en: 'Black’s last move was f7–f5. Capture en passant.', de: 'Der letzte Zug von Schwarz war f7–f5. Schlag en passant.' },
+          fen: 'rnbqkbnr/ppp1p1pp/8/3pPp2/3P4/8/PPP2PPP/RNBQKBNR w KQkq f6 0 3',
+          line: ['e5f6'],
+        },
+        {
+          kind: 'move',
+          text: { en: 'Mate in one.', de: 'Matt in einem Zug.' },
+          fen: '7k/8/6K1/8/8/8/8/1Q6 w - - 0 1',
+          line: ['b1b8'],
+          goal: 'mate',
+          best: true,
+        },
+        {
+          kind: 'move',
+          text: { en: 'You play Black. Mate in one.', de: 'Du spielst Schwarz. Matt in einem Zug.' },
+          fen: '6k1/1b3ppp/8/8/8/6Pq/5P1P/2R3K1 b - - 0 1',
+          line: ['h3g2'],
+          goal: 'mate',
+          best: true,
+        },
+      ],
+    },
+  ],
+};
+
+export default unit;

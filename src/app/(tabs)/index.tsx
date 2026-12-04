@@ -1,96 +1,288 @@
+import { useEffect, useState } from 'react';
 import { router } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Chess } from 'chess.js';
 import { B, C, themed } from '../../lib/theme';
-import { store, useStored } from '../../lib/storage';
-import { getBot } from '../../engine/bots';
+import { EMPTY_PATH, store, useStored, type PuzzleStats } from '../../lib/storage';
 import { DEFAULT_TIME_CONTROL } from '../../lib/clock';
-import { Label, PressSlab, Rise, Text } from '../../components/ui';
+import { Board } from '../../components/Board';
+import { Pressable } from '../../components/Press';
+import { PressSlab, Rise, Text, useWide } from '../../components/ui';
 import { useMyRating } from '../../lib/rating';
+import { LESSONS, currentLessonId, liveStreak, tx } from '../../lib/path';
+import { dailyPuzzle, type Puzzle } from '../../lib/puzzles';
 import { t } from '../../lib/i18n';
 
-function ModeRow({ n, title, sub, onPress }: { n: number; title: string; sub: string; onPress: () => void }) {
-  return (
-    <PressSlab onPress={onPress} style={styles.row}>
-      <Text style={styles.num}>{String(n).padStart(2, '0')}</Text>
-      <View style={{ flex: 1 }}>
-        <Text style={styles.title}>{title}</Text>
-        <Text style={styles.sub}>{sub}</Text>
-      </View>
-      <Text style={styles.arrow}>→</Text>
-    </PressSlab>
-  );
-}
+const STATS0: PuzzleStats = { rating: 1200, solved: 0, failed: 0, streak: 0, bestStreak: 0, seen: [] };
 
-/** "12 moves" (full moves), with the singular for one. */
-const movesText = (n: number) => (n === 1 ? t('1 move') : t('{n} moves', { n }));
+/** Where every button on the home screen goes. */
+const go = {
+  online: () => router.push('/online'),
+  bots: () => router.push({ pathname: '/bots', params: { mode: 'bot' } }),
+  coach: () => router.push({ pathname: '/bots', params: { mode: 'coach' } }),
+  local: () => router.push({ pathname: '/game', params: { mode: 'local', tc: DEFAULT_TIME_CONTROL } }),
+  clock: () => router.push('/chess-clock'),
+  chesscom: () => router.push('/chesscom-games'),
+  daily: () => router.push({ pathname: '/puzzle', params: { mode: 'daily' } }),
+};
 
+/**
+ * Home: the streak, your rating, the learning path and the daily puzzle (the things to come back
+ * for every day), then the ways to play — Play Online first. On a phone it fills the screen above
+ * the tab bar (the two cards take the room that's left); on wide screens it's two columns: play
+ * on the left, learning path and daily puzzle on the right.
+ */
 export default function Home() {
-  const [games] = useStored(store.games, []);
+  const wide = useWide();
+  // No title bar on the home screen (the big MonoMate title is the header): keep clear of the notch.
+  const top = useSafeAreaInsets().top;
   const myRating = useMyRating();
-  const last = games[0];
+  const [stats] = useStored(store.puzzleStats, STATS0);
+  const [progress] = useStored(store.path, EMPTY_PATH);
+  const streak = liveStreak(progress);
 
-  const rows = [
-    { title: t('PLAY BOTS'), sub: t('10 opponents · 100 to 2700'), go: () => router.push({ pathname: '/bots', params: { mode: 'bot' } }) },
-    { title: t('PLAY ONLINE'), sub: t('Real opponents · via Lichess'), go: () => router.push('/online') },
-    { title: t('PLAY WITH COACH'), sub: t('Live tips and explanations'), go: () => router.push({ pathname: '/bots', params: { mode: 'coach' } }) },
-    { title: t('CHESS.COM REVIEW'), sub: t('Link your username · review your games'), go: () => router.push('/chesscom-games') },
-    { title: t('ANALYSIS BOARD'), sub: t('Any position, full engine'), go: () => router.push('/analysis') },
-    { title: t('PASS & PLAY'), sub: t('Two players · 10 min each'), go: () => router.push({ pathname: '/game', params: { mode: 'local', tc: DEFAULT_TIME_CONTROL } }) },
-    { title: t('CHESS CLOCK'), sub: t('For games on a real board'), go: () => router.push('/chess-clock') },
-  ];
-
-  return (
-    <ScrollView contentContainerStyle={styles.wrap}>
-      <Rise index={0}>
-        <Text style={styles.hero} numberOfLines={1} adjustsFontSizeToFit>
+  const head = (
+    <>
+      <View style={styles.headRow}>
+        <Text style={styles.hero} numberOfLines={1}>
           MonoMate
         </Text>
-      </Rise>
-      {myRating.value !== undefined && (
-        <Rise index={0}>
-          <PressSlab onPress={() => router.push('/profile')} style={styles.ratings}>
-            <View style={styles.ratingCell}>
-              <Text style={styles.ratingNum}>{myRating.value}</Text>
-              <Text style={styles.ratingLabel}>{myRating.label}</Text>
-            </View>
-          </PressSlab>
-        </Rise>
-      )}
-      {rows.map((r, i) => (
-        <Rise key={r.title} index={i + 1}>
-          <ModeRow n={i + 1} title={r.title} sub={r.sub} onPress={r.go} />
-        </Rise>
-      ))}
+        <View style={styles.streak}>
+          <Text style={styles.streakText}>{streak === 1 ? t('1 DAY') : t('{n} DAYS', { n: streak })}</Text>
+        </View>
+      </View>
+      <PressSlab onPress={() => router.push('/profile')} style={styles.ratingBar}>
+        <View style={styles.ratingLeft}>
+          <Text style={styles.ratingNum}>{myRating.value ?? '—'}</Text>
+          <Text style={styles.ratingLabel}>{myRating.label}</Text>
+        </View>
+        <Text style={styles.ratingLabel}>
+          {t('PUZZLES')} {stats.rating}
+        </Text>
+      </PressSlab>
+    </>
+  );
 
-      {last && (
-        <Rise index={rows.length + 1} style={{ marginTop: 10, gap: 8 }}>
-          <Label>{t('Last game')}</Label>
-          <PressSlab onPress={() => router.push({ pathname: '/review', params: { id: last.id } })} style={styles.row}>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.title}>{last.mode === 'local' ? t('PASS & PLAY') : last.mode === 'online' ? t('VS {name} · ONLINE', { name: (last.opponent?.name ?? t('OPPONENT')).toUpperCase() }) : last.mode === 'import' ? t('VS {name} · IMPORTED', { name: (last.opponent?.name ?? t('OPPONENT')).toUpperCase() }) : `VS ${getBot(last.botId).name.toUpperCase()}`}</Text>
-              <Text style={styles.sub}>
-                {last.result} · {t(last.reason)} · {movesText(Math.ceil(last.moves.length / 2))}
-              </Text>
+  if (wide) {
+    const modes = [
+      { title: t('PLAY BOTS'), sub: t('10 opponents · 100 to 2700'), onPress: go.bots },
+      { title: t('PLAY WITH COACH'), sub: t('Live tips and explanations'), onPress: go.coach },
+      { title: t('PASS & PLAY'), sub: t('Two players · 10 min each'), onPress: go.local },
+      { title: t('CHESS CLOCK'), sub: t('For games on a real board'), onPress: go.clock },
+      { title: t('CHESS.COM REVIEW'), sub: t('Link your username · review your games'), onPress: go.chesscom },
+    ];
+    return (
+      <ScrollView contentContainerStyle={[styles.wideWrap, { paddingTop: top + 20 }]}>
+        {head}
+        <View style={styles.wideCols}>
+          <View style={styles.wideCol}>
+            <OnlineButton />
+            <View style={styles.rule} />
+            {modes.map((m, i) => (
+              <PressSlab key={m.title} onPress={m.onPress} style={styles.modeRow}>
+                <Text style={styles.modeNum}>{String(i + 1).padStart(2, '0')}</Text>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.modeTitle}>{m.title}</Text>
+                  <Text style={styles.sub}>{m.sub}</Text>
+                </View>
+                <Text style={styles.arrow}>→</Text>
+              </PressSlab>
+            ))}
+          </View>
+          <View style={styles.divider} />
+          <View style={[styles.wideCol, { gap: 18 }]}>
+            <LearnCard wide />
+            <View style={{ flex: 1, minHeight: 260 }}>
+              <PuzzleCard stats={stats} wide />
             </View>
-            <Text style={styles.review}>{t('REVIEW →')}</Text>
+          </View>
+        </View>
+      </ScrollView>
+    );
+  }
+
+  return (
+    <ScrollView contentContainerStyle={[styles.wrap, { paddingTop: top + 14 }]}>
+      <Rise index={0} style={{ gap: 12 }}>
+        {head}
+      </Rise>
+      <Rise index={1} style={styles.cards}>
+        <View style={{ flex: 1 }}>
+          <LearnCard />
+        </View>
+        <View style={{ flex: 1 }}>
+          <PuzzleCard stats={stats} />
+        </View>
+      </Rise>
+      <Rise index={2}>
+        <OnlineButton />
+      </Rise>
+      <Rise index={3} style={styles.pair}>
+        <PressSlab onPress={go.bots} outerStyle={{ flex: 1 }} style={styles.tile}>
+          <Text style={styles.tileTitle}>{t('PLAY BOTS')}</Text>
+          <Text style={styles.sub}>{t('10 opponents · 100 to 2700')}</Text>
+        </PressSlab>
+        <PressSlab onPress={go.coach} outerStyle={{ flex: 1 }} style={styles.tile}>
+          <Text style={styles.tileTitle}>{t('PLAY WITH COACH')}</Text>
+          <Text style={styles.sub}>{t('Tips as you play')}</Text>
+        </PressSlab>
+      </Rise>
+      <Rise index={4} style={styles.trio}>
+        {[
+          { title: t('PASS & PLAY'), onPress: go.local },
+          { title: t('CHESS CLOCK'), onPress: go.clock },
+          { title: t('CHESS.COM REVIEW'), onPress: go.chesscom },
+        ].map((x) => (
+          <PressSlab key={x.title} onPress={x.onPress} outerStyle={{ flex: 1 }} style={styles.small} shadow={3}>
+            <Text style={styles.smallText}>{x.title}</Text>
           </PressSlab>
-        </Rise>
-      )}
+        ))}
+      </Rise>
     </ScrollView>
   );
 }
 
-const styles = themed(() => StyleSheet.create({
-  wrap: { padding: 16, gap: 10, paddingBottom: 32 },
-  hero: { fontSize: 44, lineHeight: 44, fontWeight: '700', letterSpacing: -1.5, marginBottom: 10, marginTop: 4 },
-  ratings: { flexDirection: 'row', marginBottom: 4 },
-  ratingCell: { flex: 1, alignItems: 'center', paddingVertical: 10 },
-  ratingNum: { fontFamily: 'mono', fontWeight: '700', fontSize: 26 },
-  ratingLabel: { fontFamily: 'mono', fontSize: 9, letterSpacing: 1.3, color: C.muted, marginTop: 2 },
-  row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 14, paddingHorizontal: 14, gap: 14 },
-  num: { fontFamily: 'mono', fontWeight: '700', fontSize: 15, color: C.muted, borderRightWidth: B.w, borderColor: C.border, paddingRight: 12 },
-  title: { fontSize: 19, fontWeight: '700', letterSpacing: 0.3 },
-  sub: { fontFamily: 'mono', fontSize: 11, color: C.muted, marginTop: 3 },
-  arrow: { fontSize: 24, fontWeight: '700' },
-  review: { fontFamily: 'mono', fontWeight: '700', fontSize: 12 },
-}));
+/** The big filled button: online play comes first. */
+function OnlineButton() {
+  return (
+    <Pressable onPress={go.online} style={({ pressed }) => [styles.online, pressed && { transform: [{ translateX: 4 }, { translateY: 4 }] }]}>
+      <View style={{ flex: 1 }}>
+        <Text style={styles.onlineTitle}>{t('PLAY ONLINE')}</Text>
+        <Text style={styles.onlineSub}>{t('Real opponents · via Lichess')}</Text>
+      </View>
+      <Text style={[styles.arrow, { color: C.onAccent }]}>→</Text>
+    </Pressable>
+  );
+}
+
+/** The learning path card: the unit, the next lesson, its lessons as icons and CONTINUE. */
+function LearnCard({ wide }: { wide?: boolean }) {
+  const [progress] = useStored(store.path, EMPTY_PATH);
+  const current = currentLessonId(progress);
+  const here = LESSONS.find((x) => x.lesson.id === current);
+  const openPath = () => router.push('/learn');
+  if (!here) {
+    return (
+      <PressSlab onPress={openPath} outerStyle={{ flex: 1 }} style={styles.card}>
+        <Text style={styles.cardLabel}>{t('LEARNING PATH')}</Text>
+        <Text style={styles.cardTitle}>{t('You finished the whole path. Grandmaster work!')}</Text>
+      </PressSlab>
+    );
+  }
+  const { unit, unitIndex, lesson } = here;
+  const n = unit.lessons.indexOf(lesson);
+  const doneInUnit = unit.lessons.filter((l) => progress.done[l.id]).length;
+  const open = () => router.push({ pathname: '/lesson', params: { id: lesson.id } });
+  return (
+    <PressSlab onPress={openPath} outerStyle={{ flex: 1 }} style={styles.card}>
+      <Text style={styles.cardLabel}>{t('LEARNING PATH')}</Text>
+      <Text style={styles.cardUnit} numberOfLines={1}>
+        {t('UNIT {n}', { n: unitIndex + 1 })} · {tx(unit.title).toUpperCase()}
+      </Text>
+      <Text style={[styles.cardTitle, wide && { fontSize: 24, lineHeight: 28 }]} numberOfLines={2}>
+        {tx(lesson.title)}
+      </Text>
+      <Text style={styles.cardLabel}>{t('LESSON {n} OF {m}', { n: n + 1, m: unit.lessons.length })}</Text>
+      <View style={[styles.nodes, wide && { flexWrap: 'nowrap' }]}>
+        {unit.lessons.map((l) => {
+          const done = !!progress.done[l.id];
+          const now = l.id === lesson.id;
+          return (
+            <View key={l.id} style={[styles.node, done && { backgroundColor: C.accent, borderColor: C.accent }, now && { borderWidth: B.w + 1 }, !done && !now && { borderStyle: 'dashed', borderColor: C.muted }]}>
+              <Text style={[styles.nodeGlyph, done && { color: C.onAccent }, !done && !now && { color: C.muted }]}>{l.icon + '︎'}</Text>
+            </View>
+          );
+        })}
+      </View>
+      <View style={styles.bar}>
+        <View style={[styles.barFill, { width: `${(doneInUnit / unit.lessons.length) * 100}%` }]} />
+      </View>
+      <Pressable onPress={open} style={({ pressed }) => [styles.cardBtn, { backgroundColor: C.accent, borderColor: C.accent }, pressed && { opacity: 0.8 }]}>
+        <Text style={[styles.cardBtnText, { color: C.onAccent }]}>{t('Continue').toUpperCase()} →</Text>
+      </Pressable>
+    </PressSlab>
+  );
+}
+
+/** Today's Lichess puzzle on a small board; SOLVE opens it. */
+function PuzzleCard({ stats, wide }: { stats: PuzzleStats; wide?: boolean }) {
+  const [daily, setDaily] = useState<Puzzle | null | undefined>(undefined);
+  const [box, setBox] = useState({ w: 0, h: 0 });
+  useEffect(() => {
+    let on = true;
+    dailyPuzzle().then((p) => on && setDaily(p));
+    return () => {
+      on = false;
+    };
+  }, []);
+  const solved = !!daily && stats.seen.includes(daily.id);
+  const toMove = daily ? new Chess(daily.fen).turn() : 'w';
+  const size = Math.floor(Math.max(0, Math.min(box.w, box.h)) / 8) * 8;
+  return (
+    <PressSlab onPress={go.daily} outerStyle={{ flex: 1 }} style={[styles.card, wide && { flexDirection: 'row', gap: 20 }]}>
+      {!wide && <Text style={styles.cardLabel}>{t('DAILY PUZZLE')}</Text>}
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }} onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
+        {daily && size > 0 ? (
+          <Board fen={daily.fen} size={size} orientation={toMove} lastMove={daily.lastMove ? { from: daily.lastMove.slice(0, 2), to: daily.lastMove.slice(2, 4) } : null} hideLastMoveArrow />
+        ) : (
+          <Text style={styles.cardLabel}>{daily === null ? t('Needs internet') : '…'}</Text>
+        )}
+      </View>
+      <View style={wide ? { flex: 1, gap: 8 } : { gap: 6 }}>
+        {wide && <Text style={styles.cardLabel}>{t('DAILY PUZZLE')}</Text>}
+        <Text style={[styles.puzzleLine, wide && { fontSize: 22 }]}>{toMove === 'w' ? t('White to move') : t('Black to move')}</Text>
+        <View style={[styles.cardBtn, { marginTop: wide ? 'auto' : 0 }]}>
+          <Text style={styles.cardBtnText}>{solved ? t('SOLVED ✓') : t('SOLVE →')}</Text>
+        </View>
+      </View>
+    </PressSlab>
+  );
+}
+
+const styles = themed(() =>
+  StyleSheet.create({
+    wrap: { flexGrow: 1, padding: 16, paddingBottom: 18, gap: 14 },
+    headRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+    hero: { fontSize: 32, lineHeight: 36, fontWeight: '700', letterSpacing: -0.8, flexShrink: 1 },
+    streak: { borderWidth: B.w, borderColor: C.border, paddingVertical: 5, paddingHorizontal: 10 },
+    streakText: { fontFamily: 'mono', fontWeight: '700', fontSize: 12, letterSpacing: 1 },
+    ratingBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 8, paddingHorizontal: 14 },
+    ratingLeft: { flexDirection: 'row', alignItems: 'baseline', gap: 10 },
+    ratingNum: { fontFamily: 'mono', fontWeight: '700', fontSize: 26 },
+    ratingLabel: { fontFamily: 'mono', fontSize: 10, letterSpacing: 1.2, color: C.muted },
+    cards: { flexGrow: 1, minHeight: 250, flexDirection: 'row', gap: 12 },
+    card: { flex: 1, padding: 12, gap: 6, backgroundColor: C.white },
+    cardLabel: { fontFamily: 'mono', fontSize: 10, letterSpacing: 1.2, color: C.muted },
+    cardUnit: { fontFamily: 'mono', fontSize: 10, letterSpacing: 0.6 },
+    cardTitle: { fontSize: 18, lineHeight: 21, fontWeight: '700' },
+    nodes: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 4 },
+    node: { width: 36, height: 36, borderWidth: B.w, borderColor: C.border, alignItems: 'center', justifyContent: 'center' },
+    nodeGlyph: { fontSize: 18, lineHeight: 22 },
+    bar: { height: 10, borderWidth: B.w, borderColor: C.border, marginTop: 4, flexDirection: 'row' },
+    barFill: { backgroundColor: C.accent },
+    cardBtn: { marginTop: 'auto', borderWidth: B.w, borderColor: C.border, paddingVertical: 8, alignItems: 'center' },
+    cardBtnText: { fontFamily: 'mono', fontWeight: '700', fontSize: 12, letterSpacing: 1.2 },
+    puzzleLine: { fontSize: 14, fontWeight: '700', textAlign: 'center' },
+    online: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.accent, borderWidth: B.w, borderColor: C.accent, paddingVertical: 16, paddingHorizontal: 16, marginRight: B.shadow, marginBottom: B.shadow },
+    onlineTitle: { fontSize: 21, fontWeight: '700', color: C.onAccent },
+    onlineSub: { fontFamily: 'mono', fontSize: 11, color: C.onAccent, opacity: 0.75, marginTop: 3 },
+    arrow: { fontSize: 24, fontWeight: '700' },
+    pair: { flexDirection: 'row', gap: 12 },
+    tile: { height: 92, padding: 12, justifyContent: 'space-between', backgroundColor: C.white },
+    tileTitle: { fontSize: 17, lineHeight: 20, fontWeight: '700' },
+    sub: { fontFamily: 'mono', fontSize: 10, color: C.muted, marginTop: 3 },
+    trio: { flexDirection: 'row', gap: 10 },
+    small: { height: 60, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4, backgroundColor: C.white },
+    smallText: { fontFamily: 'mono', fontWeight: '700', fontSize: 10, letterSpacing: 0.8, textAlign: 'center' },
+    // Wide screens
+    wideWrap: { flexGrow: 1, padding: 24, gap: 18, width: '100%', maxWidth: 1160, alignSelf: 'center' },
+    wideCols: { flexGrow: 1, flexDirection: 'row', gap: 28 },
+    wideCol: { flex: 1, gap: 12 },
+    rule: { height: B.w, backgroundColor: C.border, marginVertical: 4 },
+    divider: { width: B.w, backgroundColor: C.border },
+    modeRow: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, paddingHorizontal: 14 },
+    modeNum: { fontFamily: 'mono', fontWeight: '700', fontSize: 13, color: C.muted, borderRightWidth: B.w, borderColor: C.border, paddingRight: 12 },
+    modeTitle: { fontSize: 17, fontWeight: '700' },
+  }),
+);

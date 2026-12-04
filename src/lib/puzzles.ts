@@ -23,6 +23,23 @@ const OFFLINE: Puzzle[] = (pack as [string, string, string, string, number, stri
   themes: themes.split(' '),
 }));
 
+/**
+ * Practice puzzles for a learning-path lesson: `count` different bundled puzzles with any of
+ * `themes`, rated `min`–`max`, picked at random (offline, so lessons always work).
+ */
+export function lessonPuzzles(themes: string[], min: number, max: number, count: number): Puzzle[] {
+  const pool = OFFLINE.filter((p) => p.rating >= min && p.rating <= max && p.themes.some((x) => themes.includes(x)));
+  const out: Puzzle[] = [];
+  const used = new Set<number>();
+  while (out.length < Math.min(count, pool.length)) {
+    const i = Math.floor(Math.random() * pool.length);
+    if (used.has(i)) continue;
+    used.add(i);
+    out.push(pool[i]);
+  }
+  return out;
+}
+
 type Difficulty = 'easiest' | 'easier' | 'normal' | 'harder' | 'hardest';
 
 function difficultyFor(userRating: number): Difficulty {

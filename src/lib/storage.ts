@@ -63,6 +63,15 @@ export type PuzzleStats = {
 /** Opening lines the player has practised to the end (keys: guide id or line moves). */
 export type Learned = Record<string, number>;
 
+/** The learning path (Learn tab): finished lessons, XP and the daily streak. */
+export type PathProgress = {
+  /** Finished lessons: when, and how many tasks were right the first time out of how many. */
+  done: Record<string, { at: number; right: number; total: number }>;
+  xp: number;
+  /** Days in a row with at least one lesson; `last` is the last such day (YYYY-MM-DD, local). */
+  streak: { days: number; last: string | null };
+};
+
 export type Profile = {
   name: string;
   botWins: Record<string, number>;
@@ -86,13 +95,18 @@ const KEYS = {
   puzzles: 'gambit.puzzles.v1',
   profile: 'gambit.profile.v1',
   learned: 'gambit.learned.v1',
+  path: 'gambit.path.v1',
 };
 
 const DEFAULTS = {
   settings: { boardTheme: 'mono', showLegalMoves: true, haptics: true, animateMoves: true, sound: true, voice: true, coachId: 'sage', lastMoveArrow: true, coachDetails: true, roastMode: false } as Settings,
   puzzles: { rating: 1200, solved: 0, failed: 0, streak: 0, bestStreak: 0, seen: [] } as PuzzleStats,
   profile: { name: 'You', botWins: {} } as Profile,
+  path: { done: {}, xp: 0, streak: { days: 0, last: null } } as PathProgress,
 };
+
+/** A fresh learning path: nothing done yet. */
+export const EMPTY_PATH = DEFAULTS.path;
 
 async function readJson<T>(key: string, fallback: T): Promise<T> {
   try {
@@ -224,6 +238,13 @@ export const store = {
     await AsyncStorage.setItem(KEYS.learned, JSON.stringify(l));
     notify(KEYS.learned);
   },
+  async path(): Promise<PathProgress> {
+    return readJson(KEYS.path, DEFAULTS.path);
+  },
+  async savePath(p: PathProgress) {
+    prime(store.path, p);
+    await AsyncStorage.setItem(KEYS.path, JSON.stringify(p));
+  },
   async resetAll() {
     await AsyncStorage.multiRemove(Object.values(KEYS));
     notify();
@@ -235,6 +256,7 @@ KEY_OF.set(store.settings, KEYS.settings);
 KEY_OF.set(store.puzzleStats, KEYS.puzzles);
 KEY_OF.set(store.profile, KEYS.profile);
 KEY_OF.set(store.learned, KEYS.learned);
+KEY_OF.set(store.path, KEYS.path);
 
 /** Load an async value and reload whenever the store changes. */
 export function useStored<T>(loader: () => Promise<T>, initial: T): [T, () => void] {
