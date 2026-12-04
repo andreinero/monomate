@@ -33,7 +33,7 @@ export default function PuzzlesHub() {
       <Rise index={0}>
         <Slab style={styles.stats}>
           {stats.map(([label, value], i) => (
-            <View key={label} style={[styles.stat, i > 0 && { borderLeftWidth: B.w, borderColor: C.ink }]}>
+            <View key={label} style={[styles.stat, i > 0 && { borderLeftWidth: B.w, borderColor: C.border }]}>
               <Text style={styles.statValue}>{value}</Text>
               <Text style={styles.statLabel}>{label}</Text>
             </View>
@@ -78,7 +78,7 @@ const styles = themed(() => StyleSheet.create({
   statValue: { fontFamily: 'mono', fontWeight: '700', fontSize: 22 },
   statLabel: { fontFamily: 'mono', fontSize: 9, letterSpacing: 1.2, color: C.muted, marginTop: 2 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14 },
-  num: { fontFamily: 'mono', fontWeight: '700', fontSize: 15, color: C.muted, borderRightWidth: B.w, borderColor: C.ink, paddingRight: 12 },
+  num: { fontFamily: 'mono', fontWeight: '700', fontSize: 15, color: C.muted, borderRightWidth: B.w, borderColor: C.border, paddingRight: 12 },
   title: { fontSize: 19, fontWeight: '700' },
   sub: { fontFamily: 'mono', fontSize: 11, color: C.muted, marginTop: 3 },
   arrow: { fontSize: 24, fontWeight: '700' },

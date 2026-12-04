@@ -55,7 +55,7 @@ export default function AvatarEditor() {
       <View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabs}>
           {AVATAR_PARTS.map((x, i) => (
-            <Pressable key={x.key} onPress={() => setPart(i)} style={[styles.tab, part === i && { backgroundColor: C.ink }]}>
+            <Pressable key={x.key} onPress={() => setPart(i)} style={[styles.tab, part === i && { backgroundColor: C.accent }]}>
               <Text style={[styles.tabText, part === i && { color: C.white }]}>{t(x.label).toUpperCase()}</Text>
             </Pressable>
           ))}
@@ -94,13 +94,13 @@ export default function AvatarEditor() {
 }
 
 const styles = themed(() => StyleSheet.create({
-  preview: { alignItems: 'center', paddingVertical: 16, borderBottomWidth: B.w, borderColor: C.ink, backgroundColor: C.white },
+  preview: { alignItems: 'center', paddingVertical: 16, borderBottomWidth: B.w, borderColor: C.border, backgroundColor: C.white },
   tabs: { paddingHorizontal: 16, paddingVertical: 10, gap: 6 },
-  tab: { borderWidth: B.w, borderColor: C.ink, paddingHorizontal: 12, paddingVertical: 7, backgroundColor: C.white },
+  tab: { borderWidth: B.w, borderColor: C.border, paddingHorizontal: 12, paddingVertical: 7, backgroundColor: C.white },
   tabText: { fontFamily: 'mono', fontWeight: '700', fontSize: 11, letterSpacing: 1 },
   choice: { padding: 2, borderWidth: B.w, borderColor: 'transparent' },
-  choiceOn: { borderColor: C.ink, backgroundColor: C.ink },
-  none: { borderWidth: B.w, borderColor: C.ink, alignItems: 'center', justifyContent: 'center', backgroundColor: C.paper },
+  choiceOn: { borderColor: C.border, backgroundColor: C.accent },
+  none: { borderWidth: B.w, borderColor: C.border, alignItems: 'center', justifyContent: 'center', backgroundColor: C.paper },
   noneText: { fontFamily: 'mono', fontWeight: '700', fontSize: 11, letterSpacing: 1 },
-  footer: { flexDirection: 'row', gap: 10, padding: 16, paddingTop: 12, borderTopWidth: B.w, borderColor: C.ink, backgroundColor: C.bg },
+  footer: { flexDirection: 'row', gap: 10, padding: 16, paddingTop: 12, borderTopWidth: B.w, borderColor: C.border, backgroundColor: C.bg },
 }));

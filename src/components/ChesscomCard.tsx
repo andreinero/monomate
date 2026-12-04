@@ -101,11 +101,11 @@ export function ChesscomCard({ linked, gamesLink = true }: { linked: Profile['ch
 const styles = themed(() => StyleSheet.create({
   lichessName: { fontWeight: '700', fontSize: 20 },
   statLabel: { fontFamily: 'mono', fontSize: 9, letterSpacing: 1.2, color: C.muted, marginTop: 2 },
-  cardRule: { height: B.w, backgroundColor: C.ink },
+  cardRule: { height: B.w, backgroundColor: C.border },
   cardRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   cardLink: { fontFamily: 'mono', fontWeight: '700', fontSize: 11, letterSpacing: 1 },
-  change: { borderWidth: B.w, borderColor: C.ink, paddingHorizontal: 12, paddingVertical: 8 },
+  change: { borderWidth: B.w, borderColor: C.border, paddingHorizontal: 12, paddingVertical: 8 },
   changeText: { fontFamily: 'mono', fontWeight: '700', fontSize: 12, letterSpacing: 1 },
-  input: { flex: 1, minWidth: 0, borderWidth: B.w, borderColor: C.ink, backgroundColor: C.white, paddingHorizontal: 10, paddingVertical: 8, fontFamily: F.mono, fontSize: 14, color: C.ink },
+  input: { flex: 1, minWidth: 0, borderWidth: B.w, borderColor: C.border, backgroundColor: C.white, paddingHorizontal: 10, paddingVertical: 8, fontFamily: F.mono, fontSize: 14, color: C.ink },
   error: { fontFamily: 'mono', fontSize: 11, color: C.danger },
 }));

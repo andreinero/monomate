@@ -88,7 +88,7 @@ const styles = themed(() => StyleSheet.create({
   ratingNum: { fontFamily: 'mono', fontWeight: '700', fontSize: 26 },
   ratingLabel: { fontFamily: 'mono', fontSize: 9, letterSpacing: 1.3, color: C.muted, marginTop: 2 },
   row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 14, paddingHorizontal: 14, gap: 14 },
-  num: { fontFamily: 'mono', fontWeight: '700', fontSize: 15, color: C.muted, borderRightWidth: B.w, borderColor: C.ink, paddingRight: 12 },
+  num: { fontFamily: 'mono', fontWeight: '700', fontSize: 15, color: C.muted, borderRightWidth: B.w, borderColor: C.border, paddingRight: 12 },
   title: { fontSize: 19, fontWeight: '700', letterSpacing: 0.3 },
   sub: { fontFamily: 'mono', fontSize: 11, color: C.muted, marginTop: 3 },
   arrow: { fontSize: 24, fontWeight: '700' },

@@ -18,7 +18,7 @@ import { t, voiceText } from '../lib/i18n';
 /** Square selectable tile: selected tiles invert to black. */
 function Chip({ selected, onPress, children, style }: { selected: boolean; onPress: () => void; children: (fg: string) => React.ReactNode; style?: object }) {
   return (
-    <Pressable onPress={onPress} style={({ pressed }) => [styles.chip, style, (selected || pressed) && { backgroundColor: C.ink }]}>
+    <Pressable onPress={onPress} style={({ pressed }) => [styles.chip, style, (selected || pressed) && { backgroundColor: C.accent }]}>
       {({ pressed }) => children(selected || pressed ? C.white : C.ink)}
     </Pressable>
   );
@@ -185,7 +185,7 @@ export default function BotsScreen() {
 
 const styles = themed(() => StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { borderWidth: B.w, borderColor: C.ink, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
+  chip: { borderWidth: B.w, borderColor: C.border, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
   coachRow: { flexDirection: 'row', gap: 6 },
   coach: { flex: 1, paddingVertical: 8 },
   bot: { width: '31.6%', paddingVertical: 10 },
@@ -198,5 +198,5 @@ const styles = themed(() => StyleSheet.create({
   colorRow: { flexDirection: 'row', gap: 8 },
   colorBtn: { flex: 1, paddingVertical: 10 },
   stakes: { fontFamily: 'mono', fontSize: 10, letterSpacing: 0.8, textAlign: 'center', marginBottom: 10 },
-  footer: { padding: 16, paddingTop: 12, backgroundColor: C.bg, borderTopWidth: B.w, borderColor: C.ink },
+  footer: { padding: 16, paddingTop: 12, backgroundColor: C.bg, borderTopWidth: B.w, borderColor: C.border },
 }));

@@ -3,7 +3,7 @@ import { Pressable } from '../../components/Press';
 import { router, useFocusEffect } from 'expo-router';
 import { BOTS, getBot } from '../../engine/bots';
 import { store, useStored, useSettings, type Settings } from '../../lib/storage';
-import { B, BOARD_THEMES, C, F, appTheme, setAppTheme, themed } from '../../lib/theme';
+import { APP_THEMES, B, BOARD_THEMES, C, F, appTheme, setAppTheme, themed, type AppTheme } from '../../lib/theme';
 import { Label, PressSlab, Rise, Slab, Text } from '../../components/ui';
 import { Portrait, isWho } from '../../components/Portrait';
 import { ProfilePicture } from '../../components/UserAvatar';
@@ -39,8 +39,11 @@ export default function Profile() {
   const set = (patch: Partial<Settings>) => store.saveSettings({ ...settings, ...patch });
   // A coach's pitch (from picking one here) stops when you leave this tab.
   useFocusEffect(useCallback(() => () => hush(), []));
-  const switchTheme = (black: boolean) => {
-    setAppTheme(black ? 'black' : 'light');
+  const switchTheme = (theme: AppTheme) => {
+    if (theme === appTheme()) return;
+    // Each theme comes with its board (you can still pick another board afterwards).
+    set({ boardTheme: APP_THEMES[theme].board });
+    setAppTheme(theme);
     // The redraw starts the app's screens afresh: come back here.
     setTimeout(() => router.navigate('/profile'), 0);
   };
@@ -164,7 +167,7 @@ export default function Profile() {
           {BOTS.map((b) => {
             const beaten = (profile.botWins[b.id] ?? 0) > 0;
             return (
-              <View key={b.id} style={[styles.botBadge, beaten ? { backgroundColor: C.ink } : { borderStyle: 'dashed' }]}>
+              <View key={b.id} style={[styles.botBadge, beaten ? { backgroundColor: C.accent } : { borderStyle: 'dashed' }]}>
                 {settings.botPictures !== false && isWho(b.id) ? <Portrait who={b.id} size={44} mood={beaten ? 'sad' : 'neutral'} dim={!beaten} /> : null}
                 <Text style={[styles.botName, { color: beaten ? C.white : C.muted, marginTop: 4 }]}>{b.name.toUpperCase()}</Text>
               </View>
@@ -185,7 +188,7 @@ export default function Profile() {
                   set({ coachId: c.id });
                   if (settings.voice) playVoice(`${c.id}-pitch-0`, { interrupt: true });
                 }}
-                style={[styles.coachTile, on && { backgroundColor: C.ink }]}
+                style={[styles.coachTile, on && { backgroundColor: C.accent }]}
               >
                 <Portrait who={c.who} size={54} mood={on ? 'happy' : 'neutral'} />
                 <Text style={[styles.botName, { color: on ? C.white : C.ink, marginTop: 5, fontSize: 10 }]}>{c.name.replace('Coach ', '').toUpperCase()}</Text>
@@ -215,12 +218,32 @@ export default function Profile() {
       </Rise>
 
       <Rise index={3} style={{ marginTop: 8, gap: 8 }}>
+        <Label>{t('Theme')}</Label>
+        <View style={styles.themeRow}>
+          {(Object.keys(APP_THEMES) as AppTheme[]).map((k) => {
+            const on = appTheme() === k;
+            const th = APP_THEMES[k];
+            const board = BOARD_THEMES[th.board];
+            // Page colour and button colour on top, the board it comes with below.
+            const cells = [th.colors.white, th.colors.accent, board.light, board.dark];
+            return (
+              <Pressable key={k} onPress={() => switchTheme(k)} style={[styles.theme, on && { backgroundColor: C.accent }]}>
+                <View style={styles.swatch}>
+                  {cells.map((c, i) => (
+                    <View key={i} style={[styles.sw, { backgroundColor: c }]} />
+                  ))}
+                </View>
+                <Text style={[styles.themeName, on && { color: C.white }]}>{t(th.name).toUpperCase()}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
         <Label>{t('Board')}</Label>
         <View style={styles.themeRow}>
           {(Object.keys(BOARD_THEMES) as Settings['boardTheme'][]).map((k) => {
             const on = settings.boardTheme === k;
             return (
-              <Pressable key={k} onPress={() => set({ boardTheme: k })} style={[styles.theme, on && { backgroundColor: C.ink }]}>
+              <Pressable key={k} onPress={() => set({ boardTheme: k })} style={[styles.theme, on && { backgroundColor: C.accent }]}>
                 <View style={styles.swatch}>
                   {[0, 1, 2, 3].map((i) => (
                     <View key={i} style={[styles.sw, { backgroundColor: i === 0 || i === 3 ? BOARD_THEMES[k].light : BOARD_THEMES[k].dark }]} />
@@ -231,7 +254,6 @@ export default function Profile() {
             );
           })}
         </View>
-        <Toggle label={t('Black theme')} value={appTheme() === 'black'} onChange={switchTheme} />
         <LanguagePicker onChange={switchLanguage} />
         <Toggle label={t('Sound')} value={settings.sound} onChange={(v) => set({ sound: v })} />
         <Toggle label={t('Character voices')} value={settings.voice} onChange={(v) => set({ voice: v })} />
@@ -345,7 +367,7 @@ function RatingChart({ points }: { points: number[] }) {
   return (
     <View style={styles.chart}>
       {pts.map((r, i) => (
-        <View key={i} style={[styles.bar, { height: `${((r - lo) / (hi - lo)) * 100}%`, backgroundColor: i === pts.length - 1 ? C.ink : C.muted }]} />
+        <View key={i} style={[styles.bar, { height: `${((r - lo) / (hi - lo)) * 100}%`, backgroundColor: i === pts.length - 1 ? C.accent : C.muted }]} />
       ))}
       <Text style={[styles.chartLabel, { top: 2 }]}>{Math.max(...pts)}</Text>
       <Text style={[styles.chartLabel, { bottom: 2 }]}>{Math.min(...pts)}</Text>
@@ -355,7 +377,7 @@ function RatingChart({ points }: { points: number[] }) {
 
 function Stat({ label, value, first }: { label: string; value: string; first?: boolean }) {
   return (
-    <View style={[styles.stat, !first && { borderLeftWidth: B.w, borderColor: C.ink }]}>
+    <View style={[styles.stat, !first && { borderLeftWidth: B.w, borderColor: C.border }]}>
       <Text style={styles.statValue}>{value}</Text>
       <Text style={styles.statLabel}>{label}</Text>
     </View>
@@ -369,16 +391,16 @@ function Toggle({ label, value, onChange, onInfo }: { label: string; value: bool
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flex: 1 }}>
         <Text style={styles.toggleLabel}>{label.toUpperCase()}</Text>
         {onInfo && (
-          <Pressable onPress={onInfo} hitSlop={10} style={({ pressed }) => [styles.info, pressed && { backgroundColor: C.ink }]}>
+          <Pressable onPress={onInfo} hitSlop={10} style={({ pressed }) => [styles.info, pressed && { backgroundColor: C.accent }]}>
             {({ pressed }) => <Text style={[styles.infoText, pressed && { color: C.white }]}>?</Text>}
           </Pressable>
         )}
       </View>
       <View style={styles.toggle}>
-        <View style={[styles.toggleHalf, !value && { backgroundColor: C.ink }]}>
+        <View style={[styles.toggleHalf, !value && { backgroundColor: C.accent }]}>
           <Text style={[styles.toggleText, !value && { color: C.white }]}>{t('OFF')}</Text>
         </View>
-        <View style={[styles.toggleHalf, value && { backgroundColor: C.ink }]}>
+        <View style={[styles.toggleHalf, value && { backgroundColor: C.accent }]}>
           <Text style={[styles.toggleText, value && { color: C.white }]}>{t('ON')}</Text>
         </View>
       </View>
@@ -401,7 +423,7 @@ function LanguagePicker({ onChange }: { onChange: (l: Lang) => void }) {
               hitSlop={6}
               accessibilityRole="button"
               accessibilityState={{ selected: on }}
-              style={[styles.toggleHalf, on && { backgroundColor: C.ink }]}
+              style={[styles.toggleHalf, on && { backgroundColor: C.accent }]}
             >
               <Text style={[styles.toggleText, on && { color: C.white }]}>{l.name.toUpperCase()}</Text>
             </Pressable>
@@ -416,14 +438,14 @@ const styles = themed(() => StyleSheet.create({
   ratingCard: { flexDirection: 'row', alignItems: 'center', padding: 14 },
   ratingBig: { fontFamily: 'mono', fontWeight: '700', fontSize: 40, lineHeight: 44 },
   lichessName: { fontWeight: '700', fontSize: 20 },
-  cardRule: { height: B.w, backgroundColor: C.ink },
+  cardRule: { height: B.w, backgroundColor: C.border },
   cardRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   cardLink: { fontFamily: 'mono', fontWeight: '700', fontSize: 11, letterSpacing: 1 },
-  change: { borderWidth: B.w, borderColor: C.ink, paddingHorizontal: 12, paddingVertical: 8 },
+  change: { borderWidth: B.w, borderColor: C.border, paddingHorizontal: 12, paddingVertical: 8 },
   changeText: { fontFamily: 'mono', fontWeight: '700', fontSize: 12, letterSpacing: 1 },
-  input: { flex: 1, borderWidth: B.w, borderColor: C.ink, backgroundColor: C.white, paddingHorizontal: 10, paddingVertical: 8, fontFamily: F.mono, fontSize: 14, color: C.ink },
+  input: { flex: 1, borderWidth: B.w, borderColor: C.border, backgroundColor: C.white, paddingHorizontal: 10, paddingVertical: 8, fontFamily: F.mono, fontSize: 14, color: C.ink },
   error: { fontFamily: 'mono', fontSize: 11, color: C.danger },
-  chart: { height: 70, flexDirection: 'row', alignItems: 'flex-end', gap: 2, borderWidth: B.w, borderColor: C.ink, backgroundColor: C.white, padding: 6, paddingLeft: 40 },
+  chart: { height: 70, flexDirection: 'row', alignItems: 'flex-end', gap: 2, borderWidth: B.w, borderColor: C.border, backgroundColor: C.white, padding: 6, paddingLeft: 40 },
   bar: { flex: 1, minHeight: 2 },
   chartLabel: { position: 'absolute', left: 6, fontFamily: 'mono', fontSize: 9, color: C.muted },
   statRow: { flexDirection: 'row' },
@@ -431,9 +453,9 @@ const styles = themed(() => StyleSheet.create({
   statValue: { fontFamily: 'mono', fontWeight: '700', fontSize: 22 },
   statLabel: { fontFamily: 'mono', fontSize: 9, letterSpacing: 1.2, color: C.muted, marginTop: 2 },
   botRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  botBadge: { width: '18.5%', alignItems: 'center', paddingVertical: 6, borderWidth: B.w, borderColor: C.ink },
+  botBadge: { width: '18.5%', alignItems: 'center', paddingVertical: 6, borderWidth: B.w, borderColor: C.border },
   coachRow: { flexDirection: 'row', gap: 8 },
-  coachTile: { flex: 1, alignItems: 'center', paddingVertical: 8, borderWidth: B.w, borderColor: C.ink, backgroundColor: C.white },
+  coachTile: { flex: 1, alignItems: 'center', paddingVertical: 8, borderWidth: B.w, borderColor: C.border, backgroundColor: C.white },
   botLetter: { fontFamily: 'mono', fontWeight: '700', fontSize: 20 },
   botName: { fontFamily: 'mono', fontSize: 8, letterSpacing: 0.6 },
   game: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12 },
@@ -442,15 +464,15 @@ const styles = themed(() => StyleSheet.create({
   go: { fontSize: 20, fontWeight: '700' },
   muted: { fontFamily: 'mono', color: C.muted, fontSize: 11, marginTop: 2 },
   themeRow: { flexDirection: 'row', gap: 8 },
-  theme: { flex: 1, alignItems: 'center', padding: 6, borderWidth: B.w, borderColor: C.ink, backgroundColor: C.white },
-  swatch: { width: 36, height: 36, flexDirection: 'row', flexWrap: 'wrap', borderWidth: B.w, borderColor: C.ink },
+  theme: { flex: 1, alignItems: 'center', padding: 6, borderWidth: B.w, borderColor: C.border, backgroundColor: C.white },
+  swatch: { width: 36, height: 36, flexDirection: 'row', flexWrap: 'wrap', borderWidth: B.w, borderColor: C.border },
   sw: { width: 16, height: 16 },
   themeName: { fontFamily: 'mono', fontSize: 9, letterSpacing: 1, marginTop: 5 },
-  toggleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderBottomWidth: B.w, borderColor: C.ink, paddingVertical: 10 },
-  info: { width: 20, height: 20, borderWidth: B.w, borderColor: C.ink, alignItems: 'center', justifyContent: 'center' },
+  toggleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderBottomWidth: B.w, borderColor: C.border, paddingVertical: 10 },
+  info: { width: 20, height: 20, borderWidth: B.w, borderColor: C.border, alignItems: 'center', justifyContent: 'center' },
   infoText: { fontFamily: 'mono', fontWeight: '700', fontSize: 11, lineHeight: 13 },
   toggleLabel: { fontWeight: '700', fontSize: 15, letterSpacing: 0.5 },
-  toggle: { flexDirection: 'row', borderWidth: B.w, borderColor: C.ink },
+  toggle: { flexDirection: 'row', borderWidth: B.w, borderColor: C.border },
   toggleHalf: { paddingHorizontal: 10, paddingVertical: 4 },
   toggleText: { fontFamily: 'mono', fontWeight: '700', fontSize: 11 },
   reset: { borderWidth: B.w, borderColor: C.danger, padding: 12, alignItems: 'center', marginTop: 12 },

@@ -178,7 +178,7 @@ export function LichessFriends({ onInvite }: { onInvite: (invite: Invite) => voi
                 {f.rating ? ` · ${f.rating}` : ''}
               </Text>
             </View>
-            <View style={[styles.smallBtn, f.online && !f.playing && { backgroundColor: C.ink }]}>
+            <View style={[styles.smallBtn, f.online && !f.playing && { backgroundColor: C.accent }]}>
               <Text style={[styles.smallBtnText, f.online && !f.playing && { color: C.white }]}>{t('INVITE')}</Text>
             </View>
             <Pressable onPress={() => confirmUnfriend(f)} style={styles.removeBtn} hitSlop={6} accessibilityLabel={t('Unfriend {name}', { name: f.username })}>
@@ -222,21 +222,21 @@ function InviteSheet({ friend, onClose, onSend, onRemove }: { friend: Friend | n
             <Text style={styles.sub}>{friend?.playing ? t('PLAYING A GAME RIGHT NOW') : friend?.online ? t('ONLINE NOW') : t('OFFLINE · THEY’LL SEE IT WHEN THEY’RE BACK')}</Text>
             <View style={styles.grid}>
               {CHALLENGE_CONTROLS.map((c, i) => (
-                <Pressable key={controlLabel(c)} onPress={() => setControl(i)} style={[styles.chip, control === i && { backgroundColor: C.ink }]}>
+                <Pressable key={controlLabel(c)} onPress={() => setControl(i)} style={[styles.chip, control === i && { backgroundColor: C.accent }]}>
                   <Text style={[styles.chipText, control === i && { color: C.white }]}>{controlLabel(c)}</Text>
                 </Pressable>
               ))}
             </View>
             <View style={styles.grid}>
               {(['random', 'white', 'black'] as const).map((k) => (
-                <Pressable key={k} onPress={() => setColor(k)} style={[styles.chip, { flex: 1 }, color === k && { backgroundColor: C.ink }]}>
+                <Pressable key={k} onPress={() => setColor(k)} style={[styles.chip, { flex: 1 }, color === k && { backgroundColor: C.accent }]}>
                   <Text style={[styles.chipText, color === k && { color: C.white }]}>{t(COLOR_LABELS[k]).toUpperCase()}</Text>
                 </Pressable>
               ))}
             </View>
             <View style={styles.grid}>
               {[false, true].map((r) => (
-                <Pressable key={String(r)} onPress={() => setRated(r)} style={[styles.chip, { flex: 1 }, rated === r && { backgroundColor: C.ink }]}>
+                <Pressable key={String(r)} onPress={() => setRated(r)} style={[styles.chip, { flex: 1 }, rated === r && { backgroundColor: C.accent }]}>
                   <Text style={[styles.chipText, rated === r && { color: C.white }]}>{r ? t('RATED') : t('CASUAL')}</Text>
                 </Pressable>
               ))}
@@ -267,16 +267,16 @@ function InviteSheet({ friend, onClose, onSend, onRemove }: { friend: Friend | n
 const styles = themed(() =>
   StyleSheet.create({
     labelRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-    smallBtn: { borderWidth: B.w, borderColor: C.ink, paddingHorizontal: 10, paddingVertical: 7, backgroundColor: C.white },
-    removeBtn: { borderWidth: B.w, borderColor: C.ink, width: 34, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', backgroundColor: C.white },
+    smallBtn: { borderWidth: B.w, borderColor: C.border, paddingHorizontal: 10, paddingVertical: 7, backgroundColor: C.white },
+    removeBtn: { borderWidth: B.w, borderColor: C.border, width: 34, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', backgroundColor: C.white },
     smallBtnText: { fontFamily: 'mono', fontWeight: '700', fontSize: 11, letterSpacing: 1 },
-    input: { borderWidth: B.w, borderColor: C.ink, backgroundColor: C.white, paddingHorizontal: 12, paddingVertical: 9, fontFamily: F.mono, fontSize: 14, color: C.ink },
-    box: { borderWidth: B.w, borderColor: C.ink, backgroundColor: C.white, padding: 12, gap: 10 },
+    input: { borderWidth: B.w, borderColor: C.border, backgroundColor: C.white, paddingHorizontal: 12, paddingVertical: 9, fontFamily: F.mono, fontSize: 14, color: C.ink },
+    box: { borderWidth: B.w, borderColor: C.border, backgroundColor: C.white, padding: 12, gap: 10 },
     boxText: { fontSize: 14, lineHeight: 19 },
-    row: { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: B.w, borderColor: C.ink, backgroundColor: C.white, paddingVertical: 10, paddingHorizontal: 12 },
+    row: { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: B.w, borderColor: C.border, backgroundColor: C.white, paddingVertical: 10, paddingHorizontal: 12 },
     dot: { width: 10, height: 10, borderRadius: 5, borderWidth: B.w, borderColor: C.faint },
     dotOnline: { backgroundColor: C.good, borderColor: C.good },
-    dotPlaying: { backgroundColor: C.ink, borderColor: C.ink },
+    dotPlaying: { backgroundColor: C.accent, borderColor: C.border },
     name: { fontWeight: '700', fontSize: 15, flexShrink: 1 },
     titleTag: { color: C.danger, fontWeight: '700' },
     sub: { fontFamily: 'mono', fontSize: 10, letterSpacing: 1, color: C.muted, marginTop: 2 },
@@ -285,7 +285,7 @@ const styles = themed(() =>
     kicker: { fontFamily: 'mono', fontSize: 10, letterSpacing: 3, color: C.muted },
     sheetTitle: { fontSize: 26, fontWeight: '700', marginTop: -6 },
     grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-    chip: { borderWidth: B.w, borderColor: C.ink, backgroundColor: C.white, paddingHorizontal: 12, paddingVertical: 8, alignItems: 'center' },
+    chip: { borderWidth: B.w, borderColor: C.border, backgroundColor: C.white, paddingHorizontal: 12, paddingVertical: 8, alignItems: 'center' },
     chipText: { fontFamily: 'mono', fontWeight: '700', fontSize: 12, letterSpacing: 0.5 },
     link: { fontFamily: 'mono', fontSize: 10, letterSpacing: 1, textDecorationLine: 'underline' },
   }),

@@ -10,7 +10,7 @@ import { SpaceMono_400Regular, SpaceMono_700Bold } from '@expo-google-fonts/spac
 import { EngineProvider } from '../engine/EngineProvider';
 import { ChallengePopup } from '../components/ChallengePopup';
 import { preloadSounds } from '../lib/sound';
-import { C, appTheme, subscribeTheme, themeVersion } from '../lib/theme';
+import { C, isDark, subscribeTheme, themeVersion } from '../lib/theme';
 import { langVersion, subscribeLang, t } from '../lib/i18n';
 import { headerTitleStyle, HeaderRule } from '../components/chrome';
 import { useSettings } from '../lib/storage';
@@ -21,8 +21,8 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 
 const navTheme = () => ({
   ...DefaultTheme,
-  dark: appTheme() === 'black',
-  colors: { ...DefaultTheme.colors, background: C.bg, card: C.white, text: C.ink, border: C.ink, primary: C.ink },
+  dark: isDark(),
+  colors: { ...DefaultTheme.colors, background: C.bg, card: C.white, text: C.ink, border: C.border, primary: C.accent },
 });
 
 export default function RootLayout() {
@@ -51,7 +51,7 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <ThemeProvider value={navTheme()}>
         <EngineProvider>
-          <StatusBar style={appTheme() === 'black' ? 'light' : 'dark'} />
+          <StatusBar style={isDark() ? 'light' : 'dark'} />
           <Stack
             key={`${themeV}-${langV}`}
             screenOptions={{

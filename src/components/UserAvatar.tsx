@@ -10,7 +10,7 @@ export function UserAvatar({ config, size = 56 }: { config: AvatarConfig; size?:
   const xml = useMemo(() => avatarSvg(config), [config]);
   const inner = size - 2 * B.w;
   return (
-    <View style={{ width: size, height: size, borderWidth: B.w, borderColor: C.ink, backgroundColor: C.paper, overflow: 'hidden' }}>
+    <View style={{ width: size, height: size, borderWidth: B.w, borderColor: C.border, backgroundColor: C.paper, overflow: 'hidden' }}>
       <SvgXml xml={xml} width={inner} height={inner} />
     </View>
   );
@@ -22,7 +22,7 @@ export type MyPicture = { photo?: string; avatar?: AvatarConfig };
 export function ProfilePicture({ me, size = 56, letter = 'Y' }: { me: MyPicture; size?: number; letter?: string }) {
   if (me.photo) {
     return (
-      <View style={{ width: size, height: size, borderWidth: B.w, borderColor: C.ink, backgroundColor: C.paper, overflow: 'hidden' }}>
+      <View style={{ width: size, height: size, borderWidth: B.w, borderColor: C.border, backgroundColor: C.paper, overflow: 'hidden' }}>
         <Image source={{ uri: photoUri(me.photo) }} style={{ width: size - 2 * B.w, height: size - 2 * B.w }} resizeMode="cover" />
       </View>
     );

@@ -35,7 +35,7 @@ export function Portrait({ who, size = 56, mood = 'neutral', talkKey, dim }: { w
         ],
       }}
     >
-      <View style={{ width: size, height: size, borderWidth: B.w, borderColor: C.ink, backgroundColor: C.paper, overflow: 'hidden' }}>
+      <View style={{ width: size, height: size, borderWidth: B.w, borderColor: C.border, backgroundColor: C.paper, overflow: 'hidden' }}>
         {/* All four moods stay loaded; only the current one is visible. Swapping the image source
             instead made Android show an empty frame for a moment on every mood change. */}
         {MOODS.map((m) => (

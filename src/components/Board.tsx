@@ -458,9 +458,9 @@ const styles = themed(() => StyleSheet.create({
   rankLabel: { position: 'absolute', left: 3, top: 1, fontFamily: 'mono', fontWeight: '700' },
   fileLabel: { position: 'absolute', right: 3, bottom: 0, fontFamily: 'mono', fontWeight: '700' },
   check: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: HIGHLIGHT.check },
-  badge: { position: 'absolute', alignItems: 'center', justifyContent: 'center', borderWidth: B.w, borderColor: C.ink },
-  frame: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, borderWidth: B.w, borderColor: C.ink },
+  badge: { position: 'absolute', alignItems: 'center', justifyContent: 'center', borderWidth: B.w, borderColor: C.border },
+  frame: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, borderWidth: B.w, borderColor: C.border },
   promoBackdrop: { backgroundColor: C.scrim, alignItems: 'center', justifyContent: 'center' },
-  promoBox: { flexDirection: 'row', backgroundColor: C.white, borderWidth: B.w, borderColor: C.ink, padding: 6, gap: 6 },
-  promoItem: { alignItems: 'center', justifyContent: 'center', borderWidth: B.w, borderColor: C.ink, backgroundColor: C.white },
+  promoBox: { flexDirection: 'row', backgroundColor: C.white, borderWidth: B.w, borderColor: C.border, padding: 6, gap: 6 },
+  promoItem: { alignItems: 'center', justifyContent: 'center', borderWidth: B.w, borderColor: C.border, backgroundColor: C.white },
 }));

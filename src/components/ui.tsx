@@ -17,7 +17,7 @@ import {
 import { Pressable } from './Press';
 import { hush, useSpeaking } from '../lib/voice';
 import Svg, { Path, Line, Rect } from 'react-native-svg';
-import { B, C, F, P, appTheme, themed } from '../lib/theme';
+import { B, C, F, P, isDark, themed } from '../lib/theme';
 import { formatScore, winPct, CLASS_META, type Classification } from '../engine/analysis';
 import { formatClock } from '../lib/clock';
 import type { Score } from '../engine/EngineProvider';
@@ -46,7 +46,7 @@ export function Text({ style, ...rest }: TextProps) {
 export function Slab({ children, style, outerStyle, shadow = B.shadow }: { children: React.ReactNode; style?: StyleProp<ViewStyle>; outerStyle?: StyleProp<ViewStyle>; shadow?: number }) {
   return (
     <View style={[{ marginRight: shadow, marginBottom: shadow }, outerStyle]}>
-      <View style={[StyleSheet.absoluteFill, { backgroundColor: C.ink, transform: [{ translateX: shadow }, { translateY: shadow }] }]} />
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: C.shadow, transform: [{ translateX: shadow }, { translateY: shadow }] }]} />
       <View style={[styles.slab, style]}>{children}</View>
     </View>
   );
@@ -73,7 +73,7 @@ export function PressSlab({
   const shift = sink.interpolate({ inputRange: [0, 1], outputRange: [0, shadow] });
   return (
     <Pressable onPress={onPress} disabled={disabled} onPressIn={() => to(1)} onPressOut={() => to(0)} style={[{ marginRight: shadow, marginBottom: shadow, opacity: disabled ? 0.4 : 1 }, outerStyle]}>
-      <View style={[StyleSheet.absoluteFill, { backgroundColor: C.ink, transform: [{ translateX: shadow }, { translateY: shadow }] }]} />
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: C.shadow, transform: [{ translateX: shadow }, { translateY: shadow }] }]} />
       <Animated.View style={[styles.slab, style, { transform: [{ translateX: shift }, { translateY: shift }] }]}>{children}</Animated.View>
     </Pressable>
   );
@@ -151,7 +151,7 @@ export function Btn({
     );
   }
   // Primary / danger: solid block that flips to its inverse while pressed.
-  const solid = kind === 'danger' ? C.danger : C.ink;
+  const solid = kind === 'danger' ? C.danger : C.accent;
   return (
     <Pressable
       onPress={onPress}
@@ -163,7 +163,7 @@ export function Btn({
         style,
       ]}
     >
-      {({ pressed }) => inner(pressed || kind === 'ghost' ? solid : C.white)}
+      {({ pressed }) => inner(pressed || kind === 'ghost' ? solid : kind === 'danger' ? C.white : C.onAccent)}
     </Pressable>
   );
 }
@@ -189,7 +189,7 @@ export function IconBtn({
 }) {
   if (hold) return <HoldIconBtn icon={icon} label={label} onPress={onPress} disabled={disabled} hold={hold} />;
   return (
-    <Pressable onPress={onPress} disabled={disabled} style={({ pressed }) => [styles.iconBtn, pressed && { backgroundColor: C.ink }, { opacity: disabled ? 0.3 : 1 }]}>
+    <Pressable onPress={onPress} disabled={disabled} style={({ pressed }) => [styles.iconBtn, pressed && { backgroundColor: C.accent }, { opacity: disabled ? 0.3 : 1 }]}>
       {({ pressed }) => (
         <>
           <Text style={[styles.iconBtnIcon, pressed && { color: C.white }]}>{icon}</Text>
@@ -365,7 +365,7 @@ function SkipVoice() {
   const speaking = useSpeaking();
   if (!speaking) return null;
   return (
-    <Pressable onPress={hush} hitSlop={10} style={({ pressed }) => [styles.skip, pressed && { backgroundColor: C.ink }]} accessibilityLabel={t('Skip line')}>
+    <Pressable onPress={hush} hitSlop={10} style={({ pressed }) => [styles.skip, pressed && { backgroundColor: C.accent }]} accessibilityLabel={t('Skip line')}>
       {({ pressed }) => <Text style={[styles.skipText, pressed && { color: C.white }]}>{t('SKIP ›')}</Text>}
     </Pressable>
   );
@@ -628,7 +628,7 @@ export function CapturedRow({ pieces, color, lead, size = 15, pink }: { pieces: 
   // `color` is the capturing player; the pieces drawn are the opponent's.
   const them = color === 'w' ? 'b' : 'w';
   // Black pieces would vanish on the black theme's page: sit them on a light-grey strip.
-  const backing = !pink && appTheme() === 'black' && them === 'b' && pieces.length > 0 ? { backgroundColor: '#C7C7C7', paddingHorizontal: 3 } : null;
+  const backing = !pink && isDark() && them === 'b' && pieces.length > 0 ? { backgroundColor: '#C7C7C7', paddingHorizontal: 3 } : null;
   return (
     <View style={[styles.capRow, backing]}>
       {PIECE_ORDER.map((kind) => {
@@ -659,7 +659,7 @@ export function EvalGraph({ evals, width, height, current, onSelect }: { evals: 
   const d = `M0,${height} ` + pts.map((p) => `L${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ') + ` L${width},${height} Z`;
   const cx = pts[Math.min(current, pts.length - 1)];
   return (
-    <Pressable onPress={(e) => onSelect?.(Math.round((e.nativeEvent.locationX / width) * (evals.length - 1)))} style={{ width, height, borderWidth: B.w, borderColor: C.ink, backgroundColor: P.black }}>
+    <Pressable onPress={(e) => onSelect?.(Math.round((e.nativeEvent.locationX / width) * (evals.length - 1)))} style={{ width, height, borderWidth: B.w, borderColor: C.border, backgroundColor: P.black }}>
       <Svg width={width - 2 * B.w} height={height - 2 * B.w} viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none">
         <Path d={d} fill={P.white} />
         <Line x1={0} y1={height / 2} x2={width} y2={height / 2} stroke="#8a8a8a" strokeWidth={1} strokeDasharray="3,3" />
@@ -670,44 +670,44 @@ export function EvalGraph({ evals, width, height, current, onSelect }: { evals: 
 }
 
 const styles = themed(() => StyleSheet.create({
-  slab: { backgroundColor: C.card, borderWidth: B.w, borderColor: C.ink },
+  slab: { backgroundColor: C.card, borderWidth: B.w, borderColor: C.border },
   label: { fontFamily: 'mono', fontSize: 11, letterSpacing: 1.5, color: C.muted, textTransform: 'uppercase' },
-  mono: { alignItems: 'center', justifyContent: 'center', borderWidth: B.w, borderColor: C.ink },
+  mono: { alignItems: 'center', justifyContent: 'center', borderWidth: B.w, borderColor: C.border },
   btn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 14, paddingHorizontal: 16, gap: 8 },
   btnSmall: { paddingVertical: 9, paddingHorizontal: 10 },
   btnText: { fontSize: 15, fontWeight: '700', letterSpacing: 1.2 },
   btnIcon: { fontSize: 17, fontWeight: '700' },
-  toolbar: { flexDirection: 'row', backgroundColor: C.white, borderTopWidth: B.w, borderColor: C.ink },
+  toolbar: { flexDirection: 'row', backgroundColor: C.white, borderTopWidth: B.w, borderColor: C.border },
   iconBtn: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 5 },
   iconBtnIcon: { fontSize: 20, fontWeight: '700', lineHeight: 24 },
   iconBtnLabel: { fontFamily: 'mono', fontSize: 9, letterSpacing: 0.8, marginTop: 2 },
-  evalBar: { width: EVAL_BAR_WIDTH, backgroundColor: P.black, borderWidth: B.w, borderColor: C.ink, overflow: 'hidden' },
+  evalBar: { width: EVAL_BAR_WIDTH, backgroundColor: P.black, borderWidth: B.w, borderColor: C.border, overflow: 'hidden' },
   evalWhite: { position: 'absolute', left: 0, right: 0, backgroundColor: P.white },
   evalText: { position: 'absolute', left: 0, right: 0, fontFamily: 'mono', fontWeight: '700', fontSize: 7, textAlign: 'center' },
-  moveList: { maxHeight: 36, minHeight: 36, backgroundColor: C.white, borderBottomWidth: B.w, borderColor: C.ink },
+  moveList: { maxHeight: 36, minHeight: 36, backgroundColor: C.white, borderBottomWidth: B.w, borderColor: C.border },
   movePair: { flexDirection: 'row', alignItems: 'center', marginRight: 8 },
   moveNum: { fontFamily: 'mono', color: C.muted, fontSize: 13, marginRight: 2 },
   moveItem: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 6, paddingVertical: 3 },
-  moveItemActive: { backgroundColor: C.ink },
+  moveItemActive: { backgroundColor: C.accent },
   moveText: { fontFamily: 'mono', fontWeight: '700', fontSize: 14 },
-  dot: { width: 7, height: 7, marginRight: 4, borderWidth: 1, borderColor: C.ink },
+  dot: { width: 7, height: 7, marginRight: 4, borderWidth: 1, borderColor: C.border },
   bubbleRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, paddingHorizontal: 12 },
   bubble: { paddingHorizontal: 12, paddingVertical: 9 },
   bubbleHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 3, minHeight: 18 },
   bubbleName: { flexShrink: 1, fontFamily: 'mono', fontSize: 10, letterSpacing: 1.5, color: C.muted },
   bubbleText: { fontSize: 15, lineHeight: 20 },
   bubbleTags: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  skip: { borderWidth: 1.5, borderColor: C.ink, paddingHorizontal: 6, paddingVertical: 1 },
+  skip: { borderWidth: 1.5, borderColor: C.border, paddingHorizontal: 6, paddingVertical: 1 },
   skipText: { fontFamily: 'mono', fontWeight: '700', fontSize: 10, letterSpacing: 1 },
   frame: { flex: 1, justifyContent: 'center', overflow: 'hidden' },
-  moveTable: { flex: 1, borderWidth: B.w, borderColor: C.ink, backgroundColor: C.white },
+  moveTable: { flex: 1, borderWidth: B.w, borderColor: C.border, backgroundColor: C.white },
   moveRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8, height: 30 },
   moveRowNum: { width: 40, fontFamily: 'mono', color: C.muted, fontSize: 12 },
   moveCell: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6, height: 26, paddingHorizontal: 6 },
   moveSym: { minWidth: 18, height: 16, paddingHorizontal: 2, alignItems: 'center', justifyContent: 'center' },
   moveSymText: { color: '#fff', fontFamily: 'mono', fontWeight: '700', fontSize: 9 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 5, marginTop: 7 },
-  chip: { borderWidth: B.w, borderColor: C.ink, paddingHorizontal: 6, paddingVertical: 2, maxWidth: '100%' },
+  chip: { borderWidth: B.w, borderColor: C.border, paddingHorizontal: 6, paddingVertical: 2, maxWidth: '100%' },
   chipText: { fontFamily: 'mono', fontWeight: '700', fontSize: 10, letterSpacing: 0.5 },
   playerTag: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, height: TAG_HEIGHT },
   playerMid: { flex: 1, minWidth: 0, justifyContent: 'center' },
@@ -716,10 +716,10 @@ const styles = themed(() => StyleSheet.create({
   capLead: { fontFamily: 'mono', fontSize: 11, color: C.muted, marginLeft: 2 },
   playerName: { flexShrink: 1, fontWeight: '700', fontSize: 15, letterSpacing: 0.5 },
   playerSub: { fontFamily: 'mono', color: C.muted, fontSize: 12 },
-  activeMark: { width: 8, height: 8, backgroundColor: C.ink },
+  activeMark: { width: 8, height: 8, backgroundColor: C.accent },
   tagRight: { flexShrink: 1, maxWidth: '45%', textAlign: 'right', fontFamily: 'mono', color: C.muted, fontSize: 11 },
-  clock: { minWidth: 88, height: 32, paddingHorizontal: 10, alignItems: 'center', justifyContent: 'center', borderWidth: B.w, borderColor: C.ink, backgroundColor: C.white },
-  clockRunning: { backgroundColor: C.ink },
+  clock: { minWidth: 88, height: 32, paddingHorizontal: 10, alignItems: 'center', justifyContent: 'center', borderWidth: B.w, borderColor: C.border, backgroundColor: C.white },
+  clockRunning: { backgroundColor: C.accent },
   clockLow: { backgroundColor: C.danger, borderColor: C.danger },
   clockText: { fontFamily: 'mono', fontWeight: '700', fontSize: 19, fontVariant: ['tabular-nums'] },
 }));

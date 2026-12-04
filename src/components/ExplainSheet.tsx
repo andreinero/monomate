@@ -55,7 +55,7 @@ export function ExplainSheet({ explanation, coachName, onClose }: { explanation:
 /** Small "WHY?" button shown next to an inaccuracy / mistake / blunder tag. */
 export function WhyButton({ onPress }: { onPress: () => void }) {
   return (
-    <Pressable onPress={onPress} hitSlop={8} style={({ pressed }) => [styles.why, pressed && { backgroundColor: C.ink }]}>
+    <Pressable onPress={onPress} hitSlop={8} style={({ pressed }) => [styles.why, pressed && { backgroundColor: C.accent }]}>
       {({ pressed }) => <Text style={[styles.whyText, pressed && { color: C.white }]}>{t('WHY?')}</Text>}
     </Pressable>
   );
@@ -64,16 +64,16 @@ export function WhyButton({ onPress }: { onPress: () => void }) {
 const styles = themed(() => StyleSheet.create({
   backdrop: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: C.scrim },
   wrap: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 12 },
-  shadow: { position: 'absolute', left: B.shadow, right: -B.shadow, top: B.shadow, bottom: -B.shadow, backgroundColor: C.ink },
-  sheet: { backgroundColor: C.white, borderWidth: B.w, borderColor: C.ink, padding: 16, gap: 8 },
+  shadow: { position: 'absolute', left: B.shadow, right: -B.shadow, top: B.shadow, bottom: -B.shadow, backgroundColor: C.shadow },
+  sheet: { backgroundColor: C.white, borderWidth: B.w, borderColor: C.border, padding: 16, gap: 8 },
   kicker: { fontFamily: 'mono', fontSize: 10, letterSpacing: 1.2, color: C.muted },
   title: { fontWeight: '700', fontSize: 22, letterSpacing: -0.3 },
-  rule: { height: B.w * 2, backgroundColor: C.ink, marginVertical: 4 },
+  rule: { height: B.w * 2, backgroundColor: C.border, marginVertical: 4 },
   row: { gap: 3 },
   label: { fontFamily: 'mono', fontWeight: '700', fontSize: 11, letterSpacing: 1.4 },
   text: { fontSize: 15, lineHeight: 21 },
-  ok: { alignItems: 'center', paddingVertical: 12, marginTop: 6, borderWidth: B.w, borderColor: C.ink },
+  ok: { alignItems: 'center', paddingVertical: 12, marginTop: 6, borderWidth: B.w, borderColor: C.border },
   okText: { fontFamily: 'mono', fontWeight: '700', fontSize: 12, letterSpacing: 1.5 },
-  why: { borderWidth: B.w, borderColor: C.ink, paddingHorizontal: 6, paddingVertical: 1, backgroundColor: C.white },
+  why: { borderWidth: B.w, borderColor: C.border, paddingHorizontal: 6, paddingVertical: 1, backgroundColor: C.white },
   whyText: { fontFamily: 'mono', fontWeight: '700', fontSize: 10, letterSpacing: 0.8 },
 }));

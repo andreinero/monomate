@@ -275,7 +275,7 @@ export default function OnlineLobby() {
                 <Pressable onPress={() => respond(c, false)} style={styles.smallBtn}>
                   <Text style={styles.smallBtnText}>{t('NO')}</Text>
                 </Pressable>
-                <Pressable onPress={() => respond(c, true)} style={[styles.smallBtn, { backgroundColor: C.ink }]}>
+                <Pressable onPress={() => respond(c, true)} style={[styles.smallBtn, { backgroundColor: C.accent }]}>
                   <Text style={[styles.smallBtnText, { color: C.white }]}>{t('PLAY')}</Text>
                 </Pressable>
               </View>
@@ -309,7 +309,7 @@ export default function OnlineLobby() {
             {SEEK_CONTROLS.map((c, i) => {
               const on = seekControl === i;
               return (
-                <Pressable key={controlLabel(c)} onPress={() => setSeekControl(i)} style={[styles.tile, on && { backgroundColor: C.ink }]}>
+                <Pressable key={controlLabel(c)} onPress={() => setSeekControl(i)} style={[styles.tile, on && { backgroundColor: C.accent }]}>
                   <Text style={[styles.tileMain, on && { color: C.white }]}>{controlLabel(c)}</Text>
                   <Text style={[styles.tileSub, on && { color: C.white }]}>{c.time >= 30 ? t('CLASSICAL') : t('RAPID')}</Text>
                 </Pressable>
@@ -333,14 +333,14 @@ export default function OnlineLobby() {
           />
           <View style={styles.grid}>
             {CHALLENGE_CONTROLS.map((c, i) => (
-              <Pressable key={controlLabel(c)} onPress={() => setFriendControl(i)} style={[styles.chip, friendControl === i && { backgroundColor: C.ink }]}>
+              <Pressable key={controlLabel(c)} onPress={() => setFriendControl(i)} style={[styles.chip, friendControl === i && { backgroundColor: C.accent }]}>
                 <Text style={[styles.chipText, friendControl === i && { color: C.white }]}>{controlLabel(c)}</Text>
               </Pressable>
             ))}
           </View>
           <View style={styles.grid}>
             {(['random', 'white', 'black'] as const).map((k) => (
-              <Pressable key={k} onPress={() => setFriendColor(k)} style={[styles.chip, { flex: 1 }, friendColor === k && { backgroundColor: C.ink }]}>
+              <Pressable key={k} onPress={() => setFriendColor(k)} style={[styles.chip, { flex: 1 }, friendColor === k && { backgroundColor: C.accent }]}>
                 <Text style={[styles.chipText, friendColor === k && { color: C.white }]}>{t(COLOR_LABELS[k]).toUpperCase()}</Text>
               </Pressable>
             ))}
@@ -384,22 +384,22 @@ const styles = themed(() => StyleSheet.create({
   account: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   username: { fontSize: 24, fontWeight: '700', marginVertical: 2 },
   small: { fontFamily: 'mono', fontSize: 10, letterSpacing: 1, color: C.muted },
-  smallBtn: { borderWidth: B.w, borderColor: C.ink, paddingHorizontal: 10, paddingVertical: 7, backgroundColor: C.white },
+  smallBtn: { borderWidth: B.w, borderColor: C.border, paddingHorizontal: 10, paddingVertical: 7, backgroundColor: C.white },
   smallBtnText: { fontFamily: 'mono', fontWeight: '700', fontSize: 11, letterSpacing: 1 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: B.w, borderColor: C.ink, backgroundColor: C.white, padding: 12, justifyContent: 'space-between' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: B.w, borderColor: C.border, backgroundColor: C.white, padding: 12, justifyContent: 'space-between' },
   rowTitle: { fontWeight: '700', fontSize: 15 },
   rowSub: { fontFamily: 'mono', fontSize: 11, color: C.muted, marginTop: 2 },
   labelRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  toggle: { flexDirection: 'row', borderWidth: B.w, borderColor: C.ink },
+  toggle: { flexDirection: 'row', borderWidth: B.w, borderColor: C.border },
   toggleText: { fontFamily: 'mono', fontWeight: '700', fontSize: 10, paddingHorizontal: 8, paddingVertical: 4, letterSpacing: 1 },
-  toggleOn: { backgroundColor: C.ink, color: C.white },
+  toggleOn: { backgroundColor: C.accent, color: C.white },
   focusSub: { fontFamily: 'mono', fontSize: 9, letterSpacing: 0.8, color: C.muted, marginTop: 3, marginRight: 12 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  tile: { width: '31.6%', borderWidth: B.w, borderColor: C.ink, backgroundColor: C.white, alignItems: 'center', paddingVertical: 14 },
+  tile: { width: '31.6%', borderWidth: B.w, borderColor: C.border, backgroundColor: C.white, alignItems: 'center', paddingVertical: 14 },
   tileMain: { fontFamily: 'mono', fontWeight: '700', fontSize: 20 },
   tileSub: { fontFamily: 'mono', fontSize: 9, letterSpacing: 1.2, marginTop: 2 },
-  input: { borderWidth: B.w, borderColor: C.ink, backgroundColor: C.white, paddingHorizontal: 12, paddingVertical: 11, fontFamily: F.mono, fontSize: 14, color: C.ink },
-  chip: { borderWidth: B.w, borderColor: C.ink, backgroundColor: C.white, paddingHorizontal: 12, paddingVertical: 8, alignItems: 'center' },
+  input: { borderWidth: B.w, borderColor: C.border, backgroundColor: C.white, paddingHorizontal: 12, paddingVertical: 11, fontFamily: F.mono, fontSize: 14, color: C.ink },
+  chip: { borderWidth: B.w, borderColor: C.border, backgroundColor: C.white, paddingHorizontal: 12, paddingVertical: 8, alignItems: 'center' },
   chipText: { fontFamily: 'mono', fontWeight: '700', fontSize: 12, letterSpacing: 0.5 },
   note: { fontFamily: 'mono', color: C.muted, fontSize: 9, letterSpacing: 1, textAlign: 'center', marginTop: 8 },
   overlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: C.scrim, alignItems: 'center', justifyContent: 'center', padding: 24 },

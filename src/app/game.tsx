@@ -893,24 +893,24 @@ function Stamp({ visible, children }: { visible: boolean; children: React.ReactN
 }
 
 const styles = themed(() => StyleSheet.create({
-  classTag: { paddingHorizontal: 6, paddingVertical: 1, borderWidth: B.w, borderColor: C.ink },
+  classTag: { paddingHorizontal: 6, paddingVertical: 1, borderWidth: B.w, borderColor: C.border },
   classTagText: { color: '#fff', fontFamily: 'mono', fontWeight: '700', fontSize: 10, letterSpacing: 0.8 },
   // Room for the longest coach line (4 lines) plus the move labels, so nothing is ever cut off.
   coachBox: { height: 162, flexGrow: 0 },
   // Wide screens: board left, side panel right.
   wide: { flex: 1, flexDirection: 'row', gap: 20, paddingHorizontal: 20, paddingTop: 12, justifyContent: 'center' },
   widePanel: { width: SIDE_PANEL, gap: 12 },
-  wideControls: { borderWidth: B.w, borderColor: C.ink, backgroundColor: C.white },
+  wideControls: { borderWidth: B.w, borderColor: C.border, backgroundColor: C.white },
   coachBoxWide: { maxHeight: 260, flexGrow: 0 },
-  viewing: { backgroundColor: C.ink, paddingVertical: 8, alignItems: 'center' },
+  viewing: { backgroundColor: C.accent, paddingVertical: 8, alignItems: 'center' },
   viewingText: { color: C.white, fontFamily: 'mono', fontWeight: '700', fontSize: 11, letterSpacing: 1 },
-  decisionBar: { flexDirection: 'row', gap: 4, paddingHorizontal: 12, paddingTop: 10, paddingBottom: 6, backgroundColor: C.white, borderTopWidth: B.w, borderColor: C.ink },
+  decisionBar: { flexDirection: 'row', gap: 4, paddingHorizontal: 12, paddingTop: 10, paddingBottom: 6, backgroundColor: C.white, borderTopWidth: B.w, borderColor: C.border },
   backdrop: { flex: 1, backgroundColor: C.scrim, alignItems: 'center', justifyContent: 'center', padding: 22 },
   resultOuter: { width: '100%', maxWidth: 380 },
   resultCard: { padding: 22, alignItems: 'center' },
   resultKicker: { fontFamily: 'mono', fontSize: 11, letterSpacing: 3, color: C.muted },
   resultTitle: { fontSize: 38, lineHeight: 42, fontWeight: '700', letterSpacing: -1, marginTop: 6, textAlign: 'center' },
-  resultRule: { height: B.w * 2, backgroundColor: C.ink, alignSelf: 'stretch', marginVertical: 12 },
+  resultRule: { height: B.w * 2, backgroundColor: C.border, alignSelf: 'stretch', marginVertical: 12 },
   resultSub: { fontFamily: 'mono', fontSize: 12, letterSpacing: 1 },
   ratingRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 12 },
   ratingLabel: { fontFamily: 'mono', fontSize: 10, letterSpacing: 1.5, color: C.muted },

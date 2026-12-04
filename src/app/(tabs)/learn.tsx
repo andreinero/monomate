@@ -134,7 +134,7 @@ function GuideCard({ g, done }: { g: OpeningGuide; done: boolean }) {
 }
 
 const styles = themed(() => StyleSheet.create({
-  searchWrap: { flexDirection: 'row', alignItems: 'center', borderWidth: B.w, borderColor: C.ink, backgroundColor: C.white, paddingHorizontal: 10 },
+  searchWrap: { flexDirection: 'row', alignItems: 'center', borderWidth: B.w, borderColor: C.border, backgroundColor: C.white, paddingHorizontal: 10 },
   searchIcon: { fontSize: 18, marginRight: 6 },
   search: { flex: 1, minWidth: 0, paddingVertical: 11, fontFamily: F.mono, fontSize: 13, color: C.ink },
   progress: { fontFamily: 'mono', fontSize: 10, letterSpacing: 1.2, color: C.muted },
@@ -144,7 +144,7 @@ const styles = themed(() => StyleSheet.create({
   cardTitle: { fontSize: 17, fontWeight: '700', marginTop: 6, lineHeight: 20 },
   cardSub: { fontFamily: 'mono', fontSize: 10, color: C.muted, marginTop: 2 },
   cardMoves: { fontFamily: 'mono', fontSize: 11, marginTop: 'auto' },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: B.w, borderColor: C.ink, backgroundColor: C.white, paddingVertical: 10, paddingHorizontal: 12 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: B.w, borderColor: C.border, backgroundColor: C.white, paddingVertical: 10, paddingHorizontal: 12 },
   eco: { fontFamily: 'mono', fontWeight: '700', fontSize: 12, color: C.muted, minWidth: 30 },
   family: { flex: 1, fontSize: 15, fontWeight: '700' },
   count: { fontFamily: 'mono', fontSize: 11, color: C.muted },

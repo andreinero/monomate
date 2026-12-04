@@ -61,6 +61,11 @@ before that is written down here from the work log, because no copies of the old
   lightning is the clip's thin yellow strands from both glowing eyes, strong for a third of a
   second, then fading; the fire is a photo-like stock-style explosion on the piece (new frames,
   scripts/make-explosion.py), gone after 0.9 s. The eyes glow white like in the clip.
+- **App themes:** a new Theme picker in Me → settings (instead of the Black theme switch) with five
+  themes: Light and Black (the monochrome look), **Green** (dark warm grey with green buttons, a
+  green-and-cream board and yellow move highlights, like the big chess sites), **Wood** (cream
+  and brown) and **Ocean** (navy and blue). Each theme comes with its board (new Green board);
+  you can still pick another board. In German too.
 
 ## 30 November 2026
 - **Bot pictures** and **Bot chat** switches in Me → settings. Turn off the bots' portraits (a letter

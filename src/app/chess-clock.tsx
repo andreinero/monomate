@@ -157,7 +157,7 @@ export default function ChessClock() {
     const active = clock.turn === side;
     const lost = flagged === side;
     const low = active && ms < LOW_MS;
-    const bg = lost || low ? C.danger : active ? C.ink : C.bg;
+    const bg = lost || low ? C.danger : active ? C.accent : C.bg;
     const fg = lost || low ? P.white : active ? C.bg : C.ink;
     const hint = lost
       ? t('TIME IS UP')
@@ -231,7 +231,7 @@ function Picker({ current, onPick, onClose }: { current: TC; onPick: (tc: TC) =>
           {PRESETS.map((p) => {
             const on = p.min === current.min && p.inc === current.inc;
             return (
-              <Pressable key={`${p.min}_${p.inc}`} onPress={() => onPick(p)} style={[styles.preset, on && { backgroundColor: C.ink }]}>
+              <Pressable key={`${p.min}_${p.inc}`} onPress={() => onPick(p)} style={[styles.preset, on && { backgroundColor: C.accent }]}>
                 <Text style={[styles.presetText, on && { color: C.bg }]}>{tcLabel(p)}</Text>
               </Pressable>
             );
@@ -272,21 +272,21 @@ const styles = themed(() =>
     time: { fontFamily: 'mono', fontWeight: '700', fontSize: 96, letterSpacing: -2 },
     meta: { position: 'absolute', bottom: 16, left: 16, right: 16, flexDirection: 'row', justifyContent: 'space-between' },
     metaText: { fontFamily: 'mono', fontSize: 12, letterSpacing: 1.2, fontWeight: '700' },
-    bar: { flexDirection: 'row', alignItems: 'stretch', borderTopWidth: B.w, borderBottomWidth: B.w, borderColor: C.ink, backgroundColor: C.bg, height: 56 },
-    barBtn: { width: 64, alignItems: 'center', justifyContent: 'center', borderRightWidth: B.w, borderColor: C.ink },
+    bar: { flexDirection: 'row', alignItems: 'stretch', borderTopWidth: B.w, borderBottomWidth: B.w, borderColor: C.border, backgroundColor: C.bg, height: 56 },
+    barBtn: { width: 64, alignItems: 'center', justifyContent: 'center', borderRightWidth: B.w, borderColor: C.border },
     barIcon: { fontSize: 22, fontWeight: '700', color: C.ink },
     tcBtn: { minWidth: 96, paddingHorizontal: 12, alignItems: 'center', justifyContent: 'center' },
     tcText: { fontFamily: 'mono', fontWeight: '700', fontSize: 15, color: C.ink },
     overlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'center', padding: 16 },
-    sheet: { backgroundColor: C.bg, borderWidth: B.w, borderColor: C.ink, padding: 16, gap: 12, maxHeight: '90%' },
+    sheet: { backgroundColor: C.bg, borderWidth: B.w, borderColor: C.border, padding: 16, gap: 12, maxHeight: '90%' },
     sheetTitle: { fontWeight: '700', fontSize: 18, letterSpacing: 0.5 },
     presets: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-    preset: { borderWidth: B.w, borderColor: C.ink, paddingVertical: 10, width: '30%', flexGrow: 1, alignItems: 'center' },
+    preset: { borderWidth: B.w, borderColor: C.border, paddingVertical: 10, width: '30%', flexGrow: 1, alignItems: 'center' },
     presetText: { fontFamily: 'mono', fontWeight: '700', fontSize: 15 },
     customLabel: { fontFamily: 'mono', fontSize: 11, letterSpacing: 1.3, color: C.muted, marginTop: 4 },
     stepper: { flexDirection: 'row', alignItems: 'center', gap: 10 },
     stepLabel: { flex: 1, fontSize: 15 },
-    stepBtn: { width: 44, height: 44, borderWidth: B.w, borderColor: C.ink, alignItems: 'center', justifyContent: 'center' },
+    stepBtn: { width: 44, height: 44, borderWidth: B.w, borderColor: C.border, alignItems: 'center', justifyContent: 'center' },
     stepIcon: { fontSize: 22, fontWeight: '700' },
     stepValue: { fontFamily: 'mono', fontWeight: '700', fontSize: 18, minWidth: 40, textAlign: 'center' },
     sheetBtns: { flexDirection: 'row', gap: 10, marginTop: 4 },

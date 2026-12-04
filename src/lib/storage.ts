@@ -24,7 +24,7 @@ export type SavedGame = {
 };
 
 export type Settings = {
-  boardTheme: 'mono' | 'concrete' | 'walnut' | 'ocean';
+  boardTheme: 'mono' | 'concrete' | 'walnut' | 'ocean' | 'green';
   showLegalMoves: boolean;
   haptics: boolean;
   animateMoves: boolean;

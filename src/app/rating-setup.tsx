@@ -50,7 +50,7 @@ export default function RatingSetup() {
           const on = level.rating === l.rating;
           return (
             <Rise key={l.rating} index={i + 1}>
-              <Pressable onPress={() => set(l.rating)} style={({ pressed }) => [styles.level, (on || pressed) && { backgroundColor: C.ink }]}>
+              <Pressable onPress={() => set(l.rating)} style={({ pressed }) => [styles.level, (on || pressed) && { backgroundColor: C.accent }]}>
                 {({ pressed }) => {
                   const fg = on || pressed ? C.white : C.ink;
                   return (
@@ -107,14 +107,14 @@ export default function RatingSetup() {
 const styles = themed(() => StyleSheet.create({
   hero: { fontSize: 40, lineHeight: 41, fontWeight: '700', letterSpacing: -1.4, marginTop: 4 },
   lead: { fontSize: 15, lineHeight: 21, marginTop: 10, marginBottom: 6 },
-  level: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: B.w, borderColor: C.ink, backgroundColor: C.white, paddingVertical: 12, paddingHorizontal: 14 },
+  level: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: B.w, borderColor: C.border, backgroundColor: C.white, paddingVertical: 12, paddingHorizontal: 14 },
   levelTitle: { fontWeight: '700', fontSize: 17 },
   levelSub: { fontFamily: 'mono', fontSize: 11, marginTop: 3 },
   levelRating: { fontFamily: 'mono', fontWeight: '700', fontSize: 22 },
   small: { fontFamily: 'mono', fontSize: 10, letterSpacing: 1.4, color: C.muted },
-  stepper: { flexDirection: 'row', borderWidth: B.w, borderColor: C.ink, backgroundColor: C.white },
-  step: { paddingHorizontal: 12, justifyContent: 'center', borderRightWidth: B.w, borderLeftWidth: 0, borderColor: C.ink },
+  stepper: { flexDirection: 'row', borderWidth: B.w, borderColor: C.border, backgroundColor: C.white },
+  step: { paddingHorizontal: 12, justifyContent: 'center', borderRightWidth: B.w, borderLeftWidth: 0, borderColor: C.border },
   stepText: { fontFamily: 'mono', fontWeight: '700', fontSize: 13 },
-  footer: { padding: 16, paddingTop: 12, backgroundColor: C.bg, borderTopWidth: B.w, borderColor: C.ink },
-  input: { flex: 1, minWidth: 0, textAlign: 'center', fontFamily: F.mono, fontWeight: '700', fontSize: 26, paddingVertical: 10, color: C.ink, borderRightWidth: B.w, borderColor: C.ink },
+  footer: { padding: 16, paddingTop: 12, backgroundColor: C.bg, borderTopWidth: B.w, borderColor: C.border },
+  input: { flex: 1, minWidth: 0, textAlign: 'center', fontFamily: F.mono, fontWeight: '700', fontSize: 26, paddingVertical: 10, color: C.ink, borderRightWidth: B.w, borderColor: C.border },
 }));

@@ -156,7 +156,7 @@ export default function AnalysisScreen() {
       <Slab outerStyle={styles.engineOuter} style={styles.engineBox}>
         <Pressable onPress={() => setEngineOn((v) => !v)} style={styles.engineHead} hitSlop={8}>
           <Text style={styles.engineTitle}>STOCKFISH {engineOn && top && top.depth ? t('· DEPTH {n}', { n: top.depth }) : ''}</Text>
-          <View style={[styles.onOff, engineOn && { backgroundColor: C.ink }]}>
+          <View style={[styles.onOff, engineOn && { backgroundColor: C.accent }]}>
             <Text style={[styles.onOffText, engineOn && { color: C.white }]}>{engineOn ? t('ON') : t('OFF')}</Text>
           </View>
         </Pressable>
@@ -231,13 +231,13 @@ const styles = themed(() => StyleSheet.create({
   engineBox: { paddingHorizontal: 10, paddingVertical: 8, gap: 4 },
   engineHead: { flexDirection: 'row', justifyContent: 'space-between', height: 24, alignItems: 'center' },
   engineTitle: { fontFamily: 'mono', fontWeight: '700', fontSize: 12, letterSpacing: 1 },
-  onOff: { borderWidth: B.w, borderColor: C.ink, paddingHorizontal: 8, paddingVertical: 1 },
+  onOff: { borderWidth: B.w, borderColor: C.border, paddingHorizontal: 8, paddingVertical: 1 },
   onOffText: { fontFamily: 'mono', fontWeight: '700', fontSize: 11 },
   lineRow: { flexDirection: 'row', alignItems: 'center', gap: 8, height: LINE_H },
-  score: { width: 60, textAlign: 'center', fontFamily: 'mono', fontWeight: '700', fontSize: 13, paddingVertical: 2, borderWidth: B.w, borderColor: C.ink, overflow: 'hidden' },
+  score: { width: 60, textAlign: 'center', fontFamily: 'mono', fontWeight: '700', fontSize: 13, paddingVertical: 2, borderWidth: B.w, borderColor: C.border, overflow: 'hidden' },
   pv: { fontFamily: 'mono', flex: 1, fontSize: 13 },
   h2: { fontSize: 18, fontWeight: '700' },
   backdrop: { flex: 1, backgroundColor: C.scrim, justifyContent: 'flex-end' },
-  modal: { backgroundColor: C.white, padding: 16, gap: 12, paddingBottom: 36, borderTopWidth: B.w * 2, borderColor: C.ink },
-  input: { backgroundColor: C.white, color: C.ink, borderWidth: B.w, borderColor: C.ink, padding: 12, minHeight: 140, textAlignVertical: 'top', fontSize: 13, fontFamily: F.mono },
+  modal: { backgroundColor: C.white, padding: 16, gap: 12, paddingBottom: 36, borderTopWidth: B.w * 2, borderColor: C.border },
+  input: { backgroundColor: C.white, color: C.ink, borderWidth: B.w, borderColor: C.border, padding: 12, minHeight: 140, textAlignVertical: 'top', fontSize: 13, fontFamily: F.mono },
 }));

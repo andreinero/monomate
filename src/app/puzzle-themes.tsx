@@ -36,7 +36,7 @@ const styles = themed(() => StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, paddingHorizontal: 14 },
   title: { fontSize: 17, fontWeight: '700' },
   sub: { fontFamily: 'mono', fontSize: 11, color: C.muted, marginTop: 3 },
-  count: { alignItems: 'center', borderLeftWidth: B.w, borderColor: C.ink, paddingLeft: 12, minWidth: 58 },
+  count: { alignItems: 'center', borderLeftWidth: B.w, borderColor: C.border, paddingLeft: 12, minWidth: 58 },
   countNum: { fontFamily: 'mono', fontWeight: '700', fontSize: 18 },
   countLabel: { fontFamily: 'mono', fontSize: 8, letterSpacing: 1, color: C.muted },
 }));

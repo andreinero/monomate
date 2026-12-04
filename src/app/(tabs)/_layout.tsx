@@ -13,7 +13,7 @@ import { t } from '../../lib/i18n';
 const icon = (glyph: string) =>
   function TabIcon({ focused }: { focused: boolean }) {
     return (
-      <View style={{ width: 34, height: 26, alignItems: 'center', justifyContent: 'center', backgroundColor: focused ? C.ink : 'transparent' }}>
+      <View style={{ width: 34, height: 26, alignItems: 'center', justifyContent: 'center', backgroundColor: focused ? C.accent : 'transparent' }}>
         <Text style={{ fontSize: 20, lineHeight: 24, color: focused ? C.white : C.muted }}>{glyph + '︎'}</Text>
       </View>
     );
@@ -35,7 +35,7 @@ export default function TabsLayout() {
         headerShadowVisible: false,
         headerTintColor: C.ink,
         headerTitleStyle: headerTitleStyle(),
-        tabBarStyle: { backgroundColor: C.white, borderTopWidth: B.w, borderTopColor: C.ink },
+        tabBarStyle: { backgroundColor: C.white, borderTopWidth: B.w, borderTopColor: C.border },
         tabBarActiveTintColor: C.ink,
         tabBarInactiveTintColor: C.muted,
         tabBarLabelStyle: { fontFamily: F.mono, fontSize: 10, letterSpacing: 1 },

@@ -345,7 +345,7 @@ export default function PuzzleScreen() {
         {(size) => (
           <>
             {status === 'loading' ? (
-              <View style={{ width: size, height: size, alignSelf: 'center', alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: C.ink }}>
+              <View style={{ width: size, height: size, alignSelf: 'center', alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: C.border }}>
                 <ActivityIndicator color={C.ink} size="large" />
               </View>
             ) : (
@@ -427,14 +427,14 @@ const styles = themed(() => StyleSheet.create({
   header: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 14, paddingVertical: 8 },
   small: { fontFamily: 'mono', fontSize: 10, letterSpacing: 1.2, color: C.muted },
   big: { fontFamily: 'mono', fontWeight: '700', fontSize: 26 },
-  banner: { paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: B.w, borderBottomWidth: B.w, borderColor: C.ink },
+  banner: { paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: B.w, borderBottomWidth: B.w, borderColor: C.border },
   bannerText: { fontFamily: 'mono', fontWeight: '700', fontSize: 13, letterSpacing: 1, textAlign: 'center' },
   themes: { fontFamily: 'mono', fontSize: 10, letterSpacing: 1, color: C.muted, textAlign: 'center', height: THEMES_H, lineHeight: THEMES_H },
-  actions: { flexDirection: 'row', gap: 6, padding: 14, paddingRight: 10, borderTopWidth: B.w, borderColor: C.ink },
+  actions: { flexDirection: 'row', gap: 6, padding: 14, paddingRight: 10, borderTopWidth: B.w, borderColor: C.border },
   close: { width: 50, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
   closeText: { fontFamily: 'mono', fontWeight: '700', fontSize: 18, color: C.ink },
   strikes: { flexDirection: 'row', gap: 6, alignSelf: 'center' },
-  strike: { width: 26, height: 26, borderWidth: B.w, borderColor: C.ink, alignItems: 'center', justifyContent: 'center' },
+  strike: { width: 26, height: 26, borderWidth: B.w, borderColor: C.border, alignItems: 'center', justifyContent: 'center' },
   strikeText: { fontFamily: 'mono', fontWeight: '700', fontSize: 16, lineHeight: 18 },
   rushLog: { flexDirection: 'row', gap: 3, paddingHorizontal: 14, paddingTop: 6, height: 14 },
   rushDot: { width: 8, height: 8 },
