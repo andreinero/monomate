@@ -264,7 +264,8 @@ export default function Profile() {
         {t('Engine: Stockfish.js (GPLv3) · Pieces: cburnett by Colin M.L. Burnett (GPLv2+/BSD/GFDL)')}{'\n'}
         {t('Puzzles & opening names: Lichess open data (CC0) · Online play: lichess.org · chess.js (BSD-2)')}{'\n'}
         {t('Fonts: Space Grotesk & Space Mono (SIL OFL) · Sounds: Kenney Impact Sounds (CC0)')}{'\n'}
-        {t('Portraits: Notionists by Zoish (CC0) · Voices: Qwen3-TTS (Apache-2.0)')}
+        {t('Portraits: Notionists by Zoish (CC0) · Voices: Qwen3-TTS (Apache-2.0)')}{'\n'}
+        {t('Horror music: "Satiate" by Kevin MacLeod (incompetech.com), CC BY 4.0')}
       </Text>
     </ScrollView>
     <Sheet

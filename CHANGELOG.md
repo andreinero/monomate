@@ -34,6 +34,9 @@ before that is written down here from the work log, because no copies of the old
   the bot's pieces glow dusty pink (all of them, also in your row of captured pieces), your own
   pieces are faint outlines, the light squares and coordinates are barely there, the bot's ghost is
   very dim, and the cross is pink too.
+- New music for the horror moment: the closest free match to the meme clip's music. Out of 123
+  slow, eerie tracks by Kevin MacLeod (free to use, CC BY 4.0), 10 seconds of "Satiate" came out
+  closest (a dense, pulsing low band with eerie notes above). Credited in Me → settings and the README.
 
 ## 30 November 2026
 - **Bot pictures** and **Bot chat** switches in Me → settings. Turn off the bots' portraits (a letter
