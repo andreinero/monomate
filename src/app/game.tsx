@@ -20,7 +20,7 @@ import { isWho, type Mood } from '../components/Portrait';
 import { hush, isSpeaking, playVoice, setVoiceEnabled, waitForVoice } from '../lib/voice';
 import { botFace, botReaction, botSays } from '../engine/botTalk';
 import { WinShine } from '../components/WinShine';
-import { MemeRage, measure, measureRage, type RageSpot } from '../components/MemeRage';
+import { MemeRage, measure, measureRage, rollRage, type RageSpot } from '../components/MemeRage';
 import { HORROR_MS, HorrorEnding } from '../components/HorrorEnding';
 import { bookDepth, openingName } from '../engine/openings';
 import { newId, store, useSettings, useStored, type SavedGame } from '../lib/storage';
@@ -460,17 +460,18 @@ function GameScreenInner() {
           setFeedback(fb);
           explaining.current = isError(classification);
           const explain = settings.coachDetails !== false ? explainError({ classification, before, after, uci, mover: mv.color }) : null;
-          // Meme moments: on a blunder the coach loses it, like in the meme clip: it says "Fuck you."
-          // (the sound from the clip), the screen flashes, lightning from its eyes blows up the piece
-          // you just moved, a last flash fades to black. Then it explains as usual.
-          if (classification === 'blunder' && memes && !haunted) {
-            const scream = rageLine(coach);
-            if (scream) say(scream, 'surprised', { interrupt: true });
+          // Meme moments: on some blunders (about 1 in 5, a rare surprise) the coach loses it, like in
+          // the meme clip: it says "Fuck you." (the sound from the clip), the screen flashes,
+          // lightning from its eyes blows up the piece you just moved, a last flash fades to black.
+          const raged = classification === 'blunder' && memes && !haunted && rollRage();
+          if (raged) {
+            say(rageLine(coach), 'surprised', { interrupt: true });
             await showRage(mv.to);
             if (!alive.current) return;
           }
-          if (haunted) {
-            // After the horror moment the coach says nothing about the move; the game just goes on.
+          if (haunted || raged) {
+            // After the horror moment or the rage the coach says nothing more about the move (no
+            // explanation, no retry); the game just goes on.
             explaining.current = false;
             setCoachText('');
             setCoachChips([]);

@@ -50,6 +50,9 @@ before that is written down here from the work log, because no copies of the old
   flat and calm in its normal voice, like in the clip, instead of screaming it.
 - The coach's "Fuck you." is now the actual sound from the meme clip (the same for every coach,
   in English and German), instead of each coach's own recorded voice.
+- The coach's rage is now a rare surprise: only about 1 blunder in 5 sets it off, and only in
+  coach games (no longer in game review). After the rage the coach says nothing more about that
+  move (no explanation, no retry); the game just goes on.
 
 ## 30 November 2026
 - **Bot pictures** and **Bot chat** switches in Me → settings. Turn off the bots' portraits (a letter

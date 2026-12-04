@@ -58,6 +58,14 @@ export function FullScreen({ children }: { children: React.ReactNode }) {
  * coach's eyes start glowing, lightning from its eyes blows up your piece, a last white flash
  * fading to black — then back to the game. (The clip's board full of rooks is left out.)
  */
+/** The rage is a rare surprise: about 1 blunder in 5 sets it off. */
+export const RAGE_CHANCE = 0.2;
+
+/** Whether this blunder sets off the rage (coach games only). */
+export function rollRage(): boolean {
+  return Math.random() < RAGE_CHANCE;
+}
+
 export const RAGE = { flash1: 1100, laser: 3200, laserEnd: 3900, flash2: 5600, total: 7800 };
 const { flash1: F1, laser: L, laserEnd: LE, flash2: F2, total: END } = RAGE;
 

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef, type Ref } from 'react';
+import { useEffect, useMemo, useRef, useState, type ComponentRef, type Ref } from 'react';
 import { useMyName } from '../lib/myName';
 import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useLocalSearchParams, Stack } from 'expo-router';
@@ -11,8 +11,8 @@ import { useEngine, CancelledError } from '../engine/EngineProvider';
 import { material } from '../lib/material';
 import { CLASS_META, isError, accuracyToRating, formatScore, gameAccuracy, reviewGame, type Classification, type GameReview, type ReviewStep } from '../engine/analysis';
 import { coachOnOpponentReviewMove, coachOnPlayerMove, moodFor } from '../engine/coach';
-import { detail, getCoach, joinSpoken, rageLine, reviewLine, type Coach, type Spoken } from '../engine/coaches';
-import { MemeRage, measure, measureRage, type RageSpot } from '../components/MemeRage';
+import { detail, getCoach, joinSpoken, reviewLine, type Coach, type Spoken } from '../engine/coaches';
+import { measure, measureRage, type RageSpot } from '../components/MemeRage';
 import { HORROR_MS, HorrorEnding } from '../components/HorrorEnding';
 import { missedMateInOne } from '../lib/mateInOne';
 import { playSound } from '../lib/sound';
@@ -193,30 +193,17 @@ export default function ReviewScreen() {
 
   // The coach picks one of several lines at random — once per move (and once for the summary),
   // so re-renders never swap the line mid-sentence.
-  // Meme moments, on your own moves:
-  // - you let a checkmate in one slip: the horror moment (the lights go out), and the coach says
-  //   nothing about that move;
-  // - otherwise, on a blunder, the coach says "Fuck you!" and goes into its rage (flashes, lightning
-  //   from its eyes, a board full of rooks) before it explains.
+  // Meme moments: on your own move that let a checkmate in one slip, the horror moment (the lights
+  // go out), and the coach says nothing about that move. (The coach's blunder rage is only in coach
+  // games, not here.)
   const memes = settings.memes !== false;
   const step = useMemo(() => {
     if (!review || !game || showSummary) return null;
     const s = stepView(review, game, ply, coach, settings.coachDetails !== false);
     const mine = ply > 0 && !s.theirs;
     const missedMate = memes && mine && !!fens[ply - 1] && !!fens[ply] && missedMateInOne(fens[ply - 1], fens[ply]);
-    const blunder = mine && review.moves[ply - 1].classification === 'blunder';
-    return { ...s, missedMate, scream: memes && blunder && !missedMate ? rageLine(coach) : null };
+    return { ...s, missedMate };
   }, [review, game, ply, coach, settings.coachDetails, showSummary, memes, fens]);
-  /** The move whose rage has already played (it plays again when you come back to it later). */
-  const [rageDone, setRageDone] = useState<number | null>(null);
-  const raging = !!step?.scream && !fastForward && rageDone !== ply;
-  const [rage, setRage] = useState<{ spot: RageSpot; ply: number } | null>(null);
-  /** The move whose bubble went blank (first flash) and whose piece was blown up. */
-  const [rageBlank, setRageBlank] = useState<number | null>(null);
-  const [rageHit, setRageHit] = useState<number | null>(null);
-  const endRage = useCallback(() => setRageDone(ply), [ply]);
-  const blankRage = useCallback(() => setRageBlank(ply), [ply]);
-  const hitRage = useCallback(() => setRageHit(ply), [ply]);
   const boardRef = useRef<ComponentRef<typeof View>>(null);
   const faceRef = useRef<ComponentRef<typeof View>>(null);
   /** Your row of captured pieces under/over the board (the horror moment redraws it, glowing). */
@@ -244,29 +231,14 @@ export default function ReviewScreen() {
       if (lightsOn) clearTimeout(lightsOn);
     };
   }, [haunting, ply]);
-  useEffect(() => {
-    if (!raging) return;
-    let cancelled = false;
-    // Let the screen settle on the new move first, so the measurements are right.
-    const id = setTimeout(async () => {
-      const spot = await measureRage(boardRef.current, faceRef.current);
-      if (cancelled) return;
-      if (spot) setRage({ spot, ply });
-      else setRageDone(ply);
-    }, 50);
-    return () => {
-      cancelled = true;
-      clearTimeout(id);
-    };
-  }, [raging, ply]);
   const summaryLine = useMemo(() => (review && game ? summary(review, game, coach) : null), [review, game, coach]);
 
   const total = review?.moves.length ?? 0;
   // After a missed mate the coach stays silent on that move.
   const stepText = step?.missedMate ? '' : (step?.text ?? '');
   useEffect(() => {
-    // During the coach's rage or the horror moment Auto waits, then goes on as usual.
-    if (!auto || raging || haunting) return;
+    // During the horror moment Auto waits, then goes on as usual.
+    if (!auto || haunting) return;
     let cancelled = false;
     const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
     (async () => {
@@ -284,7 +256,7 @@ export default function ReviewScreen() {
     return () => {
       cancelled = true;
     };
-  }, [auto, ply, total, stepText, raging, haunting]);
+  }, [auto, ply, total, stepText, haunting]);
 
   if (error) return <Text style={[styles.center, { color: C.danger }]}>{error}</Text>;
   if (game && !review && scan) {
@@ -444,10 +416,10 @@ export default function ReviewScreen() {
     arrows.push({ from: move.bestUci.slice(0, 2), to: move.bestUci.slice(2, 4) });
   }
 
-  // While the coach rages it says only the scream (the bubble then goes blank); the explanation follows.
-  const spoken = step?.missedMate ? { text: '', voice: undefined } : raging && step?.scream ? step.scream : { text: step?.text ?? '', voice: step?.voice };
-  const explanation = raging && rageBlank === ply ? '' : spoken.text;
-  const explanationChips = raging || step?.missedMate ? [] : (step?.chips ?? []);
+  // After a missed mate (the horror moment) the coach says nothing about the move.
+  const spoken = step?.missedMate ? { text: '', voice: undefined } : { text: step?.text ?? '', voice: step?.voice };
+  const explanation = spoken.text;
+  const explanationChips = step?.missedMate ? [] : (step?.chips ?? []);
   const theirMove = !!step?.theirs;
   const explanation_ = step?.explain ?? null;
 
@@ -543,7 +515,6 @@ export default function ReviewScreen() {
                 lastMove={move ? { from: move.uci.slice(0, 2), to: move.uci.slice(2, 4) } : null}
                 arrows={arrows}
                 badge={move && meta ? { square: move.uci.slice(2, 4), color: meta.color, symbol: meta.symbol } : null}
-                hide={move && raging && rageHit === ply ? move.uci.slice(2, 4) : null}
               />
             </View>
           </View>
@@ -567,19 +538,6 @@ export default function ReviewScreen() {
         botColor={move.color === 'w' ? 'b' : 'w'}
         markSquare={move.uci.slice(2, 4)}
         who={coach.who}
-      />
-    ) : null;
-  const rageView =
-    move && raging && rage?.ply === ply ? (
-      <MemeRage
-        key={ply}
-        spot={rage.spot}
-        orientation={orientation}
-        target={move.uci.slice(2, 4)}
-        who={coach.who}
-        onBlank={blankRage}
-        onHit={hitRage}
-        onDone={endRage}
       />
     ) : null;
   const toolbar = (
@@ -607,7 +565,6 @@ export default function ReviewScreen() {
           <View style={styles.wideControls}>{toolbar}</View>
         </View>
         <ExplainSheet explanation={whyOpen ? explanation_ : null} coachName={coach.name} onClose={() => setWhyOpen(false)} />
-        {rageView}
         {horrorView}
       </View>
     );
@@ -625,7 +582,6 @@ export default function ReviewScreen() {
       </View>
       {toolbar}
       <ExplainSheet explanation={whyOpen ? explanation_ : null} coachName={coach.name} onClose={() => setWhyOpen(false)} />
-      {rageView}
       {horrorView}
     </View>
   );
