@@ -4,7 +4,7 @@ import { Pressable } from '../components/Press';
 import { router, useLocalSearchParams, Stack } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
-import { Chess, type Move } from 'chess.js';
+import { Chess, type Move, type Square } from 'chess.js';
 import { Board, type Arrow } from '../components/Board';
 import { ArrowKeys, BoardFrame, Btn, Chips, EVAL_BAR_WIDTH, EvalBar, IconBtn, MoveList, MoveTable, PlayerTag, SIDE_PANEL, Slab, SpeechBubble, TAG_HEIGHT, Text, Toolbar, WideBoard, useWide } from '../components/ui';
 import { playSound } from '../lib/sound';
@@ -19,6 +19,8 @@ import { isWho, type Mood } from '../components/Portrait';
 import { hush, isSpeaking, playVoice, setVoiceEnabled, waitForVoice } from '../lib/voice';
 import { botFace, botReaction, botSays } from '../engine/botTalk';
 import { WinShine } from '../components/WinShine';
+import { LASER_HIT_MS, LaserEyes } from '../components/LaserEyes';
+import { HorrorEnding } from '../components/HorrorEnding';
 import { bookDepth, openingName } from '../engine/openings';
 import { newId, store, useSettings, useStored, type SavedGame } from '../lib/storage';
 import { ratingDelta, signed } from '../lib/elo';
@@ -66,6 +68,7 @@ function GameScreenInner() {
   // Settings can hide the bot's picture (a letter instead) and its chat (text and voice).
   const botWho = settings.botPictures !== false && isWho(bot.id) ? bot.id : undefined;
   const botChat = settings.botChat !== false;
+  const memes = settings.memes !== false;
   const insets = useSafeAreaInsets();
 
   const [playerColor] = useState<'w' | 'b'>(() =>
@@ -95,6 +98,13 @@ function GameScreenInner() {
   const botEval = useRef<number | undefined>(undefined);
   /** You beat the bot: the board shines before the result popup opens. */
   const [shine, setShine] = useState(false);
+  // Meme moments: the bot's laser eyes (aimed at a square), and the horror ending.
+  const [laser, setLaser] = useState<{ target: string; key: number } | null>(null);
+  const [horror, setHorror] = useState<{ board: { x: number; y: number; size: number }; kingSquare: string; line?: string } | null>(null);
+  const [shakeX] = useState(() => new Animated.Value(0));
+  const rootRef = useRef<React.ComponentRef<typeof View>>(null);
+  const endLaser = useCallback(() => setLaser(null), []);
+  const boardRef = useRef<React.ComponentRef<typeof View>>(null);
   const [hello] = useState(() => line(coach, 'hello'));
   const [coachChips, setCoachChips] = useState<string[]>([]);
   const [botVoiceKey, setBotVoiceKey] = useState<string | undefined>(greeting?.voice);
@@ -168,15 +178,38 @@ function GameScreenInner() {
     async (r: Result) => {
       over.current = true;
       setClock((c) => c && stopClock(c, Date.now()));
-      setTimeout(() => playSound('end'), 260);
       setResult(r);
       const youWon = mode !== 'local' && r.result !== '1/2-1/2' && (r.result === '1-0') === (playerColor === 'w');
-      if (youWon) {
+      // Checkmate a bot with Meme moments on, and half the time the lights go out instead.
+      const haunt = youWon && mode === 'bot' && memes && r.reason === 'Checkmate' && Math.random() < 0.5 ? botSays(bot, 'haunt') : null;
+      const kingSquare = chess
+        .board()
+        .flat()
+        .find((p) => p?.type === 'k' && p.color !== playerColor)?.square;
+      if (haunt && kingSquare && rootRef.current && boardRef.current) {
+        playSound('horror');
+        const root = rootRef.current;
+        const boardView = boardRef.current;
+        root.measureInWindow((rx, ry) =>
+          boardView.measureInWindow((bx, by, bw) => {
+            if (alive.current) setHorror({ board: { x: bx - rx, y: by - ry, size: bw }, kingSquare, line: haunt.text });
+          }),
+        );
+        setTimeout(() => {
+          if (!alive.current) return;
+          setHorror(null);
+          setShowResult(true);
+        }, 4300);
+      } else if (youWon) {
+        setTimeout(() => playSound('end'), 260);
         setShine(true);
         setTimeout(() => {
           if (alive.current) setShowResult(true);
         }, 1900);
-      } else setShowResult(true);
+      } else {
+        setTimeout(() => playSound('end'), 260);
+        setShowResult(true);
+      }
       const g: SavedGame = {
         id: gameId.current,
         date: Date.now(),
@@ -210,7 +243,7 @@ function GameScreenInner() {
       if (mode !== 'local') {
         const won = (r.result === '1-0' && playerColor === 'w') || (r.result === '0-1' && playerColor === 'b');
         const lost = (r.result === '1-0' && playerColor === 'b') || (r.result === '0-1' && playerColor === 'w');
-        const end = botSays(bot, won ? 'lose' : lost ? 'win' : 'draw');
+        const end = haunt ?? botSays(bot, won ? 'lose' : lost ? 'win' : 'draw');
         if (end) {
           setBotLine(end.text);
           setBotVoiceKey(end.voice);
@@ -219,7 +252,7 @@ function GameScreenInner() {
           const p = await store.profile();
           p.botWins[bot.id] = (p.botWins[bot.id] ?? 0) + 1;
           await store.saveProfile(p);
-          setBotMood('sad');
+          setBotMood(haunt ? 'surprised' : 'sad');
           say(line(coach, 'win'), 'happy');
         } else if (lost) {
           setBotMood('happy');
@@ -230,7 +263,7 @@ function GameScreenInner() {
         }
       }
     },
-    [bot, chess, coach, mode, playerColor, say],
+    [bot, chess, coach, memes, mode, playerColor, say],
   );
 
   const applyMove = useCallback(
@@ -288,11 +321,33 @@ function GameScreenInner() {
       if (mode === 'coach') await waitForVoice(explaining.current ? 12000 : 1500);
       // The position may have changed meanwhile (Undo / Retry): never play a stale move.
       if (!alive.current || over.current || !uci || chess.fen() !== fenAtStart) return;
+      // Meme moments: you were crushing the bot and just threw it away (left a piece to be taken,
+      // or let a sure mate slip). It swears, fires lasers from its eyes, and only then moves.
+      const before = botEval.current;
+      const victim = chess.get(uci.slice(2, 4) as Square);
+      const hung = !!victim && victim.color === playerColor && victim.type !== 'p';
+      const lostMate = before !== undefined && before <= -9000 && seen.cp !== undefined && seen.cp > -9000;
+      const rage = mode === 'bot' && memes && seen.cp !== undefined && before !== undefined && before <= -800 && seen.cp - before >= 250 && (hung || lostMate);
+      if (rage) {
+        botEval.current = seen.cp;
+        sinceTalk.current = 0;
+        const s = botSays(bot, 'rage');
+        if (s) {
+          setBotLine(s.text);
+          setBotVoiceKey(s.voice);
+        }
+        setBotMood('happy');
+        // Aim at the piece it takes, or else at the piece you just moved.
+        setLaser({ target: hung ? uci.slice(2, 4) : (chess.history({ verbose: true }).at(-1)?.to ?? uci.slice(2, 4)), key: Date.now() });
+        await wait(LASER_HIT_MS);
+        if (!alive.current || over.current || chess.fen() !== fenAtStart) return;
+        Animated.sequence([10, -9, 7, -5, 3, 0].map((v) => Animated.timing(shakeX, { toValue: v, duration: 45, useNativeDriver: true }))).start();
+      }
       const mv = applyMove(uciToMove(uci));
       setArrows([]);
       // Bots react to how the game is going (nervous, stubborn, gloating); chatty bots (Whiskas)
       // also comment on checks and captures now and then.
-      if (mv && mode === 'bot' && !chess.isGameOver()) {
+      if (mv && mode === 'bot' && !rage && !chess.isGameOver()) {
         sinceTalk.current++;
         const view = seen.cp === undefined ? undefined : { now: seen.cp, before: botEval.current };
         botEval.current = seen.cp;
@@ -319,7 +374,7 @@ function GameScreenInner() {
     } finally {
       if (alive.current) setThinking(false);
     }
-  }, [applyMove, bot, chess, coach, engine, mode, prefetchEval, say, tag]);
+  }, [applyMove, bot, chess, coach, engine, memes, mode, playerColor, prefetchEval, say, shakeX, tag]);
 
   // Start: bot moves first if the player is Black.
   useEffect(() => {
@@ -604,7 +659,7 @@ function GameScreenInner() {
           {tagFor(orientation === 'w' ? 'b' : 'w')}
           <View style={{ flexDirection: 'row', alignSelf: 'center' }}>
             {mode === 'coach' && <EvalBar score={evalScore} height={size} flipped={orientation === 'b'} />}
-            <View>
+            <Animated.View ref={boardRef} style={{ transform: [{ translateX: shakeX }] }}>
               <Board
                 fen={browse.position?.fen ?? fen}
                 hideLastMoveArrow
@@ -616,7 +671,18 @@ function GameScreenInner() {
                 arrows={browse.viewing ? undefined : arrows}
               />
               {shine && <WinShine size={size} />}
-            </View>
+              {laser && (
+                <LaserEyes
+                  key={laser.key}
+                  size={size}
+                  orientation={orientation}
+                  target={laser.target}
+                  who={botWho}
+                  initial={bot.name[0]}
+                  onDone={endLaser}
+                />
+              )}
+            </Animated.View>
           </View>
           {tagFor(orientation, opening && moves.length <= 14 ? opening.name.toUpperCase() : undefined)}
         </View>
@@ -686,7 +752,7 @@ function GameScreenInner() {
   const moveItems = moves.map((san) => ({ san }));
 
   return (
-    <View style={wide ? [styles.wide, { paddingBottom: insets.bottom + 16 }] : { flex: 1, paddingBottom: insets.bottom }}>
+    <View ref={rootRef} style={wide ? [styles.wide, { paddingBottom: insets.bottom + 16 }] : { flex: 1, paddingBottom: insets.bottom }}>
       <Stack.Screen options={{ title: (mode === 'coach' ? t('COACH GAME') : mode === 'local' ? t('PASS & PLAY') : t('VS {name}', { name: bot.name.toUpperCase() })) + (timeControlLabel(params.tc) ? ` · ${timeControlLabel(params.tc)!.toUpperCase()}` : '') }} />
       <ArrowKeys onLeft={browse.back} onRight={browse.forward} />
       {wide ? (
@@ -741,6 +807,17 @@ function GameScreenInner() {
           </Stamp>
         </View>
       </Modal>
+      {horror && (
+        <HorrorEnding
+          board={horror.board}
+          orientation={orientation}
+          kingSquare={horror.kingSquare}
+          kingColor={playerColor === 'w' ? 'b' : 'w'}
+          who={botWho}
+          initial={bot.name[0]}
+          line={botChat ? horror.line : undefined}
+        />
+      )}
     </View>
   );
 }

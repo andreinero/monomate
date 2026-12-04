@@ -66,6 +66,6 @@ export function botFace(cp: number): 'happy' | 'surprised' | 'sad' {
 
 /** Every recordable bot line, for scripts/export-voice-lines.ts. */
 export function allBotVoiceLines(bots: Bot[]): { key: string; who: string; text: string }[] {
-  const kinds: BotTalkKind[] = ['greeting', 'win', 'lose', 'draw', 'move', 'capture', 'check', 'hurt', 'nervous', 'doomed', 'gloat'];
+  const kinds: BotTalkKind[] = ['greeting', 'win', 'lose', 'draw', 'move', 'capture', 'check', 'hurt', 'nervous', 'doomed', 'gloat', 'rage', 'haunt'];
   return bots.flatMap((b) => kinds.flatMap((k) => pool(b, k).map((l) => ({ key: l.voice, who: b.id, text: l.text }))));
 }

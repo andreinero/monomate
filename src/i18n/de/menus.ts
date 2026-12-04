@@ -124,6 +124,9 @@ const de: Record<string, string> = {
   'Focus mode (online)': 'Fokusmodus (online)',
   'Bot pictures': 'Bot-Bilder',
   'Bot chat': 'Bot-Sprüche',
+  'Meme moments': 'Meme-Momente',
+  'Throw away a won game against a bot and it gets its revenge: it swears at you and fires lasers from its eyes. Checkmate a bot and the lights may go out for a little horror ending. Turn it off for normal, family-friendly games.':
+    'Verspielst du gegen einen Bot eine gewonnene Partie, rächt er sich: Er flucht dich an und schießt Laser aus seinen Augen. Setzt du einen Bot matt, geht vielleicht das Licht aus – für ein kleines Horror-Ende. Schalte es aus für normale, familienfreundliche Partien.',
   'Bots greet you, comment on the game and say something when it ends, in text and with their voice. Turn it off for quiet games against bots. Your coach keeps talking in coach games.':
     'Bots begrüßen dich, kommentieren die Partie und sagen am Ende etwas – als Text und mit ihrer Stimme. Schalte es aus für ruhige Partien gegen Bots. Dein Coach redet in Coach-Partien weiter.',
   'Show legal moves': 'Mögliche Züge zeigen',

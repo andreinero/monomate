@@ -9,6 +9,13 @@ before that is written down here from the work log, because no copies of the old
   Its face changes to match. New lines in each bot's voice, in English and German.
 - **Win animation:** when you beat a bot, the board flashes and a dark wave runs across it before
   the result screen opens.
+- **Meme moments** (new switch in Me → settings, on by default):
+  - **Laser eyes:** throw away a won game (leave a piece hanging or miss your mate) and the bot
+    takes revenge. Its face drops onto the board, it says "Fuck you!" (Pip, a kid, just goes
+    "Pew pew pew!"), and lasers from its eyes blow up your piece.
+  - **Horror ending:** checkmate a bot and, half the time, the lights go out. The bot's face turns
+    dark with red eyes, its king glows pink, and it whispers a creepy line.
+  - New sounds for both (scripts/make-meme-sounds.py) and new voice lines in English and German.
 
 ## 30 November 2026
 - **Bot pictures** and **Bot chat** switches in Me → settings. Turn off the bots' portraits (a letter

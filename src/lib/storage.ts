@@ -43,6 +43,8 @@ export type Settings = {
   botPictures?: boolean;
   /** Bots talk: greetings, comments during the game and end-of-game lines, as text and voice. Unset = on. */
   botChat?: boolean;
+  /** Meme moments vs bots: laser eyes when you throw away a won game, a horror ending after checkmate. Unset = on. */
+  memes?: boolean;
 };
 
 export type PuzzleStats = {

@@ -241,6 +241,7 @@ export default function Profile() {
         <Toggle label={t('Roast mode (swearing)')} value={!!settings.roastMode} onChange={(v) => set({ roastMode: v })} onInfo={() => setInfo('roastMode')} />
         <Toggle label={t('Bot pictures')} value={settings.botPictures !== false} onChange={(v) => set({ botPictures: v })} />
         <Toggle label={t('Bot chat')} value={settings.botChat !== false} onChange={(v) => set({ botChat: v })} onInfo={() => setInfo('botChat')} />
+        <Toggle label={t('Meme moments')} value={settings.memes !== false} onChange={(v) => set({ memes: v })} onInfo={() => setInfo('memes')} />
         <Toggle label={t('Focus mode (online)')} value={!!settings.focusMode} onChange={(v) => set({ focusMode: v })} onInfo={() => setInfo('focusMode')} />
         <Toggle label={t('Show legal moves')} value={settings.showLegalMoves} onChange={(v) => set({ showLegalMoves: v })} />
         <Toggle label={t('Vibration')} value={settings.haptics} onChange={(v) => set({ haptics: v })} />
@@ -303,6 +304,16 @@ export default function Profile() {
       title={t('Bot chat')}
       message={t(
         'Bots greet you, comment on the game and say something when it ends, in text and with their voice. Turn it off for quiet games against bots. Your coach keeps talking in coach games.',
+      )}
+      options={[]}
+      cancelLabel={t('Got it')}
+      onClose={() => setInfo(null)}
+    />
+    <Sheet
+      visible={info === 'memes'}
+      title={t('Meme moments')}
+      message={t(
+        'Throw away a won game against a bot and it gets its revenge: it swears at you and fires lasers from its eyes. Checkmate a bot and the lights may go out for a little horror ending. Turn it off for normal, family-friendly games.',
       )}
       options={[]}
       cancelLabel={t('Got it')}
