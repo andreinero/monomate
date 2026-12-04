@@ -857,7 +857,6 @@ function GameScreenInner() {
           orientation={orientation}
           target={rage.target}
           who={coach.who}
-          rookColor={playerColor}
           onBlank={blankCoach}
           onHit={onRageHit}
           onDone={endRage}

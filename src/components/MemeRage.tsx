@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Animated, Easing, Modal, StyleSheet, View } from 'react-native';
 import type { Who } from './Portrait';
-import { B, BOARD_THEMES } from '../lib/theme';
-import { useSettings } from '../lib/storage';
-import { PieceIcon } from './PieceIcon';
+import { B } from '../lib/theme';
 import { playSound } from '../lib/sound';
 
 /** Where the eyes are in each portrait, as a share of its width/height. */
@@ -56,12 +54,12 @@ export function FullScreen({ children }: { children: React.ReactNode }) {
 }
 
 /**
- * The timeline (ms after the coach starts screaming), copied from the meme clip: white flash,
- * the coach's eyes start glowing, lightning from its eyes blows up your piece, white flash into a
- * black screen with a board full of rooks, white flash, fade to black — then back to the game.
+ * The timeline (ms after the coach starts screaming), after the meme clip: white flash, the
+ * coach's eyes start glowing, lightning from its eyes blows up your piece, a last white flash
+ * fading to black — then back to the game. (The clip's board full of rooks is left out.)
  */
-export const RAGE = { flash1: 1100, laser: 3200, laserEnd: 3900, flash2: 5600, flash3: 8300, total: 10500 };
-const { flash1: F1, laser: L, laserEnd: LE, flash2: F2, flash3: F3, total: END } = RAGE;
+export const RAGE = { flash1: 1100, laser: 3200, laserEnd: 3900, flash2: 5600, total: 7800 };
+const { flash1: F1, laser: L, laserEnd: LE, flash2: F2, total: END } = RAGE;
 
 const YELLOW = '#FFE14D';
 
@@ -123,7 +121,6 @@ export function MemeRage({
   orientation,
   target,
   who,
-  rookColor,
   onBlank,
   onHit,
   onDone,
@@ -132,14 +129,10 @@ export function MemeRage({
   orientation: 'w' | 'b';
   target: string;
   who?: Who;
-  /** Colour of the rooks that fill the board (yours); the other side keeps just its king. */
-  rookColor: 'w' | 'b';
   onBlank?: () => void;
   onHit?: () => void;
   onDone: () => void;
 }) {
-  const settings = useSettings();
-  const theme = BOARD_THEMES[settings.boardTheme as keyof typeof BOARD_THEMES] ?? BOARD_THEMES.mono;
   const [clock] = useState(() => new Animated.Value(0));
   // Changes every few frames while the lightning is on, so the bolts crackle.
   const [crackle, setCrackle] = useState(1);
@@ -149,7 +142,7 @@ export function MemeRage({
     Animated.timing(clock, { toValue: END, duration: END, easing: Easing.linear, useNativeDriver: true }).start();
     let zap: ReturnType<typeof setInterval> | undefined;
     const timers = [
-      ...[F1, L, F2, F3].map((ms) => setTimeout(() => playSound('boom'), ms)),
+      ...[F1, L, F2].map((ms) => setTimeout(() => playSound('boom'), ms)),
       setTimeout(() => onBlank?.(), F1 + 100),
       setTimeout(() => {
         zap = setInterval(() => setCrackle((c) => c + 1), 55);
@@ -166,9 +159,9 @@ export function MemeRage({
   }, [clock, onBlank, onHit, onDone]);
 
   const at = (input: number[], output: number[]) => clock.interpolate({ inputRange: input, outputRange: output, extrapolate: 'clamp' });
-  const white = at([F1 - 1, F1, F1 + 300, F1 + 1000, F2 - 1, F2, F2 + 300, F2 + 1200, F3 - 1, F3, F3 + 300, F3 + 1100], [0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0]);
+  const white = at([F1 - 1, F1, F1 + 300, F1 + 1000, F2 - 1, F2, F2 + 300, F2 + 1100], [0, 1, 1, 0, 0, 1, 1, 0]);
+  // Behind the last flash: black, which shows as the flash fades, then lifts off the game.
   const black = at([F2 - 1, F2, END - 500, END], [0, 1, 1, 0]);
-  const rooks = at([F2 - 1, F2, F3, F3 + 1], [0, 1, 1, 0]);
   const eyeGlow = at([F1 + 150, F1 + 250], [0, 1]);
   const beam = at([L - 1, L, LE - 150, LE], [0, 1, 1, 0]);
   const boom = at([L, L + 800], [0, 1]);
@@ -253,19 +246,7 @@ export function MemeRage({
           );
         })}
       </View>
-      {/* Black screen with a board full of rooks (the other side keeps only its king, top left). */}
       <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: '#000000', opacity: black }]} />
-      <Animated.View pointerEvents="none" style={{ position: 'absolute', left: board.x, top: board.y, width: board.size, height: board.size, opacity: rooks }}>
-        {Array.from({ length: 64 }, (_, i) => {
-          const col = i % 8;
-          const row = Math.floor(i / 8);
-          return (
-            <View key={i} style={{ position: 'absolute', left: col * sq, top: row * sq, width: sq, height: sq, backgroundColor: (col + row) % 2 === 0 ? theme.light : theme.dark }}>
-              <PieceIcon code={i === 0 ? `${rookColor === 'w' ? 'b' : 'w'}k` : `${rookColor}r`} size={sq} />
-            </View>
-          );
-        })}
-      </Animated.View>
       <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: '#FFFFFF', opacity: white }]} />
     </FullScreen>
   );

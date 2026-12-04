@@ -577,7 +577,6 @@ export default function ReviewScreen() {
         orientation={orientation}
         target={move.uci.slice(2, 4)}
         who={coach.who}
-        rookColor={move.color}
         onBlank={blankRage}
         onHit={hitRage}
         onDone={endRage}

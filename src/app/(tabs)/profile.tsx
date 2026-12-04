@@ -314,7 +314,7 @@ export default function Profile() {
       visible={info === 'memes'}
       title={t('Meme moments')}
       message={t(
-        'Make a blunder with your coach watching (in a coach game or in game review) and the coach loses it: it swears at you, fires lasers from its eyes and fills the board with rooks. Miss a checkmate in one (against a bot or in a coach game) and the lights go out for a little horror moment. Turn it off for normal, family-friendly games.',
+        'Make a blunder with your coach watching (in a coach game or in game review) and the coach loses it: it swears at you and fires lasers from its eyes. Miss a checkmate in one (against a bot or in a coach game) and the lights go out for a little horror moment. Turn it off for normal, family-friendly games.',
       )}
       options={[]}
       cancelLabel={t('Got it')}

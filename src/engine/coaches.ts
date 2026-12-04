@@ -474,7 +474,7 @@ export function allCoachVoiceLines(): { key: string; who: string; text: string }
       (DETAIL_VARIANTS[id] ?? []).forEach((t, i) => out.push({ key: `${c.id}-detail.${id}-${i + 1}`, who: c.id, text: t }));
     }
     // Meme moments: screamed, in the furious voice.
-    (COACH_RAGE[c.id] ?? []).forEach((text, i) => out.push({ key: `${c.id}-memerage-${i}`, who: `${c.id}-angry`, text }));
+    (COACH_RAGE[c.id] ?? []).forEach((text, i) => out.push({ key: `${c.id}-memerage-${i}`, who: c.id, text }));
     // Blunders are screamed: the brutal blunder lines, and a second, screamed recording of the
     // brutal explanations ("roastrage"), use the coach's furious voice (make-voices.py: "<id>-angry").
     // Everything else keeps the normal voice.

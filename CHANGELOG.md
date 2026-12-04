@@ -45,6 +45,9 @@ before that is written down here from the work log, because no copies of the old
 - The horror moment also plays in **game review**, on your move that let a mate in one slip
   (instead of the laser rage). After a horror moment the coach no longer explains that move, in
   review or in a coach game: the game just goes on.
+- Coach rage: the board full of rooks is gone (it didn't make sense); after the lightning there's
+  one last white flash fading to black, then back to the game. The coach now says "Fuck you."
+  flat and calm in its normal voice, like in the clip, instead of screaming it.
 
 ## 30 November 2026
 - **Bot pictures** and **Bot chat** switches in Me → settings. Turn off the bots' portraits (a letter
