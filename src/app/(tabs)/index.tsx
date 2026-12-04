@@ -3,15 +3,16 @@ import { router } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Chess } from 'chess.js';
-import { B, C, themed } from '../../lib/theme';
-import { EMPTY_PATH, store, useStored, type PuzzleStats } from '../../lib/storage';
+import { B, BOARD_THEMES, C, themed } from '../../lib/theme';
+import Svg, { Path } from 'react-native-svg';
+import { EMPTY_PATH, store, useSettings, useStored, type PuzzleStats } from '../../lib/storage';
 import { DEFAULT_TIME_CONTROL } from '../../lib/clock';
-import { Board } from '../../components/Board';
+import { PieceIcon } from '../../components/PieceIcon';
 import { Pressable } from '../../components/Press';
 import { PressSlab, Rise, Text, useWide } from '../../components/ui';
 import { useMyRating } from '../../lib/rating';
 import { LESSONS, currentLessonId, liveStreak, tx } from '../../lib/path';
-import { dailyPuzzle, type Puzzle } from '../../lib/puzzles';
+import { dailyPuzzle, themeLabel, type Puzzle } from '../../lib/puzzles';
 import { t } from '../../lib/i18n';
 
 const STATS0: PuzzleStats = { rating: 1200, solved: 0, failed: 0, streak: 0, bestStreak: 0, seen: [] };
@@ -49,6 +50,9 @@ export default function Home() {
           MonoMate
         </Text>
         <View style={styles.streak}>
+          <Svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke={C.ink} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+            <Path d="M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-3 2-5 5-5 8 0 4 3 7 7 7z" />
+          </Svg>
           <Text style={styles.streakText}>{streak === 1 ? t('1 DAY') : t('{n} DAYS', { n: streak })}</Text>
         </View>
       </View>
@@ -121,7 +125,7 @@ export default function Home() {
       <Rise index={3} style={styles.pair}>
         <PressSlab onPress={go.bots} outerStyle={{ flex: 1 }} style={styles.tile}>
           <Text style={styles.tileTitle}>{t('PLAY BOTS')}</Text>
-          <Text style={styles.sub}>{t('10 opponents · 100 to 2700')}</Text>
+          <Text style={styles.sub}>{t('10 bots · 100 to 2700')}</Text>
         </PressSlab>
         <PressSlab onPress={go.coach} outerStyle={{ flex: 1 }} style={styles.tile}>
           <Text style={styles.tileTitle}>{t('PLAY WITH COACH')}</Text>
@@ -184,7 +188,7 @@ function LearnCard({ wide }: { wide?: boolean }) {
         {tx(lesson.title)}
       </Text>
       <Text style={styles.cardLabel}>{t('LESSON {n} OF {m}', { n: n + 1, m: unit.lessons.length })}</Text>
-      <View style={[styles.nodes, wide && { flexWrap: 'nowrap' }]}>
+      <View style={[styles.nodes, wide && { flexWrap: 'nowrap', width: 300 }]}>
         {unit.lessons.map((l) => {
           const done = !!progress.done[l.id];
           const now = l.id === lesson.id;
@@ -218,20 +222,31 @@ function PuzzleCard({ stats, wide }: { stats: PuzzleStats; wide?: boolean }) {
   }, []);
   const solved = !!daily && stats.seen.includes(daily.id);
   const toMove = daily ? new Chess(daily.fen).turn() : 'w';
-  const size = Math.floor(Math.max(0, Math.min(box.w, box.h)) / 8) * 8;
+  // On a phone the label sits right under the board, inside the same space.
+  const size = Math.floor(Math.max(0, Math.min(box.w, box.h - (wide ? 0 : 30))) / 8) * 8;
+  // "Mate in 2 · White": the puzzle's main theme and who moves.
+  const mate = daily?.themes.find((x) => /^mateIn\d$/.test(x));
+  const theme = mate ?? daily?.themes.map(themeLabel).find((x) => x);
+  const side = toMove === 'w' ? t('White') : t('Black');
+  const line = (
+    <Text style={[styles.puzzleLine, wide && { fontSize: 22, textAlign: 'left' }]} numberOfLines={1}>
+      {theme ? `${mate ? themeLabel(mate) : theme} · ${side}` : toMove === 'w' ? t('White to move') : t('Black to move')}
+    </Text>
+  );
   return (
     <PressSlab onPress={go.daily} outerStyle={{ flex: 1 }} style={[styles.card, wide && { flexDirection: 'row', gap: 20 }]}>
       {!wide && <Text style={styles.cardLabel}>{t('DAILY PUZZLE')}</Text>}
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }} onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: wide ? 'center' : 'flex-start', gap: 8, paddingTop: wide ? 0 : 4 }} onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
         {daily && size > 0 ? (
-          <Board fen={daily.fen} size={size} orientation={toMove} lastMove={daily.lastMove ? { from: daily.lastMove.slice(0, 2), to: daily.lastMove.slice(2, 4) } : null} hideLastMoveArrow />
+          <MiniBoard fen={daily.fen} size={size} flip={toMove === 'b'} />
         ) : (
           <Text style={styles.cardLabel}>{daily === null ? t('Needs internet') : '…'}</Text>
         )}
+        {!wide && line}
       </View>
       <View style={wide ? { flex: 1, gap: 8 } : { gap: 6 }}>
         {wide && <Text style={styles.cardLabel}>{t('DAILY PUZZLE')}</Text>}
-        <Text style={[styles.puzzleLine, wide && { fontSize: 22 }]}>{toMove === 'w' ? t('White to move') : t('Black to move')}</Text>
+        {wide && line}
         <View style={[styles.cardBtn, { marginTop: wide ? 'auto' : 0 }]}>
           <Text style={styles.cardBtnText}>{solved ? t('SOLVED ✓') : t('SOLVE →')}</Text>
         </View>
@@ -240,12 +255,36 @@ function PuzzleCard({ stats, wide }: { stats: PuzzleStats; wide?: boolean }) {
   );
 }
 
+/** A small, plain board for the home card: squares and pieces only (no coordinates, no arrows). */
+function MiniBoard({ fen, size, flip }: { fen: string; size: number; flip: boolean }) {
+  const settings = useSettings();
+  const th = BOARD_THEMES[settings.boardTheme] ?? BOARD_THEMES.mono;
+  const rows = new Chess(fen).board();
+  const sq = (size - 2 * B.w) / 8;
+  return (
+    <View style={{ width: size, height: size, borderWidth: B.w, borderColor: C.border }}>
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((r) => (
+        <View key={r} style={{ flexDirection: 'row' }}>
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((f) => {
+            const p = rows[flip ? 7 - r : r][flip ? 7 - f : f];
+            return (
+              <View key={f} style={{ width: sq, height: sq, backgroundColor: (r + f) % 2 ? th.dark : th.light, alignItems: 'center', justifyContent: 'center' }}>
+                {p && <PieceIcon code={p.color + p.type} size={sq * 0.92} />}
+              </View>
+            );
+          })}
+        </View>
+      ))}
+    </View>
+  );
+}
+
 const styles = themed(() =>
   StyleSheet.create({
     wrap: { flexGrow: 1, padding: 16, paddingBottom: 18, gap: 14 },
     headRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     hero: { fontSize: 32, lineHeight: 36, fontWeight: '700', letterSpacing: -0.8, flexShrink: 1 },
-    streak: { borderWidth: B.w, borderColor: C.border, paddingVertical: 5, paddingHorizontal: 10 },
+    streak: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: B.w, borderColor: C.border, paddingVertical: 5, paddingHorizontal: 10 },
     streakText: { fontFamily: 'mono', fontWeight: '700', fontSize: 12, letterSpacing: 1 },
     ratingBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 8, paddingHorizontal: 14 },
     ratingLeft: { flexDirection: 'row', alignItems: 'baseline', gap: 10 },
@@ -257,7 +296,7 @@ const styles = themed(() =>
     cardUnit: { fontFamily: 'mono', fontSize: 10, letterSpacing: 0.6 },
     cardTitle: { fontSize: 18, lineHeight: 21, fontWeight: '700' },
     nodes: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 4 },
-    node: { width: 36, height: 36, borderWidth: B.w, borderColor: C.border, alignItems: 'center', justifyContent: 'center' },
+    node: { flexBasis: '28%', flexGrow: 1, height: 38, borderWidth: B.w, borderColor: C.border, alignItems: 'center', justifyContent: 'center' },
     nodeGlyph: { fontSize: 18, lineHeight: 22 },
     bar: { height: 10, borderWidth: B.w, borderColor: C.border, marginTop: 4, flexDirection: 'row' },
     barFill: { backgroundColor: C.accent },

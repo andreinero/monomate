@@ -36,6 +36,7 @@ const de: Record<string, string> = {
   'LEARNING PATH': 'LERNPFAD',
   'LESSON {n} OF {m}': 'LEKTION {n} VON {m}',
   'Tips as you play': 'Tipps beim Spielen',
+  '10 bots · 100 to 2700': '10 Bots · 100 bis 2700',
   'Needs internet': 'Braucht Internet',
   'White to move': 'Weiß am Zug',
   'Black to move': 'Schwarz am Zug',

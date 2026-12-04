@@ -84,6 +84,9 @@ before that is written down here from the work log, because no copies of the old
   with Coach, and small tiles for Pass & Play, Chess Clock and Chess.com Review. It fills the
   phone screen without scrolling; on wide screens it is two columns (play on the left, learning
   path and daily puzzle on the right). The Analysis board stays in its tab.
+- Home screen brought in line with the design: a flame next to the streak, the daily puzzle on a
+  clean little board (no coordinates) with its theme right under it ("Mate in 2 · White"), the
+  next lessons as a full-width grid of icons, and a shorter Play Bots line.
 
 ## 30 November 2026
 - **Bot pictures** and **Bot chat** switches in Me → settings. Turn off the bots' portraits (a letter
