@@ -1,4 +1,4 @@
-"""Builds the "ghost" pictures for the horror ending (Meme moments): each bot's surprised portrait,
+"""Builds the "ghost" pictures for the horror moment (Meme moments): each bot's and coach's surprised portrait,
 turned into a warped grey ghost floating in the dark, like the bot's picture in the meme clip.
 
 - colours inverted: pale lines on black;
@@ -18,7 +18,8 @@ from scipy.ndimage import map_coordinates
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'assets', 'portraits')
 OUT = os.path.join(ROOT, 'assets', 'portraits', 'ghost')
-BOTS = ['biscuit', 'pip', 'rosa', 'theo', 'juno', 'marcus', 'ingrid', 'kenji', 'vex', 'titan']
+# The bots, and the coaches (in coach games the coach turns into the ghost).
+BOTS = ['biscuit', 'pip', 'rosa', 'theo', 'juno', 'marcus', 'ingrid', 'kenji', 'vex', 'titan', 'sage', 'bolt', 'nova', 'knox']
 SIZE = 320
 
 # The stretch: output point (u, v) shows drawing point (0.5 + (u - 0.5) * SQUEEZE, TOP + v * SPAN).

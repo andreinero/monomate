@@ -151,7 +151,9 @@ function GameScreenInner() {
       // Let your piece land first: the lights go out with its clack.
       await new Promise((resolve) => setTimeout(resolve, 240));
       const fen = chess.fen();
-      const [spot, cap] = await Promise.all([measureRage(boardRef.current, botFaceRef.current), measure(capRef.current)]);
+      // The ghost is the coach in coach games, the bot in bot games.
+      const faceView = mode === 'coach' ? faceRef.current : botFaceRef.current;
+      const [spot, cap] = await Promise.all([measureRage(boardRef.current, faceView), measure(capRef.current)]);
       if (!spot || !alive.current) return;
       const m = material(fen);
       const captured = cap && m.taken[playerColor].length ? { x: cap.x, y: cap.y, pieces: m.taken[playerColor], color: playerColor, lead: m.lead[playerColor] } : null;
@@ -160,7 +162,7 @@ function GameScreenInner() {
       await new Promise((resolve) => setTimeout(resolve, HORROR_MS));
       if (alive.current) setHorror(null);
     },
-    [chess, playerColor],
+    [chess, mode, playerColor],
   );
   const [hello] = useState(() => line(coach, 'hello'));
   const [coachChips, setCoachChips] = useState<string[]>([]);
@@ -421,8 +423,10 @@ function GameScreenInner() {
       if (!mv) return;
       if (mode === 'local') return;
 
-      // Meme moments: you had a checkmate in one against the bot and played something else.
-      if (mode === 'bot' && memes && !over.current && missedMateInOne(fenBefore)) {
+      // Meme moments: you had a checkmate in one and played something else (bot and coach games).
+      // The horror moment then replaces the coach's blunder rage, so the two never come together.
+      const haunted = (mode === 'bot' || mode === 'coach') && memes && !over.current && missedMateInOne(fenBefore);
+      if (haunted) {
         setThinking(true);
         await showHorror(mv.to);
         if (!alive.current) return;
@@ -469,7 +473,7 @@ function GameScreenInner() {
           // Meme moments: on a blunder the coach loses it, like in the meme clip: it says "Fuck you!",
           // the screen flashes, lightning from its eyes blows up the piece you just moved, and the
           // board fills with rooks. Then it explains as usual.
-          if (classification === 'blunder' && memes) {
+          if (classification === 'blunder' && memes && !haunted) {
             const scream = rageLine(coach);
             if (scream) say(scream, 'surprised', { interrupt: true });
             await showRage(mv.to);
@@ -723,7 +727,8 @@ function GameScreenInner() {
     ) : null;
   const coachBubble =
     mode === 'coach' ? (
-      <ScrollView style={wide ? styles.coachBoxWide : styles.coachBox} contentContainerStyle={{ paddingTop: 6, paddingBottom: 6 }}>
+      // In the horror moment the bubble disappears (only the coach's ghostly face is left).
+      <ScrollView style={[wide ? styles.coachBoxWide : styles.coachBox, horror && { opacity: 0 }]} contentContainerStyle={{ paddingTop: 6, paddingBottom: 6 }}>
         <SpeechBubble
           name={coach.name}
           who={coach.who}
@@ -843,7 +848,7 @@ function GameScreenInner() {
           fen={horror.fen}
           botColor={playerColor === 'w' ? 'b' : 'w'}
           markSquare={horror.markSquare}
-          who={botWho}
+          who={mode === 'coach' ? coach.who : botWho}
         />
       )}
       {rage && (

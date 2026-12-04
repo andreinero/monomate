@@ -125,8 +125,8 @@ const de: Record<string, string> = {
   'Bot pictures': 'Bot-Bilder',
   'Bot chat': 'Bot-Sprüche',
   'Meme moments': 'Meme-Momente',
-  'Make a blunder with your coach watching (in a coach game or in game review) and the coach loses it: it swears at you, fires lasers from its eyes and fills the board with rooks. Miss a checkmate in one against a bot and the lights go out for a little horror moment. Turn it off for normal, family-friendly games.':
-    'Machst du einen Patzer, während dein Coach zuschaut (in einer Coach-Partie oder in der Analyse), rastet er aus: Er flucht dich an, schießt Laser aus seinen Augen und füllt das Brett mit Türmen. Verpasst du gegen einen Bot ein Matt in einem Zug, geht das Licht aus – für einen kleinen Horror-Moment. Schalte es aus für normale, familienfreundliche Partien.',
+  'Make a blunder with your coach watching (in a coach game or in game review) and the coach loses it: it swears at you, fires lasers from its eyes and fills the board with rooks. Miss a checkmate in one (against a bot or in a coach game) and the lights go out for a little horror moment. Turn it off for normal, family-friendly games.':
+    'Machst du einen Patzer, während dein Coach zuschaut (in einer Coach-Partie oder in der Analyse), rastet er aus: Er flucht dich an, schießt Laser aus seinen Augen und füllt das Brett mit Türmen. Verpasst du ein Matt in einem Zug (gegen einen Bot oder in einer Coach-Partie), geht das Licht aus – für einen kleinen Horror-Moment. Schalte es aus für normale, familienfreundliche Partien.',
   'Bots greet you, comment on the game and say something when it ends, in text and with their voice. Turn it off for quiet games against bots. Your coach keeps talking in coach games.':
     'Bots begrüßen dich, kommentieren die Partie und sagen am Ende etwas – als Text und mit ihrer Stimme. Schalte es aus für ruhige Partien gegen Bots. Dein Coach redet in Coach-Partien weiter.',
   'Show legal moves': 'Mögliche Züge zeigen',

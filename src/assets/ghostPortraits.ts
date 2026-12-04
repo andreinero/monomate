@@ -1,4 +1,4 @@
-// The horror ending's ghost pictures: each bot's portrait, inverted and warped.
+// The horror moment's ghost pictures: each bot's and coach's portrait, inverted and warped.
 // Built by scripts/make-ghost-portraits.py.
 export const GHOSTS = {
   biscuit: require('../../assets/portraits/ghost/biscuit.png'),
@@ -11,4 +11,8 @@ export const GHOSTS = {
   kenji: require('../../assets/portraits/ghost/kenji.png'),
   vex: require('../../assets/portraits/ghost/vex.png'),
   titan: require('../../assets/portraits/ghost/titan.png'),
+  sage: require('../../assets/portraits/ghost/sage.png'),
+  bolt: require('../../assets/portraits/ghost/bolt.png'),
+  nova: require('../../assets/portraits/ghost/nova.png'),
+  knox: require('../../assets/portraits/ghost/knox.png'),
 } as const;

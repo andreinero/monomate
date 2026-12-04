@@ -39,6 +39,9 @@ before that is written down here from the work log, because no copies of the old
   closest (a dense, pulsing low band with eerie notes above). Credited in Me → settings and the README.
 - Creepier horror music: 10 seconds of "The Dread" by Kevin MacLeod (CC BY 4.0), the most
   dissonant of the 123 eerie tracks (a dark drone with clashing tones), instead of "Satiate".
+- The horror moment now also comes in **coach games**: miss a mate in one and the lights go out,
+  with the coach's picture turning into the ghost. (If that move was also a blunder, you get the
+  horror moment instead of the laser rage, never both.)
 
 ## 30 November 2026
 - **Bot pictures** and **Bot chat** switches in Me → settings. Turn off the bots' portraits (a letter
