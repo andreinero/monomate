@@ -53,6 +53,9 @@ before that is written down here from the work log, because no copies of the old
 - The coach's rage is now a rare surprise: only about 1 blunder in 5 sets it off, and only in
   coach games (no longer in game review). After the rage the coach says nothing more about that
   move (no explanation, no retry); the game just goes on.
+- Coach rage: much more fire and lightning, made to look as cheap and over the top as the meme
+  clip. Fat bundles of crackling lightning from both eyes with forks and stray strikes, a big,
+  ragged, flickering fireball with flame tongues, smoke and sparks, and it lasts longer.
 
 ## 30 November 2026
 - **Bot pictures** and **Bot chat** switches in Me → settings. Turn off the bots' portraits (a letter
