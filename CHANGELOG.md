@@ -87,6 +87,10 @@ before that is written down here from the work log, because no copies of the old
 - Home screen brought in line with the design: a flame next to the streak, the daily puzzle on a
   clean little board (no coordinates) with its theme right under it ("Mate in 2 · White"), the
   next lessons as a full-width grid of icons, and a shorter Play Bots line.
+- **Settings in one place:** a new Settings screen, opened with the gear on the home screen and at
+  the top of the Me tab. Theme and board, language and sound, your coach (with the coach
+  switches), board and games, bots and online, reset and credits. The Me tab now only shows
+  you: profile, Lichess and chess.com, rating, stats, bots defeated and your games.
 
 ## 30 November 2026
 - **Bot pictures** and **Bot chat** switches in Me → settings. Turn off the bots' portraits (a letter

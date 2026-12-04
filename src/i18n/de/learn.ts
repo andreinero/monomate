@@ -30,6 +30,12 @@ const de: Record<string, string> = {
   '{right} of {total} right the first time': '{right} von {total} beim ersten Versuch richtig',
   'You need {n} to pass.': 'Zum Bestehen brauchst du {n}.',
   'Back to the path': 'Zurück zum Pfad',
+  // Settings screen
+  SETTINGS: 'EINSTELLUNGEN',
+  Settings: 'Einstellungen',
+  'Language and sound': 'Sprache und Ton',
+  'Board and games': 'Brett und Partien',
+  'Bots and online': 'Bots und online',
   // Home screen
   '1 DAY': '1 TAG',
   '{n} DAYS': '{n} TAGE',

@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { router } from 'expo-router';
+import { SettingsButton } from '../../components/SettingsButton';
 import { Tabs } from 'expo-router/tabs';
 import { store } from '../../lib/storage';
 import { tap } from '../../lib/haptics';
@@ -46,7 +47,7 @@ export default function TabsLayout() {
       <Tabs.Screen name="puzzles" options={{ title: t('PUZZLES'), tabBarIcon: icon('♝') }} />
       <Tabs.Screen name="learn" options={{ title: t('LEARN'), tabBarIcon: icon('♛') }} />
       <Tabs.Screen name="analysis" options={{ title: t('ANALYSIS'), tabBarIcon: icon('♜') }} />
-      <Tabs.Screen name="profile" options={{ title: t('ME'), tabBarIcon: icon('♚') }} />
+      <Tabs.Screen name="profile" options={{ title: t('ME'), tabBarIcon: icon('♚'), headerRight: () => <View style={{ marginRight: 12 }}><SettingsButton bordered={false} /></View> }} />
     </Tabs>
   );
 }

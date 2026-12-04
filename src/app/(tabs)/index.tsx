@@ -8,6 +8,7 @@ import Svg, { Path } from 'react-native-svg';
 import { EMPTY_PATH, store, useSettings, useStored, type PuzzleStats } from '../../lib/storage';
 import { DEFAULT_TIME_CONTROL } from '../../lib/clock';
 import { PieceIcon } from '../../components/PieceIcon';
+import { SettingsButton } from '../../components/SettingsButton';
 import { Pressable } from '../../components/Press';
 import { PressSlab, Rise, Text, useWide } from '../../components/ui';
 import { useMyRating } from '../../lib/rating';
@@ -49,11 +50,14 @@ export default function Home() {
         <Text style={styles.hero} numberOfLines={1}>
           MonoMate
         </Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
         <View style={styles.streak}>
           <Svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke={C.ink} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
             <Path d="M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-3 2-5 5-5 8 0 4 3 7 7 7z" />
           </Svg>
           <Text style={styles.streakText}>{streak === 1 ? t('1 DAY') : t('{n} DAYS', { n: streak })}</Text>
+        </View>
+        <SettingsButton />
         </View>
       </View>
       <PressSlab onPress={() => router.push('/profile')} style={styles.ratingBar}>
@@ -284,7 +288,7 @@ const styles = themed(() =>
     wrap: { flexGrow: 1, padding: 16, paddingBottom: 18, gap: 14 },
     headRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     hero: { fontSize: 32, lineHeight: 36, fontWeight: '700', letterSpacing: -0.8, flexShrink: 1 },
-    streak: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: B.w, borderColor: C.border, paddingVertical: 5, paddingHorizontal: 10 },
+    streak: { height: 36, flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: B.w, borderColor: C.border, paddingHorizontal: 10 },
     streakText: { fontFamily: 'mono', fontWeight: '700', fontSize: 12, letterSpacing: 1 },
     ratingBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 8, paddingHorizontal: 14 },
     ratingLeft: { flexDirection: 'row', alignItems: 'baseline', gap: 10 },

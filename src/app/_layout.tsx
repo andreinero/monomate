@@ -78,6 +78,7 @@ export default function RootLayout() {
             <Stack.Screen name="puzzle-themes" options={{ title: t('PUZZLE THEMES') }} />
             <Stack.Screen name="opening" options={{ title: t('OPENING') }} />
             <Stack.Screen name="lesson" options={{ title: t('LESSON') }} />
+            <Stack.Screen name="settings" options={{ title: t('SETTINGS') }} />
             <Stack.Screen name="opening-family" options={{ title: t('OPENINGS') }} />
             <Stack.Screen name="online" options={{ title: t('PLAY ONLINE') }} />
             <Stack.Screen name="avatar" options={{ title: t('YOUR AVATAR') }} />
