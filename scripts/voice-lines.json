@@ -845,6 +845,31 @@
   "text": "I know this opening well. Play it thoughtfully."
  },
  {
+  "key": "sage-took-0",
+  "who": "sage",
+  "text": "A capture. Can you take back?"
+ },
+ {
+  "key": "sage-took-1",
+  "who": "sage",
+  "text": "They took a piece. Check what you can recapture."
+ },
+ {
+  "key": "sage-took-2",
+  "who": "sage",
+  "text": "Material changed hands. Count before you move."
+ },
+ {
+  "key": "sage-recapture-0",
+  "who": "sage",
+  "text": "They took back. Count the material."
+ },
+ {
+  "key": "sage-recapture-1",
+  "who": "sage",
+  "text": "A trade. Now find your next plan."
+ },
+ {
   "key": "sage-review.great-0",
   "who": "sage",
   "text": "An outstanding game."
@@ -3655,6 +3680,46 @@
   "text": "Hint requested. Dignity abandoned, I see."
  },
  {
+  "key": "sage-roast.took-0",
+  "who": "sage",
+  "text": "They’ve nicked something, darling. Can you take it back, or is that too much to ask?"
+ },
+ {
+  "key": "sage-roast.took-1",
+  "who": "sage",
+  "text": "A capture. Do check whether you can recapture, for once."
+ },
+ {
+  "key": "sage-roast.took-2",
+  "who": "sage",
+  "text": "Well, they’ve helped themselves. See if you can return the favour."
+ },
+ {
+  "key": "sage-roast.took-3",
+  "who": "sage",
+  "text": "Something of yours just left the board. Look for a take-back, dear."
+ },
+ {
+  "key": "sage-roast.recapture-0",
+  "who": "sage",
+  "text": "They took back. Count the bloody material, darling."
+ },
+ {
+  "key": "sage-roast.recapture-1",
+  "who": "sage",
+  "text": "A trade. Fewer pieces, fewer ways for you to cock it up."
+ },
+ {
+  "key": "sage-roast.recapture-2",
+  "who": "sage",
+  "text": "They recaptured. Don’t look so surprised."
+ },
+ {
+  "key": "sage-roast.recapture-3",
+  "who": "sage",
+  "text": "Swap done. Now do something useful with it, for heaven’s sake."
+ },
+ {
   "key": "sage-roastdetail.hang.p-0",
   "who": "sage",
   "text": "This leaves your pawn hanging like a fucking pinata."
@@ -5408,6 +5473,31 @@
   "key": "bolt-opening-9",
   "who": "bolt",
   "text": "Famous opening, champ! Show your skills!"
+ },
+ {
+  "key": "bolt-took-0",
+  "who": "bolt",
+  "text": "They grabbed something! Can you hit back?"
+ },
+ {
+  "key": "bolt-took-1",
+  "who": "bolt",
+  "text": "Ooh, a capture! Look for a recapture!"
+ },
+ {
+  "key": "bolt-took-2",
+  "who": "bolt",
+  "text": "They took a piece! Fight back, champ!"
+ },
+ {
+  "key": "bolt-recapture-0",
+  "who": "bolt",
+  "text": "They took back! Trade done, keep rolling!"
+ },
+ {
+  "key": "bolt-recapture-1",
+  "who": "bolt",
+  "text": "Swap complete! What’s next, champ?"
  },
  {
   "key": "bolt-review.great-0",
@@ -8220,6 +8310,46 @@
   "text": "Fine, I'll draw the play, you helpless jackass."
  },
  {
+  "key": "bolt-roast.took-0",
+  "who": "bolt",
+  "text": "They snatched one, champ! Can you snatch it back?"
+ },
+ {
+  "key": "bolt-roast.took-1",
+  "who": "bolt",
+  "text": "Capture on the board! Look for a recapture, don’t just stand there!"
+ },
+ {
+  "key": "bolt-roast.took-2",
+  "who": "bolt",
+  "text": "They grabbed a piece! Hit back, damn it!"
+ },
+ {
+  "key": "bolt-roast.took-3",
+  "who": "bolt",
+  "text": "Ooh, they took something! Count it before you panic!"
+ },
+ {
+  "key": "bolt-roast.recapture-0",
+  "who": "bolt",
+  "text": "They took back! Trade done, now play some actual chess!"
+ },
+ {
+  "key": "bolt-roast.recapture-1",
+  "who": "bolt",
+  "text": "Swap complete, champ! Don’t waste the simpler position!"
+ },
+ {
+  "key": "bolt-roast.recapture-2",
+  "who": "bolt",
+  "text": "Recaptured! The crowd is unimpressed, make a move!"
+ },
+ {
+  "key": "bolt-roast.recapture-3",
+  "who": "bolt",
+  "text": "Even exchange, maybe! Count it, champ!"
+ },
+ {
   "key": "bolt-roastdetail.hang.p-0",
   "who": "bolt",
   "text": "This leaves your pawn hanging like a fucking pinata."
@@ -9973,6 +10103,31 @@
   "key": "nova-opening-9",
   "who": "nova",
   "text": "A well-known opening! Time to apply the science."
+ },
+ {
+  "key": "nova-took-0",
+  "who": "nova",
+  "text": "They captured something. Can you take back?"
+ },
+ {
+  "key": "nova-took-1",
+  "who": "nova",
+  "text": "A capture! Let’s see if you can recapture."
+ },
+ {
+  "key": "nova-took-2",
+  "who": "nova",
+  "text": "Pieces are coming off. Count carefully!"
+ },
+ {
+  "key": "nova-recapture-0",
+  "who": "nova",
+  "text": "They recaptured. Fair enough!"
+ },
+ {
+  "key": "nova-recapture-1",
+  "who": "nova",
+  "text": "A trade! The position just got simpler."
  },
  {
   "key": "nova-review.great-0",
@@ -12785,6 +12940,46 @@
   "text": "Answer served. Now obey the arrow."
  },
  {
+  "key": "nova-roast.took-0",
+  "who": "nova",
+  "text": "They captured something! Can you take back, or is that beyond you?"
+ },
+ {
+  "key": "nova-roast.took-1",
+  "who": "nova",
+  "text": "A piece left the board! Recapture if your brain allows!"
+ },
+ {
+  "key": "nova-roast.took-2",
+  "who": "nova",
+  "text": "Capture detected! Look for a take-back, test subject!"
+ },
+ {
+  "key": "nova-roast.took-3",
+  "who": "nova",
+  "text": "They took one! Analyze before you do something stupid!"
+ },
+ {
+  "key": "nova-roast.recapture-0",
+  "who": "nova",
+  "text": "They recaptured! Fascinating. Now count the damn material!"
+ },
+ {
+  "key": "nova-roast.recapture-1",
+  "who": "nova",
+  "text": "Trade complete! Simpler board, fewer ways for you to screw up!"
+ },
+ {
+  "key": "nova-roast.recapture-2",
+  "who": "nova",
+  "text": "They took back! Predictable. Your move, genius!"
+ },
+ {
+  "key": "nova-roast.recapture-3",
+  "who": "nova",
+  "text": "Exchange done! Try not to ruin the cleaner position!"
+ },
+ {
   "key": "nova-roastdetail.hang.p-0",
   "who": "nova",
   "text": "This leaves your pawn hanging like a fucking pinata."
@@ -14538,6 +14733,31 @@
   "key": "knox-opening-9",
   "who": "knox",
   "text": "Opening identified. Develop fast. Castle."
+ },
+ {
+  "key": "knox-took-0",
+  "who": "knox",
+  "text": "Enemy capture, recruit. Can you take back?"
+ },
+ {
+  "key": "knox-took-1",
+  "who": "knox",
+  "text": "They took a piece. Assess and respond."
+ },
+ {
+  "key": "knox-took-2",
+  "who": "knox",
+  "text": "Contact on the board. Recapture if you can."
+ },
+ {
+  "key": "knox-recapture-0",
+  "who": "knox",
+  "text": "They took back. Exchange complete."
+ },
+ {
+  "key": "knox-recapture-1",
+  "who": "knox",
+  "text": "Trade done, recruit. Next objective."
  },
  {
   "key": "knox-review.great-0",
@@ -17348,6 +17568,46 @@
   "key": "knox-roast.hint-20",
   "who": "knox",
   "text": "Fine, recruit. Pay attention this fucking time."
+ },
+ {
+  "key": "knox-roast.took-0",
+  "who": "knox",
+  "text": "Enemy took a piece, recruit! Can you take back?"
+ },
+ {
+  "key": "knox-roast.took-1",
+  "who": "knox",
+  "text": "Capture on the board, maggot! Look for a recapture!"
+ },
+ {
+  "key": "knox-roast.took-2",
+  "who": "knox",
+  "text": "They grabbed something! Hit back if you can, damn it!"
+ },
+ {
+  "key": "knox-roast.took-3",
+  "who": "knox",
+  "text": "Contact, recruit! Count the losses and respond!"
+ },
+ {
+  "key": "knox-roast.recapture-0",
+  "who": "knox",
+  "text": "They took back, recruit! Count the damn material!"
+ },
+ {
+  "key": "knox-roast.recapture-1",
+  "who": "knox",
+  "text": "Exchange complete, maggot! Next objective!"
+ },
+ {
+  "key": "knox-roast.recapture-2",
+  "who": "knox",
+  "text": "Trade done! Don’t stand there admiring it!"
+ },
+ {
+  "key": "knox-roast.recapture-3",
+  "who": "knox",
+  "text": "Recapture confirmed! Move out, recruit!"
  },
  {
   "key": "knox-roastdetail.hang.p-0",

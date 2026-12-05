@@ -39,7 +39,7 @@ const cap = (cp: number) => Math.max(-2000, Math.min(2000, cp));
  * when you are winning. Chatty bots (Whiskas) also comment on checks and captures, and now and
  * then just muse. Apart from gloating, never more often than every other move.
  */
-export function botReaction(bot: Bot, mv: Move, playerMove: Move | undefined, movesSinceTalk: number, view?: BotView): BotTalkKind | null {
+export function botReaction(bot: Bot, mv: Move, playerMove: Move | undefined, movesSinceTalk: number, view?: BotView, botPrev?: Move): BotTalkKind | null {
   const has = (k: BotTalkKind) => !!bot.talk?.[k]?.length;
   if (view) {
     const now = cap(view.now);
@@ -53,8 +53,11 @@ export function botReaction(bot: Bot, mv: Move, playerMove: Move | undefined, mo
   if (movesSinceTalk < 2) return null;
   const piece = (p?: string) => !!p && p !== 'p';
   if (has('check') && mv.san.includes('+') && Math.random() < 0.5) return 'check';
-  if (has('capture') && piece(mv.captured) && Math.random() < 0.6) return 'capture';
-  if (has('hurt') && piece(playerMove?.captured) && Math.random() < 0.5) return 'hurt';
+  // A take-back in a trade is no triumph and no loss: no "got you!" and no "ouch" for it.
+  const botTookBack = !!playerMove?.captured && playerMove.to === mv.to;
+  const youTookBack = !!botPrev?.captured && !!playerMove && botPrev.to === playerMove.to;
+  if (has('capture') && piece(mv.captured) && !botTookBack && Math.random() < 0.6) return 'capture';
+  if (has('hurt') && piece(playerMove?.captured) && !youTookBack && Math.random() < 0.5) return 'hurt';
   if (has('move') && movesSinceTalk >= 4 && Math.random() < 0.35) return 'move';
   return null;
 }

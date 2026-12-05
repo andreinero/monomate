@@ -34,6 +34,10 @@ export type CoachLines = {
   threat: string[];
   check: string[];
   opening: string[];
+  /** Your opponent captured one of your pieces (not a take-back): neutral, never assumes it was lost for free. */
+  took: string[];
+  /** Your opponent took back after your capture. */
+  recapture: string[];
   review: { great: string[]; good: string[]; ok: string[]; bad: string[]; terrible: string[]; start: string[] };
   /** Game Review: openers for your *opponent's* moves. */
   opp: { blunder: string[]; mistake: string[]; inaccuracy: string[]; good: string[]; book: string[] };
@@ -78,6 +82,8 @@ export const COACHES: Coach[] = [
       threat: ['Careful — look at what your opponent is threatening.', 'Watch out. Something is under attack.'],
       check: ["You're in check. Find a safe way out."],
       opening: ['A fine opening. Develop your pieces and fight for the center.'],
+      took: ['A capture. Can you take back?', 'They took a piece. Check what you can recapture.', 'Material changed hands. Count before you move.'],
+      recapture: ['They took back. Count the material.', 'A trade. Now find your next plan.'],
       review: { great: ['An outstanding game.'], good: ['A really solid game.'], ok: ['A decent game, with some chances missed.'], bad: ['A tough game — but there is a lot to learn here.'], terrible: ['I’ll be honest with you: that was a very poor game. Let’s learn from it.'], start: ['Let’s start from the beginning. Tap next to step through the game.'] },
       opp: { blunder: ['Your opponent blundered here.'], mistake: ['Your opponent made a mistake here.'], inaccuracy: ['Not your opponent’s most accurate move.'], good: ['A good move by your opponent.'], book: ['Your opponent is following opening theory.'] },
     },
@@ -118,6 +124,8 @@ export const COACHES: Coach[] = [
       threat: ['Heads up! They are coming for you!', 'Defense! Something is under attack!'],
       check: ["Check! Get that king to safety, fast!"],
       opening: ['Great opening! Get those pieces in the game!'],
+      took: ['They grabbed something! Can you hit back?', 'Ooh, a capture! Look for a recapture!', 'They took a piece! Fight back, champ!'],
+      recapture: ['They took back! Trade done, keep rolling!', 'Swap complete! What’s next, champ?'],
       review: { great: ['What a performance! Absolute legend!'], good: ['Strong game, champ!'], ok: ['Not bad — but we can push harder!'], bad: ["Rough one — let's learn and come back stronger!"], terrible: ['Ouch. That game was terrible! No sugar-coating it. Let’s fix it together!'], start: ['Here we go! Tap next and let’s break it down, move by move!'] },
       opp: { blunder: ['They blundered! Huge chance for you!'], mistake: ['They slipped up there!'], inaccuracy: ['A little slip from them!'], good: ['Nice move from them — stay sharp!'], book: ['Book move from them!'] },
     },
@@ -158,6 +166,8 @@ export const COACHES: Coach[] = [
       threat: ['Interesting — your opponent is threatening something.', 'Alert! One of your pieces is under attack.'],
       check: ['Check! Let’s find the safest escape.'],
       opening: ['A classic opening. Let’s see how it develops!'],
+      took: ['They captured something. Can you take back?', 'A capture! Let’s see if you can recapture.', 'Pieces are coming off. Count carefully!'],
+      recapture: ['They recaptured. Fair enough!', 'A trade! The position just got simpler.'],
       review: { great: ['Remarkable game — nearly flawless!'], good: ['A very solid result!'], ok: ['Some good ideas, and some to improve.'], bad: ['A tricky game — but full of lessons!'], terrible: ['Honestly? That game went terribly. The good news: lots to study!'], start: ['Let’s replay the whole experiment. Tap next to begin!'] },
       opp: { blunder: ['Interesting — your opponent blundered!'], mistake: ['A mistake by your opponent. Let’s see why.'], inaccuracy: ['Your opponent was a little imprecise.'], good: ['Your opponent found a solid idea.'], book: ['Your opponent knows this opening.'] },
     },
@@ -198,6 +208,8 @@ export const COACHES: Coach[] = [
       threat: ['Threat detected. Defend.', 'Eyes up, recruit. You are under attack.'],
       check: ['Check. Move the king. Now.'],
       opening: ['Standard opening. Develop. Control the center.'],
+      took: ['Enemy capture, recruit. Can you take back?', 'They took a piece. Assess and respond.', 'Contact on the board. Recapture if you can.'],
+      recapture: ['They took back. Exchange complete.', 'Trade done, recruit. Next objective.'],
       review: { great: ['Excellent work, recruit.'], good: ['Solid. Keep that discipline.'], ok: ['Acceptable. Not good enough yet.'], bad: ['Sloppy game. We train harder tomorrow.'], terrible: ['That was terrible, recruit. Unacceptable. We start over.'], start: ['From the top. Tap next. Pay attention.'] },
       opp: { blunder: ['The enemy blundered. Punish it.'], mistake: ['Mistake from your opponent. Take advantage.'], inaccuracy: ['Sloppy move from your opponent.'], good: ['Your opponent played well there. Respect it.'], book: ['Opening theory. Nothing new.'] },
     },
@@ -320,7 +332,7 @@ export function detail(coach: Coach, id: string, chips?: string[], scream = fals
 /** Alternative wordings of the detail sentences (shared text, recorded in each coach's voice). */
 export const DETAIL_VARIANTS = detailVariants as Record<string, string[]>;
 
-type ArrayCat = 'hello' | 'inaccuracy' | 'mistake' | 'miss' | 'blunder' | 'idle' | 'win' | 'lose' | 'draw' | 'threat' | 'check' | 'opening';
+type ArrayCat = 'hello' | 'inaccuracy' | 'mistake' | 'miss' | 'blunder' | 'idle' | 'win' | 'lose' | 'draw' | 'threat' | 'check' | 'opening' | 'took' | 'recapture';
 type PraiseCat = keyof CoachLines['praise'];
 
 // ---------- Roast mode (opt-in, explicit) ----------
@@ -368,9 +380,9 @@ export const ROAST_LINES: Record<string, Record<string, string[]>> = Object.from
 export const ROAST_DETAILS = mergePools(PACKS.map((p) => p.details));
 type RoastCat =
   | 'hello' | 'praise' | 'book' | 'inaccuracy' | 'mistake' | 'blunder' | 'win' | 'lose' | 'draw'
-  | 'idle' | 'opening' | 'threat' | 'check' | 'retry' | 'hint'
+  | 'idle' | 'opening' | 'threat' | 'check' | 'retry' | 'hint' | 'took' | 'recapture'
   | 'review.ok' | 'review.bad' | 'review.terrible';
-const ROASTABLE = new Set<string>(['hello', 'inaccuracy', 'mistake', 'blunder', 'win', 'lose', 'draw', 'idle', 'opening', 'threat', 'check']);
+const ROASTABLE = new Set<string>(['hello', 'inaccuracy', 'mistake', 'blunder', 'win', 'lose', 'draw', 'idle', 'opening', 'threat', 'check', 'took', 'recapture']);
 
 /** A roast line for `cat` (with probability `chance`) when roast mode is on, else null. */
 function roast(coach: Coach, cat: RoastCat, chance = 1, maxWords?: number): Spoken | null {

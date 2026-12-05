@@ -96,6 +96,16 @@ before that is written down here from the work log, because no copies of the old
 - The horror moment now also comes, rarely, after a **blunder**: about 1 blunder in 10, in bot
   games and coach games (in coach games when the coach doesn't rage). A missed mate in one still
   always brings it.
+- **Coach comments fit the game again.** After your opponent's move the coach now reacts to
+  what really happened: a threat, a check, a capture ("They took a piece. Can you take back?"),
+  a take-back after your capture ("A trade."), or a quiet move. Opening remarks only come right
+  when a new named opening is reached, not twenty moves later (it used to say "Ah, a proper
+  opening" when the bot took your knight). New lines for all four coaches, normal and roast,
+  in English and German.
+- The coach no longer praises a move that gives away material in a won position (it called
+  hanging your queen "excellent" because your winning chances barely moved): 3+ points dropped
+  compared with the best line now counts as an inaccuracy.
+- Bots no longer gloat or complain about a plain take-back in a trade.
 - Puzzles: the buttons under the board after a wrong move no longer get cut off. Retry and
   Solution have their own row, with Close and Next / More puzzles below; the broken-looking close
   button is fixed.

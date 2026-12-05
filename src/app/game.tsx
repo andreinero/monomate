@@ -360,7 +360,8 @@ function GameScreenInner() {
         sinceTalk.current++;
         const view = seen.cp === undefined ? undefined : { now: seen.cp, before: botEval.current };
         botEval.current = seen.cp;
-        const kind = botReaction(bot, mv, chess.history({ verbose: true }).at(-2), sinceTalk.current, view);
+        const past = chess.history({ verbose: true });
+        const kind = botReaction(bot, mv, past.at(-2), sinceTalk.current, view, past.at(-3));
         const s = kind && botSays(bot, kind);
         if (s) {
           sinceTalk.current = 0;
@@ -371,10 +372,10 @@ function GameScreenInner() {
       }
       if (mv && mode === 'coach' && !chess.isGameOver()) {
         setFeedback(null);
-        const comment = coachOnOpponentMove(chess.fen(), mv.san, openingName(chess.history())?.name ?? null, coach);
+        const comment = coachOnOpponentMove(chess.fen(), mv, chess.history({ verbose: true }).at(-2), chess.history(), coach);
         // Still talking about your move: skip small talk, so the coach never lags behind the game.
         // Threats and checks are always said.
-        const urgent = comment.kind === 'threat' || comment.kind === 'check';
+        const urgent = comment.kind === 'threat' || comment.kind === 'check' || comment.kind === 'took';
         if (urgent || !isSpeaking()) say(comment, urgent ? 'surprised' : 'neutral');
         prefetchEval();
       }

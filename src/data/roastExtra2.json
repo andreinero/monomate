@@ -122,6 +122,18 @@
         "There's your clue. Even you should manage this one, surely.",
         "Ah, the arrow of shame. Off you go, then.",
         "A hint already? Good heavens, we've barely begun, you useless thing."
+      ],
+      "took": [
+        "They’ve nicked something, darling. Can you take it back, or is that too much to ask?",
+        "A capture. Do check whether you can recapture, for once.",
+        "Well, they’ve helped themselves. See if you can return the favour.",
+        "Something of yours just left the board. Look for a take-back, dear."
+      ],
+      "recapture": [
+        "They took back. Count the bloody material, darling.",
+        "A trade. Fewer pieces, fewer ways for you to cock it up.",
+        "They recaptured. Don’t look so surprised.",
+        "Swap done. Now do something useful with it, for heaven’s sake."
       ]
     },
     "bolt": {
@@ -246,6 +258,18 @@
         "The coach draws an arrow! Don't screw up the easiest play in history!",
         "Help from the sidelines! The crowd is booing, but whatever!",
         "Hint time, champ! Run where the arrow says, and hope for the best!"
+      ],
+      "took": [
+        "They snatched one, champ! Can you snatch it back?",
+        "Capture on the board! Look for a recapture, don’t just stand there!",
+        "They grabbed a piece! Hit back, damn it!",
+        "Ooh, they took something! Count it before you panic!"
+      ],
+      "recapture": [
+        "They took back! Trade done, now play some actual chess!",
+        "Swap complete, champ! Don’t waste the simpler position!",
+        "Recaptured! The crowd is unimpressed, make a move!",
+        "Even exchange, maybe! Count it, champ!"
       ]
     },
     "nova": {
@@ -370,6 +394,18 @@
         "Here's the answer, specimen! Peer review would be appalled!",
         "Arrow deployed! It has more brain cells than you!",
         "Hint! My robot assistant found it in a nanosecond!"
+      ],
+      "took": [
+        "They captured something! Can you take back, or is that beyond you?",
+        "A piece left the board! Recapture if your brain allows!",
+        "Capture detected! Look for a take-back, test subject!",
+        "They took one! Analyze before you do something stupid!"
+      ],
+      "recapture": [
+        "They recaptured! Fascinating. Now count the damn material!",
+        "Trade complete! Simpler board, fewer ways for you to screw up!",
+        "They took back! Predictable. Your move, genius!",
+        "Exchange done! Try not to ruin the cleaner position!"
       ]
     },
     "knox": {
@@ -494,6 +530,18 @@
         "There's your arrow, maggot! Now execute, damn it!",
         "Intel received, recruit! Even a cadet could read that map!",
         "Hint granted, maggot! Next time, use your own damn eyes!"
+      ],
+      "took": [
+        "Enemy took a piece, recruit! Can you take back?",
+        "Capture on the board, maggot! Look for a recapture!",
+        "They grabbed something! Hit back if you can, damn it!",
+        "Contact, recruit! Count the losses and respond!"
+      ],
+      "recapture": [
+        "They took back, recruit! Count the damn material!",
+        "Exchange complete, maggot! Next objective!",
+        "Trade done! Don’t stand there admiring it!",
+        "Recapture confirmed! Move out, recruit!"
       ]
     }
   },

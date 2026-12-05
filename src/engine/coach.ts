@@ -4,6 +4,7 @@ import { isError, pvToSan, uciToMove } from './analysis';
 import { IN_GAME_WORDS, detail, getCoach, joinSpoken, line, oppLine, praiseLine, type Coach, type Spoken } from './coaches';
 import type { Mood } from '../components/Portrait';
 import { explainMove, explainMoveBoth } from './explainMove';
+import { bookDepth, openingName } from './openings';
 import { lang, t } from '../lib/i18n';
 
 /** Default coach (used where no coach was chosen, e.g. reviews of bot games). */
@@ -234,7 +235,20 @@ export function findThreat(fen: string): Threat | null {
 }
 
 /** The coach's comment after the opponent moves. Every sentence is spoken; moves go in chips. */
-export function coachOnOpponentMove(fenAfter: string, san: string, opening: string | null, coach: Coach = COACH): Spoken & { kind: 'threat' | 'check' | 'opening' | 'idle' } {
+/**
+ * What the coach says after your opponent's move, most urgent first: a threat against you, a check,
+ * a capture (they took one of your pieces, or took back after your capture), the opening's name
+ * when this move just reached a new named opening, and otherwise a remark about a quiet move.
+ * `mv` is the opponent's move (just played), `prev` your move before it.
+ */
+export function coachOnOpponentMove(
+  fenAfter: string,
+  mv: { san: string; to: string; captured?: string },
+  prev: { to: string; captured?: string } | undefined,
+  history: string[],
+  coach: Coach = COACH,
+): Spoken & { kind: 'threat' | 'check' | 'took' | 'recapture' | 'opening' | 'idle' } {
+  const san = mv.san;
   const threat = findThreat(fenAfter);
   if (threat) {
     const d =
@@ -244,6 +258,14 @@ export function coachOnOpponentMove(fenAfter: string, san: string, opening: stri
     return { kind: 'threat', ...joinSpoken(line(coach, 'threat'), d) };
   }
   if (san.includes('+')) return { kind: 'check', ...line(coach, 'check'), chips: [t('CHECK: {san}', { san })] };
-  if (opening) return { kind: 'opening', ...line(coach, 'opening'), chips: [opening.toUpperCase()] };
+  if (mv.captured) {
+    // Taking back on the square where you just captured: a trade, not a loss.
+    if (prev?.captured && prev.to === mv.to) return { kind: 'recapture', ...line(coach, 'recapture'), chips: [t('TOOK BACK: {san}', { san })] };
+    return { kind: 'took', ...line(coach, 'took'), chips: [t('CAPTURE: {san}', { san })] };
+  }
+  // Only when this very move reached a (new) named opening: never long after the opening is over.
+  const inBook = bookDepth(history) >= history.length;
+  const name = inBook ? openingName(history)?.name : undefined;
+  if (name && name !== openingName(history.slice(0, -1))?.name) return { kind: 'opening', ...line(coach, 'opening'), chips: [name.toUpperCase()] };
   return { kind: 'idle', ...line(coach, 'idle') };
 }

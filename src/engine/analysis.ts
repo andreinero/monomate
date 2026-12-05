@@ -330,7 +330,55 @@ function obvious(fen: string, uci: string, ctx: MoveContext): boolean {
 
 const moverCp = (s: Score, mover: 'w' | 'b') => (mover === 'w' ? s.cp : -s.cp);
 
+const PIECE_VALUE: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+
+/** Material for `color` minus the other side's, after playing up to `plies` moves of `line` from `fen`. */
+function materialAfter(fen: string, line: string[], plies: number, color: 'w' | 'b'): number {
+  const c = new Chess(fen);
+  for (const u of line.slice(0, plies)) {
+    try {
+      c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
+    } catch {
+      break;
+    }
+  }
+  return c.board().flat().reduce((sum, sq) => sum + (sq ? (sq.color === color ? 1 : -1) * PIECE_VALUE[sq.type] : 0), 0);
+}
+
+/**
+ * How much material the played move throws away compared with the engine's best line, five
+ * half-moves ahead (so exchanges have settled). Only used where winning chances barely move.
+ */
+function materialDropped(before: PositionEval, after: PositionEval, uci: string, color: 'w' | 'b'): number {
+  if (!before.pv.length || before.pv[0] === uci) return 0;
+  const n = Math.min(5, before.pv.length, after.pv.length + 1);
+  if (n < 2) return 0;
+  return materialAfter(before.fen, before.pv, n, color) - materialAfter(before.fen, [uci, ...after.pv], n, color);
+}
+
+/**
+ * Judges a move (see classifyMoveByChances). In a position that's already clearly won, winning
+ * chances hardly move even when you give away your queen, so a move that drops 3+ points of
+ * material compared with the best line is never praised: it counts as an inaccuracy.
+ */
 export function classifyMove(
+  before: PositionEval,
+  after: PositionEval,
+  uci: string,
+  color: 'w' | 'b',
+  isBook: boolean,
+  cmp?: MoveComparison,
+  ctx: MoveContext = {},
+): { classification: Classification; loss: number } {
+  const r = classifyMoveByChances(before, after, uci, color, isBook, cmp, ctx);
+  if (!['best', 'excellent', 'good', 'great'].includes(r.classification)) return r;
+  const k = winK(ctx.rating);
+  const alreadyWon = moverWinPct(cmp?.best ?? before.score, color, k) >= 90;
+  if (alreadyWon && materialDropped(before, after, uci, color) >= 3) return { classification: 'inaccuracy', loss: r.loss };
+  return r;
+}
+
+function classifyMoveByChances(
   before: PositionEval,
   after: PositionEval,
   uci: string,

@@ -36,6 +36,9 @@ const de: Record<string, string> = {
   'Language and sound': 'Sprache und Ton',
   'Board and games': 'Brett und Partien',
   'Bots and online': 'Bots und online',
+  // Coach chips after the opponent's move
+  'CAPTURE: {san}': 'SCHLAGZUG: {san}',
+  'TOOK BACK: {san}': 'ZURÜCKGESCHLAGEN: {san}',
   // Home screen
   '1 DAY': '1 TAG',
   '{n} DAYS': '{n} TAGE',
