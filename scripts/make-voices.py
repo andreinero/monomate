@@ -225,7 +225,8 @@ def main():
     if GERMAN:
         # Same keys and voices, German text; lines without a translation yet are skipped.
         de = json.load(open(os.path.join(ROOT, 'src', 'i18n', 'de', 'voice.json')))
-        all_lines = [{**l, 'text': de[l['key']]} for l in all_lines if de.get(l['key'])]
+        # A line can carry its own German words (`de`, the learning path); else voice.json has them.
+        all_lines = [{**l, 'text': l.get('de') or de[l['key']]} for l in all_lines if l.get('de') or de.get(l['key'])]
         print(f'{len(all_lines)} German lines', flush=True)
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     only = set(args)

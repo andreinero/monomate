@@ -93,6 +93,11 @@ before that is written down here from the work log, because no copies of the old
   you: profile, Lichess and chess.com, rating, stats, bots defeated and your games.
 - Home: no more empty space in the daily puzzle card. The card is a bit wider so the board is
   bigger, with the puzzle's theme and rating right under it and SOLVE level with CONTINUE.
+- The horror moment now also comes, rarely, after a **blunder**: about 1 blunder in 10, in bot
+  games and coach games (in coach games when the coach doesn't rage). A missed mate in one still
+  always brings it.
+- Coach Sage now teaches every learning-path lesson and reads each step aloud, says the "right"
+  and hint lines, in English and German (recorded voices; chess notation is spoken as words).
 
 ## 30 November 2026
 - **Bot pictures** and **Bot chat** switches in Me → settings. Turn off the bots' portraits (a letter

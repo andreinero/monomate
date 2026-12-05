@@ -28,7 +28,7 @@ const INFO: Record<string, { title: string; text: string }> = {
   },
   memes: {
     title: 'Meme moments',
-    text: 'Blunder in a coach game and, every now and then, the coach loses it: it swears at you and fires lasers from its eyes. Miss a checkmate in one (against a bot, in a coach game or in game review) and the lights go out for a little horror moment. Turn it off for normal, family-friendly games.',
+    text: 'Blunder in a coach game and, every now and then, the coach loses it: it swears at you and fires lasers from its eyes. Miss a checkmate in one (against a bot, in a coach game or in game review), or now and then after a blunder, and the lights go out for a little horror moment. Turn it off for normal, family-friendly games.',
   },
   focusMode: {
     title: 'Focus mode',

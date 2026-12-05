@@ -11,6 +11,13 @@ import { CapturedRow, Text } from './ui';
 /** How long the lights stay out (like the meme clip); then the game goes on. */
 export const HORROR_MS = 10000;
 
+/**
+ * The horror moment also comes, rarely, after a blunder (in bot and coach games): about 1 blunder
+ * in 10. A missed mate in one always brings it.
+ */
+export const HORROR_BLUNDER_CHANCE = 0.1;
+export const rollHorror = () => Math.random() < HORROR_BLUNDER_CHANCE;
+
 // Colours measured from the meme clip's dark frame.
 const GLOW = '#DDB2D3'; // the cross (the bot's pieces are a dusty pink too, see PinkPieceIcon)
 const LIGHT_SQ = '#0E0B0F'; // light squares: barely there, a little purple

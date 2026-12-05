@@ -21,7 +21,7 @@ import { hush, isSpeaking, playVoice, setVoiceEnabled, waitForVoice } from '../l
 import { botFace, botReaction, botSays } from '../engine/botTalk';
 import { WinShine } from '../components/WinShine';
 import { MemeRage, measure, measureRage, rollRage, type RageSpot } from '../components/MemeRage';
-import { HORROR_MS, HorrorEnding } from '../components/HorrorEnding';
+import { HORROR_MS, HorrorEnding, rollHorror } from '../components/HorrorEnding';
 import { bookDepth, openingName } from '../engine/openings';
 import { newId, store, useSettings, useStored, type SavedGame } from '../lib/storage';
 import { ratingDelta, signed } from '../lib/elo';
@@ -469,7 +469,14 @@ function GameScreenInner() {
             await showRage(mv.to);
             if (!alive.current) return;
           }
-          if (haunted || raged) {
+          // Rarely (about 1 blunder in 10, when the coach didn't rage) the lights go out instead.
+          const spooked = classification === 'blunder' && memes && !haunted && !raged && rollHorror();
+          if (spooked) {
+            hush();
+            await showHorror(mv.to);
+            if (!alive.current) return;
+          }
+          if (haunted || raged || spooked) {
             // After the horror moment or the rage the coach says nothing more about the move (no
             // explanation, no retry); the game just goes on.
             explaining.current = false;
@@ -488,6 +495,24 @@ function GameScreenInner() {
         } catch (e) {
           if (e instanceof CancelledError) return;
           console.warn(e);
+        }
+        setThinking(false);
+      }
+      // Bot games: rarely, a blunder brings the horror moment too. Roll first, and only then ask
+      // the engine whether the move really was a blunder (so most moves cost nothing).
+      if (mode === 'bot' && memes && !haunted && !over.current && rollHorror()) {
+        setThinking(true);
+        try {
+          const before = await evaluatePosition(engine.analyze, fenBefore, { ...LIVE_SEARCH, tag });
+          const uci = mv.from + mv.to + (mv.promotion ?? '');
+          const { after, cmp } = await judgeMove(engine.analyze, before, uci, chess.fen(), { ...LIVE_SEARCH, tag });
+          if (!alive.current || over.current) return;
+          if (classifyMove(before, after, uci, mv.color, false, cmp).classification === 'blunder') {
+            await showHorror(mv.to);
+            if (!alive.current) return;
+          }
+        } catch (e) {
+          if (e instanceof CancelledError) return;
         }
         setThinking(false);
       }

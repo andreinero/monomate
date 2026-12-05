@@ -19393,5 +19393,4157 @@
   "key": "titan-talk.gloat-3",
   "who": "titan",
   "text": "THE ERROR IS IN THE HUMAN. NOT IN ME."
+ },
+ {
+  "key": "path-1oxqdpo",
+  "who": "sage",
+  "text": "The board has 64 squares: 8 columns called files (a to h) and 8 rows called ranks (1 to 8). Every square has a name, like e4.",
+  "de": "Das Brett hat 64 Felder: 8 Spalten, die Linien (a bis h), und 8 Reihen (1 bis 8). Jedes Feld hat einen Namen, zum Beispiel e4."
+ },
+ {
+  "key": "path-1xxyw7l",
+  "who": "sage",
+  "text": "What is the name of the marked square?",
+  "de": "Wie heißt das markierte Feld?"
+ },
+ {
+  "key": "path-w3i1xa",
+  "who": "sage",
+  "text": "Find the file first (g), then the rank (5).",
+  "de": "Erst die Linie suchen (g), dann die Reihe (5)."
+ },
+ {
+  "key": "path-6r62rz",
+  "who": "sage",
+  "text": "This is how a game starts. White’s pieces stand on ranks 1 and 2, Black’s on 7 and 8. White always moves first.",
+  "de": "So beginnt jede Partie. Die weißen Figuren stehen auf den Reihen 1 und 2, die schwarzen auf 7 und 8. Weiß zieht immer zuerst."
+ },
+ {
+  "key": "path-psk3qf",
+  "who": "sage",
+  "text": "The rook moves in straight lines: up, down, left or right, as far as it likes. It cannot jump over other pieces.",
+  "de": "Der Turm zieht gerade: nach oben, unten, links oder rechts, so weit er will. Über andere Figuren springen kann er nicht."
+ },
+ {
+  "key": "path-1qrqrtv",
+  "who": "sage",
+  "text": "Capture every black pawn with your rook. To capture, move onto the pawn’s square.",
+  "de": "Schlage alle schwarzen Bauern mit deinem Turm. Zum Schlagen ziehst du auf das Feld des Bauern."
+ },
+ {
+  "key": "path-cs0tnq",
+  "who": "sage",
+  "text": "Nice! Rooks love open lines.",
+  "de": "Schön! Türme lieben offene Linien."
+ },
+ {
+  "key": "path-1louj2y",
+  "who": "sage",
+  "text": "Again: clear the board with your rook. Find the shortest way.",
+  "de": "Noch einmal: Räum das Brett mit deinem Turm ab. Finde den kürzesten Weg."
+ },
+ {
+  "key": "path-18pjl0f",
+  "who": "sage",
+  "text": "Capture the black rook with your rook.",
+  "de": "Schlage den schwarzen Turm mit deinem Turm."
+ },
+ {
+  "key": "path-ev009w",
+  "who": "sage",
+  "text": "Captured! The black rook leaves the board.",
+  "de": "Geschlagen! Der schwarze Turm verlässt das Brett."
+ },
+ {
+  "key": "path-jvrx7g",
+  "who": "sage",
+  "text": "The bishop moves diagonally, as far as it likes. So it always stays on squares of one colour.",
+  "de": "Der Läufer zieht schräg, so weit er will. Darum bleibt er immer auf Feldern einer Farbe."
+ },
+ {
+  "key": "path-186lg4",
+  "who": "sage",
+  "text": "Capture all the pawns with your bishop.",
+  "de": "Schlage alle Bauern mit deinem Läufer."
+ },
+ {
+  "key": "path-hcdzth",
+  "who": "sage",
+  "text": "Your bishop stands on a dark square. Which squares can it ever reach?",
+  "de": "Dein Läufer steht auf einem dunklen Feld. Welche Felder kann er je erreichen?"
+ },
+ {
+  "key": "path-1fjxjqa",
+  "who": "sage",
+  "text": "Diagonals never change colour.",
+  "de": "Diagonalen wechseln nie die Farbe."
+ },
+ {
+  "key": "path-1oflrv2",
+  "who": "sage",
+  "text": "The queen is the strongest piece: she moves like a rook and a bishop together, in any straight line or diagonal.",
+  "de": "Die Dame ist die stärkste Figur: Sie zieht wie Turm und Läufer zusammen, gerade oder schräg in jede Richtung."
+ },
+ {
+  "key": "path-9vygua",
+  "who": "sage",
+  "text": "Clear the board with your queen.",
+  "de": "Räum das Brett mit deiner Dame ab."
+ },
+ {
+  "key": "path-131lcb3",
+  "who": "sage",
+  "text": "Capture the black knight with your bishop.",
+  "de": "Schlage den schwarzen Springer mit deinem Läufer."
+ },
+ {
+  "key": "path-1wy2641",
+  "who": "sage",
+  "text": "The knight jumps in an L: two squares one way, then one square to the side. It is the only piece that can jump over others.",
+  "de": "Der Springer springt im L: zwei Felder in eine Richtung, dann eins zur Seite. Als einzige Figur kann er über andere springen."
+ },
+ {
+  "key": "path-17fuaib",
+  "who": "sage",
+  "text": "How many squares can a knight in the middle of an empty board jump to?",
+  "de": "Auf wie viele Felder kann ein Springer in der Mitte eines leeren Bretts springen?"
+ },
+ {
+  "key": "path-2golmt",
+  "who": "sage",
+  "text": "Eight, which is why knights like the centre. In a corner it has only two.",
+  "de": "Acht, darum mögen Springer die Mitte. In der Ecke hat er nur zwei."
+ },
+ {
+  "key": "path-xkno3s",
+  "who": "sage",
+  "text": "Hop around and capture both pawns with your knight.",
+  "de": "Spring herum und schlage beide Bauern mit deinem Springer."
+ },
+ {
+  "key": "path-12h1e60",
+  "who": "sage",
+  "text": "A knight can jump over pieces. Capture all three pawns.",
+  "de": "Ein Springer springt über Figuren. Schlage alle drei Bauern."
+ },
+ {
+  "key": "path-ib723a",
+  "who": "sage",
+  "text": "Your knight can capture the black queen. Find the jump!",
+  "de": "Dein Springer kann die schwarze Dame schlagen. Finde den Sprung!"
+ },
+ {
+  "key": "path-1l761m8",
+  "who": "sage",
+  "text": "A knight for a queen: a great deal.",
+  "de": "Ein Springer für eine Dame: ein tolles Geschäft."
+ },
+ {
+  "key": "path-86m5v7",
+  "who": "sage",
+  "text": "The king moves one square in any direction. He is the most important piece: if he is trapped, the game is lost.",
+  "de": "Der König zieht ein Feld in jede Richtung. Er ist die wichtigste Figur: Wird er gefangen, ist die Partie verloren."
+ },
+ {
+  "key": "path-zbmt9z",
+  "who": "sage",
+  "text": "Take a walk with your king and capture both pawns.",
+  "de": "Geh mit deinem König spazieren und schlage beide Bauern."
+ },
+ {
+  "key": "path-1ilpb13",
+  "who": "sage",
+  "text": "Pawns move straight forward, one square at a time. From their starting square they may move two. They never move backwards.",
+  "de": "Bauern ziehen geradeaus nach vorn, ein Feld pro Zug. Vom Startfeld dürfen sie zwei Felder ziehen. Rückwärts geht es nie."
+ },
+ {
+  "key": "path-1h435h1",
+  "who": "sage",
+  "text": "But pawns capture differently: one square diagonally forward. This pawn can take the knight or the bishop.",
+  "de": "Bauern schlagen aber anders: ein Feld schräg nach vorn. Dieser Bauer kann den Springer oder den Läufer schlagen."
+ },
+ {
+  "key": "path-r0ith9",
+  "who": "sage",
+  "text": "Capture the rook with your pawn.",
+  "de": "Schlage den Turm mit deinem Bauern."
+ },
+ {
+  "key": "path-wzv4yr",
+  "who": "sage",
+  "text": "A pawn that reaches the last rank turns into a queen, rook, bishop or knight. Almost always you pick a queen.",
+  "de": "Ein Bauer, der die letzte Reihe erreicht, wird zu Dame, Turm, Läufer oder Springer. Fast immer nimmt man die Dame."
+ },
+ {
+  "key": "path-1tmuefo",
+  "who": "sage",
+  "text": "Push your pawn to the end of the board and make a new queen.",
+  "de": "Schieb deinen Bauern bis ans Ende und mach eine neue Dame."
+ },
+ {
+  "key": "path-6rr76n",
+  "who": "sage",
+  "text": "A new queen! That is called promotion.",
+  "de": "Eine neue Dame! Das nennt man Umwandlung."
+ },
+ {
+  "key": "path-ep3911",
+  "who": "sage",
+  "text": "Pieces have rough values: pawn 1, knight 3, bishop 3, rook 5, queen 9. The king is priceless. Use them to judge a trade.",
+  "de": "Figuren haben ungefähre Werte: Bauer 1, Springer 3, Läufer 3, Turm 5, Dame 9. Der König ist unbezahlbar. Damit bewertest du Tausche."
+ },
+ {
+  "key": "path-x9kacy",
+  "who": "sage",
+  "text": "You can take a rook, but you lose your knight for it. Good trade?",
+  "de": "Du kannst einen Turm schlagen, verlierst dafür aber deinen Springer. Guter Tausch?"
+ },
+ {
+  "key": "path-13v3uqu",
+  "who": "sage",
+  "text": "You win 5 points and give 3, so you are 2 up.",
+  "de": "Du gewinnst 5 Punkte und gibst 3 – du hast 2 mehr."
+ },
+ {
+  "key": "path-swocij",
+  "who": "sage",
+  "text": "Which is worth more: a bishop and a knight, or a rook?",
+  "de": "Was ist mehr wert: Läufer und Springer oder ein Turm?"
+ },
+ {
+  "key": "path-o2kjky",
+  "who": "sage",
+  "text": "3 + 3 = 6, more than the rook’s 5.",
+  "de": "3 + 3 = 6, mehr als die 5 des Turms."
+ },
+ {
+  "key": "path-q8681x",
+  "who": "sage",
+  "text": "A piece is hanging: nobody defends it. Take it for free!",
+  "de": "Eine Figur hängt: Niemand deckt sie. Schlag sie umsonst!"
+ },
+ {
+  "key": "path-1000noa",
+  "who": "sage",
+  "text": "The queen was free. Always check what you can take.",
+  "de": "Die Dame war umsonst. Schau immer, was du schlagen kannst."
+ },
+ {
+  "key": "path-1gmnnx6",
+  "who": "sage",
+  "text": "Two black pieces are free. Take the one worth more.",
+  "de": "Zwei schwarze Figuren sind frei. Nimm die wertvollere."
+ },
+ {
+  "key": "path-1k7j2wf",
+  "who": "sage",
+  "text": "Right: the rook is worth more than the knight.",
+  "de": "Richtig: Der Turm ist mehr wert als der Springer."
+ },
+ {
+  "key": "path-12hqvpz",
+  "who": "sage",
+  "text": "Rook 5, knight 3.",
+  "de": "Turm 5, Springer 3."
+ },
+ {
+  "key": "path-nqe3ce",
+  "who": "sage",
+  "text": "Practice: find the free piece.",
+  "de": "Übung: Finde die freie Figur."
+ },
+ {
+  "key": "path-fwef1n",
+  "who": "sage",
+  "text": "Clear the board with your rook.",
+  "de": "Räum das Brett mit deinem Turm ab."
+ },
+ {
+  "key": "path-1b5rc1j",
+  "who": "sage",
+  "text": "Clear the board with your knight.",
+  "de": "Räum das Brett mit deinem Springer ab."
+ },
+ {
+  "key": "path-ewpsbg",
+  "who": "sage",
+  "text": "How does a pawn capture?",
+  "de": "Wie schlägt ein Bauer?"
+ },
+ {
+  "key": "path-h2gtdv",
+  "who": "sage",
+  "text": "Which piece is worth the most (not counting the king)?",
+  "de": "Welche Figur ist am meisten wert (ohne König)?"
+ },
+ {
+  "key": "path-14364if",
+  "who": "sage",
+  "text": "Take the free piece.",
+  "de": "Schlag die freie Figur."
+ },
+ {
+  "key": "path-1aus1uq",
+  "who": "sage",
+  "text": "Make a new queen.",
+  "de": "Mach eine neue Dame."
+ },
+ {
+  "key": "path-1sgqncd",
+  "who": "sage",
+  "text": "When a piece attacks the king, that is called check. The king may never stay in check: you have to deal with it on your very next move.",
+  "de": "Greift eine Figur den König an, nennt man das Schach. Der König darf nie im Schach bleiben: Du musst es sofort mit deinem nächsten Zug abwehren."
+ },
+ {
+  "key": "path-1a8jffz",
+  "who": "sage",
+  "text": "There are exactly three ways out of check: move the king away, block the line with a piece, or capture the piece that gives check.",
+  "de": "Es gibt genau drei Wege aus dem Schach: Den König wegziehen, eine Figur dazwischenstellen oder die schachgebende Figur schlagen."
+ },
+ {
+  "key": "path-yi1qjh",
+  "who": "sage",
+  "text": "Black’s rook checks your king. Step out of the line with your king.",
+  "de": "Der schwarze Turm gibt Schach. Zieh deinen König aus der Linie."
+ },
+ {
+  "key": "path-1k8gu52",
+  "who": "sage",
+  "text": "Safe! The rook only attacks the e-file.",
+  "de": "In Sicherheit! Der Turm greift nur die e-Linie an."
+ },
+ {
+  "key": "path-1enkvqw",
+  "who": "sage",
+  "text": "Now your king can’t move: his own pawns are in the way. Block the check with your bishop.",
+  "de": "Jetzt kann dein König nicht ziehen: Seine eigenen Bauern stehen im Weg. Blocke das Schach mit deinem Läufer."
+ },
+ {
+  "key": "path-1pjyi1c",
+  "who": "sage",
+  "text": "Blocked! The bishop stands between rook and king.",
+  "de": "Geblockt! Der Läufer steht zwischen Turm und König."
+ },
+ {
+  "key": "path-1nx7am1",
+  "who": "sage",
+  "text": "A knight gives check. Capture it!",
+  "de": "Ein Springer gibt Schach. Schlag ihn!"
+ },
+ {
+  "key": "path-1h7ezcb",
+  "who": "sage",
+  "text": "The checker is gone, and you won a knight too.",
+  "de": "Der Angreifer ist weg, und du hast dazu einen Springer gewonnen."
+ },
+ {
+  "key": "path-19km7ov",
+  "who": "sage",
+  "text": "A knight gives check. Which way out never works against a knight?",
+  "de": "Ein Springer gibt Schach. Welcher Ausweg klappt gegen einen Springer nie?"
+ },
+ {
+  "key": "path-1wh4mgn",
+  "who": "sage",
+  "text": "A knight jumps, so there is no line to block.",
+  "de": "Ein Springer springt, darum gibt es keine Linie zum Dazwischenstellen."
+ },
+ {
+  "key": "path-nryaon",
+  "who": "sage",
+  "text": "May you move your king onto a square where it would be in check?",
+  "de": "Darfst du deinen König auf ein Feld ziehen, auf dem er im Schach stünde?"
+ },
+ {
+  "key": "path-4l4121",
+  "who": "sage",
+  "text": "A move that leaves your own king in check is not allowed at all.",
+  "de": "Ein Zug, nach dem dein eigener König im Schach steht, ist gar nicht erlaubt."
+ },
+ {
+  "key": "path-10lwivz",
+  "who": "sage",
+  "text": "Black’s queen checks your king. You could block or capture. Find the best way out.",
+  "de": "Die schwarze Dame gibt Schach. Du könntest blocken oder schlagen. Finde den besten Ausweg."
+ },
+ {
+  "key": "path-1i2c1wa",
+  "who": "sage",
+  "text": "You escaped the check and won the queen. Capturing is often the best answer.",
+  "de": "Schach abgewehrt und die Dame gewonnen. Schlagen ist oft die beste Antwort."
+ },
+ {
+  "key": "path-1nzaj90",
+  "who": "sage",
+  "text": "Is the queen protected?",
+  "de": "Ist die Dame gedeckt?"
+ },
+ {
+  "key": "path-1flfntz",
+  "who": "sage",
+  "text": "Checkmate: the king is in check and none of the three ways out works. The game is over, and whoever gave mate wins.",
+  "de": "Schachmatt: Der König steht im Schach, und keiner der drei Auswege hilft. Die Partie ist vorbei, wer mattsetzt, gewinnt."
+ },
+ {
+  "key": "path-el7klh",
+  "who": "sage",
+  "text": "White’s rook gives check. Is Black checkmated?",
+  "de": "Der weiße Turm gibt Schach. Ist Schwarz matt?"
+ },
+ {
+  "key": "path-1vxbef2",
+  "who": "sage",
+  "text": "The pawn on h6 opened a door for the king.",
+  "de": "Der Bauer auf h6 hat dem König eine Tür geöffnet."
+ },
+ {
+  "key": "path-1a9i7yr",
+  "who": "sage",
+  "text": "Give checkmate with your rook.",
+  "de": "Setz mit deinem Turm matt."
+ },
+ {
+  "key": "path-14i5xhr",
+  "who": "sage",
+  "text": "Checkmate! Black’s own pawns lock the king in.",
+  "de": "Schachmatt! Die eigenen Bauern sperren den König ein."
+ },
+ {
+  "key": "path-1c4jnc8",
+  "who": "sage",
+  "text": "Stalemate: the player to move is NOT in check but has no legal move. Then the game is a draw, even if one side has far more pieces.",
+  "de": "Patt: Wer am Zug ist, steht NICHT im Schach, hat aber keinen erlaubten Zug. Dann ist die Partie remis, auch wenn eine Seite viel mehr Figuren hat."
+ },
+ {
+  "key": "path-5xg8oj",
+  "who": "sage",
+  "text": "Black to move. What is this?",
+  "de": "Schwarz am Zug. Was ist das?"
+ },
+ {
+  "key": "path-1l7w9sg",
+  "who": "sage",
+  "text": "Black is not in check, but every king move walks into the queen.",
+  "de": "Schwarz steht nicht im Schach, aber jeder Königszug läuft in die Dame."
+ },
+ {
+  "key": "path-e8gbos",
+  "who": "sage",
+  "text": "Who wins after a stalemate?",
+  "de": "Wer gewinnt nach einem Patt?"
+ },
+ {
+  "key": "path-xq34u1",
+  "who": "sage",
+  "text": "Careful: some queen moves give stalemate. Find a checkmate instead.",
+  "de": "Vorsicht: Manche Damenzüge machen patt. Finde stattdessen ein Matt."
+ },
+ {
+  "key": "path-ix48te",
+  "who": "sage",
+  "text": "Mate, not stalemate. Always make sure the king is in check.",
+  "de": "Matt, nicht patt. Achte immer darauf, dass der König im Schach steht."
+ },
+ {
+  "key": "path-pgdi09",
+  "who": "sage",
+  "text": "Check the king along the back rank.",
+  "de": "Gib dem König auf der Grundreihe Schach."
+ },
+ {
+  "key": "path-1yz9l60",
+  "who": "sage",
+  "text": "Now you play Black. Mate the white king.",
+  "de": "Jetzt spielst du Schwarz. Setz den weißen König matt."
+ },
+ {
+  "key": "path-bhuuit",
+  "who": "sage",
+  "text": "Castling is a special move of king and rook together: the king steps two squares towards a rook, and the rook jumps to the king’s other side.",
+  "de": "Die Rochade ist ein Sonderzug von König und Turm zusammen: Der König geht zwei Felder Richtung Turm, und der Turm springt auf seine andere Seite."
+ },
+ {
+  "key": "path-yc4ssy",
+  "who": "sage",
+  "text": "Castle kingside: move your king two squares to the right.",
+  "de": "Mach die kurze Rochade: Zieh deinen König zwei Felder nach rechts."
+ },
+ {
+  "key": "path-3rdmuk",
+  "who": "sage",
+  "text": "Your king hides in the corner, and the rook joins the game.",
+  "de": "Dein König versteckt sich in der Ecke, und der Turm kommt ins Spiel."
+ },
+ {
+  "key": "path-17jv49f",
+  "who": "sage",
+  "text": "Castling queenside works the same way: the king goes two squares to c1, and the rook from a1 lands on d1.",
+  "de": "Die lange Rochade geht genauso: Der König zieht zwei Felder nach c1, und der Turm von a1 landet auf d1."
+ },
+ {
+  "key": "path-1kjbwp0",
+  "who": "sage",
+  "text": "Castle queenside.",
+  "de": "Mach die lange Rochade."
+ },
+ {
+  "key": "path-1f193ab",
+  "who": "sage",
+  "text": "Your rook now stands on the open d-file.",
+  "de": "Dein Turm steht jetzt auf der d-Linie."
+ },
+ {
+  "key": "path-kp8054",
+  "who": "sage",
+  "text": "The rules: king and rook must not have moved yet, and the squares between them must be empty.",
+  "de": "Die Regeln: König und Turm dürfen noch nicht gezogen haben, und die Felder zwischen ihnen müssen frei sein."
+ },
+ {
+  "key": "path-jybxzv",
+  "who": "sage",
+  "text": "And: you may not castle out of check, through check or into check. The king’s start square, the square he crosses and his landing square must all be safe.",
+  "de": "Und: Du darfst nicht aus dem Schach, durchs Schach oder ins Schach rochieren. Start-, Durchgangs- und Zielfeld des Königs müssen sicher sein."
+ },
+ {
+  "key": "path-9b50pg",
+  "who": "sage",
+  "text": "Can White castle kingside here?",
+  "de": "Darf Weiß hier kurz rochieren?"
+ },
+ {
+  "key": "path-19y6cng",
+  "who": "sage",
+  "text": "The bishop on c4 watches f1, and the king must pass over it.",
+  "de": "Der Läufer auf c4 bewacht f1, und darüber muss der König gehen."
+ },
+ {
+  "key": "path-5aghwm",
+  "who": "sage",
+  "text": "Your rook left h1 and later came back. Can you still castle on that side?",
+  "de": "Dein Turm hat h1 verlassen und ist später zurückgekehrt. Darfst du auf dieser Seite noch rochieren?"
+ },
+ {
+  "key": "path-1muax5w",
+  "who": "sage",
+  "text": "You play Black. Castle kingside.",
+  "de": "Du spielst Schwarz. Mach die kurze Rochade."
+ },
+ {
+  "key": "path-isrnls",
+  "who": "sage",
+  "text": "En passant: if a pawn jumps two squares and lands right beside your pawn, you may capture it as if it had moved only one square.",
+  "de": "En passant: Springt ein Bauer zwei Felder vor und landet direkt neben deinem Bauern, darfst du ihn schlagen, als wäre er nur ein Feld gezogen."
+ },
+ {
+  "key": "path-19t4amg",
+  "who": "sage",
+  "text": "The catch: you must do it at once, on the very next move. If you wait, the chance is gone.",
+  "de": "Der Haken: Du musst es sofort tun, gleich im nächsten Zug. Wenn du wartest, ist die Chance weg."
+ },
+ {
+  "key": "path-1c8a5zi",
+  "who": "sage",
+  "text": "Black just played d7–d5. Capture that pawn en passant!",
+  "de": "Schwarz hat gerade d7–d5 gespielt. Schlag den Bauern en passant!"
+ },
+ {
+  "key": "path-1wqcsmu",
+  "who": "sage",
+  "text": "The d5 pawn disappears, and your pawn stands on d6.",
+  "de": "Der Bauer auf d5 verschwindet, und dein Bauer steht auf d6."
+ },
+ {
+  "key": "path-4h1xfd",
+  "who": "sage",
+  "text": "Your pawn moves to d6, the square the black pawn skipped.",
+  "de": "Dein Bauer zieht nach d6, auf das übersprungene Feld."
+ },
+ {
+  "key": "path-mbri54",
+  "who": "sage",
+  "text": "You play Black. White just played b2–b4. Take it en passant.",
+  "de": "Du spielst Schwarz. Weiß hat gerade b2–b4 gespielt. Schlag en passant."
+ },
+ {
+  "key": "path-6j7r60",
+  "who": "sage",
+  "text": "And now your pawn races to b1.",
+  "de": "Und jetzt rennt dein Bauer nach b1."
+ },
+ {
+  "key": "path-6vg5cp",
+  "who": "sage",
+  "text": "When may you capture en passant?",
+  "de": "Wann darfst du en passant schlagen?"
+ },
+ {
+  "key": "path-fur5g1",
+  "who": "sage",
+  "text": "Promote your pawn, and give checkmate with the new piece.",
+  "de": "Wandle deinen Bauern um und setz mit der neuen Figur matt."
+ },
+ {
+  "key": "path-5k2mtg",
+  "who": "sage",
+  "text": "A brand-new queen delivers mate.",
+  "de": "Eine ganz neue Dame setzt matt."
+ },
+ {
+  "key": "path-1ozo6aa",
+  "who": "sage",
+  "text": "You don’t always have to take a queen. Promoting to a knight, rook or bishop is called underpromotion. A knight can give a check a queen can’t.",
+  "de": "Du musst nicht immer eine Dame nehmen. Die Umwandlung in Springer, Turm oder Läufer heißt Unterverwandlung. Ein Springer kann Schach geben, wo die Dame es nicht kann."
+ },
+ {
+  "key": "path-ora1l5",
+  "who": "sage",
+  "text": "A new queen gets you nowhere here. Promote to a knight with check, then win Black’s queen.",
+  "de": "Eine neue Dame bringt hier nichts. Wandle mit Schach in einen Springer um und gewinne dann die schwarze Dame."
+ },
+ {
+  "key": "path-16yylh6",
+  "who": "sage",
+  "text": "A knight fork right on the promotion square!",
+  "de": "Eine Springergabel direkt auf dem Umwandlungsfeld!"
+ },
+ {
+  "key": "path-fu3025",
+  "who": "sage",
+  "text": "From e8, a knight attacks g7 and d6 at once.",
+  "de": "Von e8 greift ein Springer g7 und d6 gleichzeitig an."
+ },
+ {
+  "key": "path-1ojd5o",
+  "who": "sage",
+  "text": "Practice: puzzles with pawn promotion.",
+  "de": "Übung: Aufgaben mit Bauernumwandlung."
+ },
+ {
+  "key": "path-1nm8ca0",
+  "who": "sage",
+  "text": "To find a mate, look at every check you can give first. For each one, ask: can the king escape, can they block, can they capture?",
+  "de": "Um ein Matt zu finden, schau dir zuerst jedes mögliche Schach an. Frag bei jedem: Kann der König fliehen, kann man blocken, kann man schlagen?"
+ },
+ {
+  "key": "path-1cef756",
+  "who": "sage",
+  "text": "The fastest mate in chess. You play Black: find it.",
+  "de": "Das schnellste Matt im Schach. Du spielst Schwarz: Finde es."
+ },
+ {
+  "key": "path-1elya01",
+  "who": "sage",
+  "text": "Mate in two moves! White weakened his king far too much.",
+  "de": "Matt nach zwei Zügen! Weiß hat seinen König viel zu sehr geschwächt."
+ },
+ {
+  "key": "path-1dty5r7",
+  "who": "sage",
+  "text": "The f7 pawn is only guarded by the king. Mate!",
+  "de": "Der Bauer f7 ist nur vom König gedeckt. Matt!"
+ },
+ {
+  "key": "path-athdkd",
+  "who": "sage",
+  "text": "Your bishop protects the queen on f7.",
+  "de": "Dein Läufer deckt die Dame auf f7."
+ },
+ {
+  "key": "path-1liwpar",
+  "who": "sage",
+  "text": "Your pawn on f6 is a great helper. Mate in one.",
+  "de": "Dein Bauer auf f6 ist ein toller Helfer. Matt in einem Zug."
+ },
+ {
+  "key": "path-17r9da5",
+  "who": "sage",
+  "text": "Your king takes three squares from Black’s king. The rook does the rest.",
+  "de": "Dein König nimmt dem schwarzen König drei Felder. Der Turm erledigt den Rest."
+ },
+ {
+  "key": "path-14lpr0r",
+  "who": "sage",
+  "text": "Black to move and mate.",
+  "de": "Schwarz zieht und setzt matt."
+ },
+ {
+  "key": "path-6q2r3p",
+  "who": "sage",
+  "text": "Practice: mate in one.",
+  "de": "Übung: Matt in einem Zug."
+ },
+ {
+  "key": "path-odbfug",
+  "who": "sage",
+  "text": "Which of these is NOT a way out of check?",
+  "de": "Was ist KEIN Weg aus dem Schach?"
+ },
+ {
+  "key": "path-1g139fw",
+  "who": "sage",
+  "text": "The black queen gives check. Get out of it.",
+  "de": "Die schwarze Dame gibt Schach. Wehr es ab."
+ },
+ {
+  "key": "path-m2k77b",
+  "who": "sage",
+  "text": "The king himself can capture an unprotected checker.",
+  "de": "Der König selbst kann eine ungedeckte Figur schlagen."
+ },
+ {
+  "key": "path-1aznco8",
+  "who": "sage",
+  "text": "When may you NOT castle?",
+  "de": "Wann darfst du NICHT rochieren?"
+ },
+ {
+  "key": "path-c76yd2",
+  "who": "sage",
+  "text": "Black’s last move was f7–f5. Capture en passant.",
+  "de": "Der letzte Zug von Schwarz war f7–f5. Schlag en passant."
+ },
+ {
+  "key": "path-1j5c2j2",
+  "who": "sage",
+  "text": "Mate in one.",
+  "de": "Matt in einem Zug."
+ },
+ {
+  "key": "path-ftwba1",
+  "who": "sage",
+  "text": "You play Black. Mate in one.",
+  "de": "Du spielst Schwarz. Matt in einem Zug."
+ },
+ {
+  "key": "path-2ull1o",
+  "who": "sage",
+  "text": "A castled king behind three unmoved pawns has no way forward. A rook or queen landing on his back rank is mate. This is the back-rank mate.",
+  "de": "Ein rochierter König hinter drei ungezogenen Bauern kommt nicht nach vorn. Landet ein Turm oder eine Dame auf seiner Grundreihe, ist er matt. Das ist das Grundreihenmatt."
+ },
+ {
+  "key": "path-absj6j",
+  "who": "sage",
+  "text": "Black’s back rank is unguarded. Mate in one.",
+  "de": "Die schwarze Grundreihe ist ungedeckt. Matt in einem Zug."
+ },
+ {
+  "key": "path-1n4ng49",
+  "who": "sage",
+  "text": "You play Black. White’s queen went hunting pawns. Punish it!",
+  "de": "Du spielst Schwarz. Die weiße Dame ist auf Bauernjagd gegangen. Bestraf das!"
+ },
+ {
+  "key": "path-37z9i9",
+  "who": "sage",
+  "text": "Nobody guards White’s first rank. Mate!",
+  "de": "Niemand bewacht die erste Reihe von Weiß. Matt!"
+ },
+ {
+  "key": "path-11te8my",
+  "who": "sage",
+  "text": "Black’s rook guards the back rank. But you have two attackers against one defender.",
+  "de": "Der schwarze Turm bewacht die Grundreihe. Aber du hast zwei Angreifer gegen einen Verteidiger."
+ },
+ {
+  "key": "path-6shfml",
+  "who": "sage",
+  "text": "The defender was overloaded: one rook can’t stop two.",
+  "de": "Der Verteidiger war überlastet: Ein Turm hält zwei nicht auf."
+ },
+ {
+  "key": "path-15jt3iw",
+  "who": "sage",
+  "text": "Check on e8 with the front rook.",
+  "de": "Gib mit dem vorderen Turm Schach auf e8."
+ },
+ {
+  "key": "path-1ldsm1k",
+  "who": "sage",
+  "text": "The cure is “luft” (German for air): a small pawn move like h2–h3 gives your king an escape square. Do it when you have a quiet moment.",
+  "de": "Das Gegenmittel ist „Luft“: Ein kleiner Bauernzug wie h2–h3 gibt deinem König ein Fluchtfeld. Spiel ihn, wenn du einen ruhigen Moment hast."
+ },
+ {
+  "key": "path-17kyfid",
+  "who": "sage",
+  "text": "Black threatens Rook d1 mate. Give your king some air.",
+  "de": "Schwarz droht Td1 matt. Gib deinem König Luft."
+ },
+ {
+  "key": "path-1obozlm",
+  "who": "sage",
+  "text": "Now Rook d1, check is just a check: your king walks to h2.",
+  "de": "Jetzt ist Td1+ nur ein Schach: Dein König geht nach h2."
+ },
+ {
+  "key": "path-n7cz89",
+  "who": "sage",
+  "text": "Your king is on g1 behind pawns on f2, g2 and h2. Which move gives it luft?",
+  "de": "Dein König steht auf g1 hinter Bauern auf f2, g2 und h2. Welcher Zug gibt ihm Luft?"
+ },
+ {
+  "key": "path-1ohl900",
+  "who": "sage",
+  "text": "h2–h3 frees h2 for the king. The a-pawn is far away.",
+  "de": "h2–h3 macht h2 für den König frei. Der a-Bauer ist weit weg."
+ },
+ {
+  "key": "path-1dcisb0",
+  "who": "sage",
+  "text": "Practice: back-rank mates.",
+  "de": "Übung: Grundreihenmatts."
+ },
+ {
+  "key": "path-ehplfw",
+  "who": "sage",
+  "text": "Queen and king always beat a lone king. First the queen pushes the king to the edge, then your own king comes closer to help mate.",
+  "de": "Dame und König gewinnen immer gegen den nackten König. Erst drängt die Dame ihn an den Rand, dann kommt dein König zum Mattsetzen dazu."
+ },
+ {
+  "key": "path-opmrnm",
+  "who": "sage",
+  "text": "Handy trick: put the queen a knight’s jump away from the king. She takes away lots of squares without giving check.",
+  "de": "Praktischer Trick: Stell die Dame einen Springersprung vom König entfernt hin. Sie nimmt ihm viele Felder, ohne Schach zu geben."
+ },
+ {
+  "key": "path-1bsz3a0",
+  "who": "sage",
+  "text": "Which move throws the win away with stalemate?",
+  "de": "Welcher Zug verschenkt den Sieg durch Patt?"
+ },
+ {
+  "key": "path-pxll0t",
+  "who": "sage",
+  "text": "After Queen g6 Black has no move and is not in check: a draw. Queen g7 is mate!",
+  "de": "Nach Dg6 hat Schwarz keinen Zug und steht nicht im Schach: remis. Dg7 ist matt!"
+ },
+ {
+  "key": "path-17m84m0",
+  "who": "sage",
+  "text": "The king is on the edge. Mate in one.",
+  "de": "Der König steht am Rand. Matt in einem Zug."
+ },
+ {
+  "key": "path-oz8ea5",
+  "who": "sage",
+  "text": "Mate in two. Your queen is ready; bring your king first.",
+  "de": "Matt in zwei Zügen. Deine Dame ist bereit, hol zuerst deinen König."
+ },
+ {
+  "key": "path-1bdijv2",
+  "who": "sage",
+  "text": "King and queen working together. That is the whole secret.",
+  "de": "König und Dame arbeiten zusammen. Das ist das ganze Geheimnis."
+ },
+ {
+  "key": "path-cyoo38",
+  "who": "sage",
+  "text": "Your king wants to guard f7, g7 and h7.",
+  "de": "Dein König soll f7, g7 und h7 bewachen."
+ },
+ {
+  "key": "path-ralieg",
+  "who": "sage",
+  "text": "Mate in two. One quiet king step does it.",
+  "de": "Matt in zwei Zügen. Ein ruhiger Königsschritt reicht."
+ },
+ {
+  "key": "path-kguml",
+  "who": "sage",
+  "text": "Mate in two. This time a quiet queen move locks the king in.",
+  "de": "Matt in zwei Zügen. Diesmal sperrt ein ruhiger Damenzug den König ein."
+ },
+ {
+  "key": "path-1c0mf2f",
+  "who": "sage",
+  "text": "Take the g-file away from the king.",
+  "de": "Nimm dem König die g-Linie weg."
+ },
+ {
+  "key": "path-j37pow",
+  "who": "sage",
+  "text": "Two rooks can mate without any help. One rook cuts the king off along a rank, the other checks on the next rank. Step by step, like climbing stairs.",
+  "de": "Zwei Türme setzen ganz ohne Hilfe matt. Ein Turm schneidet den König auf einer Reihe ab, der andere gibt auf der nächsten Schach. Schritt für Schritt, wie auf einer Treppe."
+ },
+ {
+  "key": "path-1c9h2ul",
+  "who": "sage",
+  "text": "Climb the ladder: check with the rooks in turn until the king reaches the top edge. Start with the b-rook.",
+  "de": "Steig die Treppe hinauf: Gib abwechselnd mit den Türmen Schach, bis der König am oberen Rand steht. Fang mit dem b-Turm an."
+ },
+ {
+  "key": "path-7t8s9s",
+  "who": "sage",
+  "text": "Four checks, four steps up, mate.",
+  "de": "Vier Schachs, vier Stufen hinauf, matt."
+ },
+ {
+  "key": "path-1xblaca",
+  "who": "sage",
+  "text": "Always check on the rank just above the king.",
+  "de": "Gib immer auf der Reihe direkt über dem König Schach."
+ },
+ {
+  "key": "path-1b76w0q",
+  "who": "sage",
+  "text": "If the king walks up to your rooks, don’t panic. Move the attacked rook to the far side of the board, then carry on.",
+  "de": "Kommt der König an deine Türme heran, keine Panik. Zieh den angegriffenen Turm ans andere Ende des Bretts und mach dann weiter."
+ },
+ {
+  "key": "path-1fom9rz",
+  "who": "sage",
+  "text": "Black’s king attacks your rook on b5. Move it far away along the rank.",
+  "de": "Der schwarze König greift deinen Turm auf b5 an. Zieh ihn auf der Reihe weit weg."
+ },
+ {
+  "key": "path-102fmpf",
+  "who": "sage",
+  "text": "Still cutting off the 5th rank, now out of reach. Next comes Rook a6, check.",
+  "de": "Der Turm sperrt weiter die 5. Reihe, jetzt außer Reichweite. Als Nächstes kommt Ta6+."
+ },
+ {
+  "key": "path-wez9bz",
+  "who": "sage",
+  "text": "Does the ladder mate need help from your own king?",
+  "de": "Braucht das Treppenmatt Hilfe von deinem eigenen König?"
+ },
+ {
+  "key": "path-1ub98mr",
+  "who": "sage",
+  "text": "Mate in two. First close the 7th rank.",
+  "de": "Matt in zwei Zügen. Schließ zuerst die 7. Reihe."
+ },
+ {
+  "key": "path-1l2ziwv",
+  "who": "sage",
+  "text": "Mate in two with the rooks.",
+  "de": "Matt in zwei Zügen mit den Türmen."
+ },
+ {
+  "key": "path-1vlusfo",
+  "who": "sage",
+  "text": "Take the g-file first.",
+  "de": "Nimm zuerst die g-Linie."
+ },
+ {
+  "key": "path-1r437gr",
+  "who": "sage",
+  "text": "One rook can’t mate alone, so your king must help. The rook builds a box around the enemy king, your king walks closer, and the box shrinks.",
+  "de": "Ein Turm allein kann nicht mattsetzen, dein König muss helfen. Der Turm baut einen Kasten um den gegnerischen König, dein König rückt näher, und der Kasten schrumpft."
+ },
+ {
+  "key": "path-ewi890",
+  "who": "sage",
+  "text": "The final picture: the kings stand face to face, and the rook checks along the edge. The other king covers every escape square.",
+  "de": "Das Schlussbild: Die Könige stehen sich gegenüber, und der Turm gibt am Rand Schach. Der andere König deckt alle Fluchtfelder."
+ },
+ {
+  "key": "path-1myckko",
+  "who": "sage",
+  "text": "The kings face each other. Mate in one.",
+  "de": "Die Könige stehen sich gegenüber. Matt in einem Zug."
+ },
+ {
+  "key": "path-99a1h8",
+  "who": "sage",
+  "text": "Mate in two. Step in front of the king with yours.",
+  "de": "Matt in zwei Zügen. Stell deinen König vor den gegnerischen."
+ },
+ {
+  "key": "path-1hp4euz",
+  "who": "sage",
+  "text": "Face to face, then the rook check. Perfect.",
+  "de": "Auge in Auge, dann das Turmschach. Perfekt."
+ },
+ {
+  "key": "path-93g1fv",
+  "who": "sage",
+  "text": "Sometimes you need a waiting move: the rook shuffles along its line, and the black king has to step into the mating spot by himself.",
+  "de": "Manchmal brauchst du einen Wartezug: Der Turm rückt auf seiner Linie, und der schwarze König muss von selbst ins Mattfeld laufen."
+ },
+ {
+  "key": "path-1uvyeir",
+  "who": "sage",
+  "text": "Mate in two. A waiting rook move forces the king in front of yours.",
+  "de": "Matt in zwei Zügen. Ein Turm-Wartezug zwingt den König vor deinen."
+ },
+ {
+  "key": "path-i2m2lw",
+  "who": "sage",
+  "text": "Take away b3 and a3 with the rook.",
+  "de": "Nimm mit dem Turm b3 und a3 weg."
+ },
+ {
+  "key": "path-1n87czs",
+  "who": "sage",
+  "text": "Mate in two. Again the rook makes the first move.",
+  "de": "Matt in zwei Zügen. Wieder macht der Turm den ersten Zug."
+ },
+ {
+  "key": "path-1tzxntg",
+  "who": "sage",
+  "text": "With king and rook, where can you mate the enemy king?",
+  "de": "Wo kannst du mit König und Turm den gegnerischen König mattsetzen?"
+ },
+ {
+  "key": "path-yh2ut4",
+  "who": "sage",
+  "text": "In the middle the king has too many squares for one rook and a king.",
+  "de": "In der Mitte hat der König zu viele Felder für einen Turm und einen König."
+ },
+ {
+  "key": "path-1w9elwb",
+  "who": "sage",
+  "text": "Smothered mate: the king is boxed in by his own pieces, and a knight gives check. Nothing can block a knight, so it’s mate.",
+  "de": "Ersticktes Matt: Der König ist von eigenen Figuren eingemauert, und ein Springer gibt Schach. Einen Springer kann man nicht blocken, also ist es matt."
+ },
+ {
+  "key": "path-uxodkc",
+  "who": "sage",
+  "text": "Smother the king! Mate in one.",
+  "de": "Ersticke den König! Matt in einem Zug."
+ },
+ {
+  "key": "path-kk5c4s",
+  "who": "sage",
+  "text": "The famous trick: sacrifice the queen on g8 with check. The rook must take her, and then the knight mates on f7.",
+  "de": "Der berühmte Trick: Opfere die Dame mit Schach auf g8. Der Turm muss sie schlagen, und dann setzt der Springer auf f7 matt."
+ },
+ {
+  "key": "path-liwvn6",
+  "who": "sage",
+  "text": "Mate in two. Be brave with your queen!",
+  "de": "Matt in zwei Zügen. Sei mutig mit deiner Dame!"
+ },
+ {
+  "key": "path-3w94dm",
+  "who": "sage",
+  "text": "A queen sacrifice, then a smothered mate. Beautiful!",
+  "de": "Ein Damenopfer, dann ein ersticktes Matt. Wunderschön!"
+ },
+ {
+  "key": "path-ulog4q",
+  "who": "sage",
+  "text": "Your knight guards g8.",
+  "de": "Dein Springer deckt g8."
+ },
+ {
+  "key": "path-1kre3jd",
+  "who": "sage",
+  "text": "In a smothered mate, what traps the king?",
+  "de": "Was sperrt den König beim erstickten Matt ein?"
+ },
+ {
+  "key": "path-1qnr4br",
+  "who": "sage",
+  "text": "Another classic is the Arabian mate: rook and knight against a king in the corner. The knight guards the rook and the escape square.",
+  "de": "Ein weiterer Klassiker ist das Arabische Matt: Turm und Springer gegen einen König in der Ecke. Der Springer deckt den Turm und das Fluchtfeld."
+ },
+ {
+  "key": "path-if1jpm",
+  "who": "sage",
+  "text": "Find the Arabian mate.",
+  "de": "Finde das Arabische Matt."
+ },
+ {
+  "key": "path-yblst",
+  "who": "sage",
+  "text": "Practice: mating patterns.",
+  "de": "Übung: Mattbilder."
+ },
+ {
+  "key": "path-1f8i7gx",
+  "who": "sage",
+  "text": "How do you protect your king against a back-rank mate?",
+  "de": "Wie schützt du deinen König vor einem Grundreihenmatt?"
+ },
+ {
+  "key": "path-pdlxsh",
+  "who": "sage",
+  "text": "Mate in two.",
+  "de": "Matt in zwei Zügen."
+ },
+ {
+  "key": "path-ojkoa2",
+  "who": "sage",
+  "text": "White to move. Which move is stalemate?",
+  "de": "Weiß am Zug. Welcher Zug macht patt?"
+ },
+ {
+  "key": "path-hyfmd5",
+  "who": "sage",
+  "text": "Queen b6 takes a7, b7 and b8 without check. Queen b7 is mate.",
+  "de": "Db6 nimmt a7, b7 und b8 ohne Schach. Db7 ist matt."
+ },
+ {
+  "key": "path-1ooymfh",
+  "who": "sage",
+  "text": "Many games are decided by a piece somebody forgot to defend. Before every move, ask: what can I take, and what can my opponent take?",
+  "de": "Viele Partien entscheidet eine Figur, die jemand zu decken vergessen hat. Frag dich vor jedem Zug: Was kann ich schlagen, und was kann mein Gegner schlagen?"
+ },
+ {
+  "key": "path-xi32w2",
+  "who": "sage",
+  "text": "Black’s bishop on d5 has no defender. Take it!",
+  "de": "Der schwarze Läufer auf d5 hat keinen Beschützer. Schlag ihn!"
+ },
+ {
+  "key": "path-88l1ir",
+  "who": "sage",
+  "text": "A free bishop. Pieces nobody guards are called hanging.",
+  "de": "Ein Läufer umsonst. Figuren, die niemand deckt, nennt man hängend."
+ },
+ {
+  "key": "path-1m35r5f",
+  "who": "sage",
+  "text": "If a piece is defended, count: attackers against defenders. With more attackers you can usually win it. Start capturing with your cheapest piece.",
+  "de": "Ist eine Figur gedeckt, zähl: Angreifer gegen Verteidiger. Mit mehr Angreifern gewinnst du sie meistens. Schlag zuerst mit deiner billigsten Figur."
+ },
+ {
+  "key": "path-1r73r1r",
+  "who": "sage",
+  "text": "Three white pieces attack the knight on d5; only the queen defends it. Win the knight!",
+  "de": "Drei weiße Figuren greifen den Springer auf d5 an, nur die Dame deckt ihn. Gewinne den Springer!"
+ },
+ {
+  "key": "path-nwamam",
+  "who": "sage",
+  "text": "Three against one: the knight falls.",
+  "de": "Drei gegen einen: Der Springer fällt."
+ },
+ {
+  "key": "path-1ty7lkq",
+  "who": "sage",
+  "text": "White’s knight takes the pawn on d5. Good idea?",
+  "de": "Der weiße Springer schlägt den Bauern auf d5. Gute Idee?"
+ },
+ {
+  "key": "path-1qy7xwm",
+  "who": "sage",
+  "text": "After Knight takes d5 e takes d5 Bishop takes d5 Knight takes d5, White has given a knight and a bishop for two pawns.",
+  "de": "Nach Sxd5 e schlägt d5 Lxd5 Sxd5 hat Weiß Springer und Läufer für zwei Bauern hergegeben."
+ },
+ {
+  "key": "path-zhc696",
+  "who": "sage",
+  "text": "Your queen can take the pawn on e5. Should she?",
+  "de": "Deine Dame kann den Bauern auf e5 schlagen. Soll sie?"
+ },
+ {
+  "key": "path-170kq8z",
+  "who": "sage",
+  "text": "Counting is not enough: 9 points for 1 is a terrible deal.",
+  "de": "Zählen allein reicht nicht: 9 Punkte für 1 ist ein schlechtes Geschäft."
+ },
+ {
+  "key": "path-1nx63y2",
+  "who": "sage",
+  "text": "Black’s bishop attacks your queen. Before you run: is that bishop even defended?",
+  "de": "Der schwarze Läufer greift deine Dame an. Bevor du fliehst: Ist der Läufer überhaupt gedeckt?"
+ },
+ {
+  "key": "path-1k33tkv",
+  "who": "sage",
+  "text": "The attacker was hanging. Always check if a threat is safe.",
+  "de": "Der Angreifer hing. Prüf immer, ob eine Drohung sicher steht."
+ },
+ {
+  "key": "path-psnjkj",
+  "who": "sage",
+  "text": "Your queen can capture the attacker.",
+  "de": "Deine Dame kann den Angreifer schlagen."
+ },
+ {
+  "key": "path-k7phx9",
+  "who": "sage",
+  "text": "Practice: find the piece that is hanging.",
+  "de": "Übung: Finde die Figur, die hängt."
+ },
+ {
+  "key": "path-46efz6",
+  "who": "sage",
+  "text": "A fork is one piece attacking two at once. Your opponent can save only one of them. Knights are the masters of the fork.",
+  "de": "Eine Gabel ist eine Figur, die zwei auf einmal angreift. Dein Gegner kann nur eine retten. Springer sind die Meister der Gabel."
+ },
+ {
+  "key": "path-15ia8jp",
+  "who": "sage",
+  "text": "Find the knight jump that checks the king and attacks the rook.",
+  "de": "Finde den Springersprung, der dem König Schach bietet und den Turm angreift."
+ },
+ {
+  "key": "path-qi4a66",
+  "who": "sage",
+  "text": "The king had to move, and the rook was yours.",
+  "de": "Der König musste ziehen, und der Turm gehörte dir."
+ },
+ {
+  "key": "path-6la94u",
+  "who": "sage",
+  "text": "A fork of king and queen is called a royal fork. The king must step away, and the queen is lost.",
+  "de": "Eine Gabel auf König und Dame heißt Familienschach. Der König muss weg, und die Dame ist verloren."
+ },
+ {
+  "key": "path-1njnkm8",
+  "who": "sage",
+  "text": "Black’s king and queen are a knight’s jump apart. Fork them!",
+  "de": "Schwarzer König und Dame stehen einen Springersprung auseinander. Gabel sie!"
+ },
+ {
+  "key": "path-lsrqlq",
+  "who": "sage",
+  "text": "A knight for a queen. Royal forks win games.",
+  "de": "Ein Springer für eine Dame. Familienschachs gewinnen Partien."
+ },
+ {
+  "key": "path-1gugr92",
+  "who": "sage",
+  "text": "Look at the square f7.",
+  "de": "Schau auf das Feld f7."
+ },
+ {
+  "key": "path-17io7hy",
+  "who": "sage",
+  "text": "Pawns fork too. A pawn attacking two pieces is the cheapest fork of all: whatever it takes, you win.",
+  "de": "Auch Bauern gabeln. Ein Bauer, der zwei Figuren angreift, ist die billigste Gabel: Was er auch schlägt, du gewinnst."
+ },
+ {
+  "key": "path-600v12",
+  "who": "sage",
+  "text": "A famous trick: Black gave the knight on e4 and now wins it back with a pawn fork. Find it!",
+  "de": "Ein berühmter Trick: Schwarz hat den Springer auf e4 gegeben und holt ihn jetzt mit einer Bauerngabel zurück. Finde sie!"
+ },
+ {
+  "key": "path-ijqdlk",
+  "who": "sage",
+  "text": "d5 hits the bishop and the knight. Black gets the piece back.",
+  "de": "d5 greift Läufer und Springer an. Schwarz bekommt die Figur zurück."
+ },
+ {
+  "key": "path-y0tk3g",
+  "who": "sage",
+  "text": "Queens fork too, often with check. Check the king and hit the loose rook.",
+  "de": "Auch Damen gabeln, oft mit Schach. Biete Schach und greif den losen Turm an."
+ },
+ {
+  "key": "path-falprm",
+  "who": "sage",
+  "text": "Check! The king must move, and then the rook on a7 falls. That’s a queen fork.",
+  "de": "Schach! Der König muss ziehen, danach fällt der Turm auf a7. Das ist eine Damengabel."
+ },
+ {
+  "key": "path-16fjjsi",
+  "who": "sage",
+  "text": "Why is a fork with check so strong?",
+  "de": "Warum ist eine Gabel mit Schach so stark?"
+ },
+ {
+  "key": "path-1rzfv82",
+  "who": "sage",
+  "text": "No time to save the other piece, so it simply falls.",
+  "de": "Keine Zeit, die andere Figur zu retten, also fällt sie einfach."
+ },
+ {
+  "key": "path-1len65n",
+  "who": "sage",
+  "text": "Practice: find the fork.",
+  "de": "Übung: Finde die Gabel."
+ },
+ {
+  "key": "path-n6wamu",
+  "who": "sage",
+  "text": "The bishop pins the knight on c6 to the king. The knight may not move at all, as that would expose the king. This is an absolute pin.",
+  "de": "Der Läufer fesselt den Springer c6 an den König. Der Springer darf gar nicht ziehen, sonst stünde der König im Schach. Das ist eine absolute Fesselung."
+ },
+ {
+  "key": "path-11ar3wx",
+  "who": "sage",
+  "text": "Here the knight on f6 is pinned to the queen. It may move, but then the queen is lost. That’s a relative pin.",
+  "de": "Hier ist der Springer f6 an die Dame gefesselt. Er darf ziehen, aber dann ist die Dame weg. Das ist eine relative Fesselung."
+ },
+ {
+  "key": "path-1a33h55",
+  "who": "sage",
+  "text": "Can the knight on f6 move away here?",
+  "de": "Darf der Springer f6 hier wegziehen?"
+ },
+ {
+  "key": "path-1blz3o1",
+  "who": "sage",
+  "text": "Only a pin to the king is absolute. Pins to other pieces just make moving costly.",
+  "de": "Nur eine Fesselung an den König ist absolut. Bei anderen Figuren wird das Wegziehen nur teuer."
+ },
+ {
+  "key": "path-7llht4",
+  "who": "sage",
+  "text": "Black’s knight on e5 is pinned to the king by your rook. A pinned piece can’t run, so attack it with a pawn!",
+  "de": "Der schwarze Springer e5 ist durch deinen Turm an den König gefesselt. Er kann nicht fliehen, also greif ihn mit einem Bauern an!"
+ },
+ {
+  "key": "path-xsn9ex",
+  "who": "sage",
+  "text": "The knight is stuck and falls next move.",
+  "de": "Der Springer steckt fest und fällt im nächsten Zug."
+ },
+ {
+  "key": "path-100we2p",
+  "who": "sage",
+  "text": "Pin the black queen to her king.",
+  "de": "Fessle die schwarze Dame an ihren König."
+ },
+ {
+  "key": "path-76uepg",
+  "who": "sage",
+  "text": "The queen can’t leave the e-file. Black must give her up for a rook.",
+  "de": "Die Dame kann die e-Linie nicht verlassen. Schwarz muss sie für einen Turm hergeben."
+ },
+ {
+  "key": "path-uuum79",
+  "who": "sage",
+  "text": "The f7 pawn seems to guard the knight on g6. But your bishop pins it to the king. Take the knight!",
+  "de": "Der Bauer f7 scheint den Springer g6 zu decken. Aber dein Läufer fesselt ihn an den König. Schlag den Springer!"
+ },
+ {
+  "key": "path-1ukqxka",
+  "who": "sage",
+  "text": "A pinned piece only pretends to defend. It can’t take back.",
+  "de": "Eine gefesselte Figur deckt nur zum Schein. Sie kann nicht zurückschlagen."
+ },
+ {
+  "key": "path-pj1cj1",
+  "who": "sage",
+  "text": "Practice: use the pin.",
+  "de": "Übung: Nutze die Fesselung."
+ },
+ {
+  "key": "path-1hx4jer",
+  "who": "sage",
+  "text": "A skewer is a pin turned around: the more valuable piece stands in front. When it steps aside, you take the piece behind it.",
+  "de": "Ein Spieß ist eine umgedrehte Fesselung: Die wertvollere Figur steht vorne. Geht sie zur Seite, schlägst du die Figur dahinter."
+ },
+ {
+  "key": "path-f41b10",
+  "who": "sage",
+  "text": "What is the difference between a pin and a skewer?",
+  "de": "Was ist der Unterschied zwischen Fesselung und Spieß?"
+ },
+ {
+  "key": "path-189zlld",
+  "who": "sage",
+  "text": "Bishops, rooks and queens can both pin and skewer.",
+  "de": "Läufer, Türme und Damen können fesseln und aufspießen."
+ },
+ {
+  "key": "path-1mdsp11",
+  "who": "sage",
+  "text": "Check the king along the rank and win the rook behind it.",
+  "de": "Biete dem König auf der Reihe Schach und gewinne den Turm dahinter."
+ },
+ {
+  "key": "path-1bcc9v4",
+  "who": "sage",
+  "text": "The king stepped aside and the rook was left alone.",
+  "de": "Der König trat zur Seite, und der Turm stand allein da."
+ },
+ {
+  "key": "path-4x8zas",
+  "who": "sage",
+  "text": "A bishop skewer: check the king, then collect the rook in the corner.",
+  "de": "Ein Läuferspieß: Schach dem König, dann holst du den Turm in der Ecke."
+ },
+ {
+  "key": "path-5ql39a",
+  "who": "sage",
+  "text": "The long diagonal did the work.",
+  "de": "Die lange Diagonale hat die Arbeit gemacht."
+ },
+ {
+  "key": "path-1crbevz",
+  "who": "sage",
+  "text": "King and rook stand on the same long diagonal.",
+  "de": "König und Turm stehen auf derselben langen Diagonale."
+ },
+ {
+  "key": "path-175f2dh",
+  "who": "sage",
+  "text": "Your bishop checks the king, and the queen stands behind the king on the same diagonal. What happens?",
+  "de": "Dein Läufer bietet Schach, und die Dame steht hinter dem König auf derselben Diagonale. Was passiert?"
+ },
+ {
+  "key": "path-4r0udu",
+  "who": "sage",
+  "text": "Unless the check can be blocked or the bishop taken, the queen is lost.",
+  "de": "Wenn das Schach nicht verstellt oder der Läufer geschlagen werden kann, ist die Dame verloren."
+ },
+ {
+  "key": "path-axkg3o",
+  "who": "sage",
+  "text": "Practice: find the skewer.",
+  "de": "Übung: Finde den Spieß."
+ },
+ {
+  "key": "path-d5gkyj",
+  "who": "sage",
+  "text": "A piece with no safe square is trapped: attack it and it is lost. Pieces on the edge of the board, far from home, are in the most danger.",
+  "de": "Eine Figur ohne sicheres Feld ist gefangen: Greif sie an, und sie ist verloren. Am meisten gefährdet sind Figuren am Rand, weit weg von zu Hause."
+ },
+ {
+  "key": "path-1qor0dy",
+  "who": "sage",
+  "text": "Black’s bishop grabbed the a2 pawn. Lock it in with one pawn move!",
+  "de": "Der schwarze Läufer hat den Bauern a2 genommen. Sperr ihn mit einem Bauernzug ein!"
+ },
+ {
+  "key": "path-pvfqgt",
+  "who": "sage",
+  "text": "The bishop has no way out. Your king walks over and eats it.",
+  "de": "Der Läufer kommt nicht mehr raus. Dein König geht hin und frisst ihn."
+ },
+ {
+  "key": "path-huitza",
+  "who": "sage",
+  "text": "White’s queen just took on d4. Hit her with a pawn, and the bishop on b3 will be next.",
+  "de": "Die weiße Dame hat gerade auf d4 geschlagen. Greif sie mit einem Bauern an, dann ist der Läufer b3 als Nächstes dran."
+ },
+ {
+  "key": "path-1gv0dtu",
+  "who": "sage",
+  "text": "After the queen moves, Bishop e6 and c4 shut the bishop in. This trap is called Noah’s Ark.",
+  "de": "Nach dem Damenzug sperren …Le6 und c4 den Läufer ein. Diese Falle heißt Arche-Noah-Falle."
+ },
+ {
+  "key": "path-och7ge",
+  "who": "sage",
+  "text": "Trading means swapping pieces of equal value. When you are ahead, trade pieces: the fewer pieces left, the more your extra one counts.",
+  "de": "Tauschen heißt, gleich wertvolle Figuren abzugeben. Bist du vorne, tausche Figuren: Je weniger übrig sind, desto mehr zählt deine zusätzliche."
+ },
+ {
+  "key": "path-q6w8cy",
+  "who": "sage",
+  "text": "You are a knight up. Your opponent offers to trade queens. Accept?",
+  "de": "Du hast einen Springer mehr. Dein Gegner bietet den Damentausch an. Annehmen?"
+ },
+ {
+  "key": "path-1p26r7t",
+  "who": "sage",
+  "text": "When you are behind it’s the other way round: keep pieces on and look for chances.",
+  "de": "Liegst du hinten, ist es umgekehrt: Behalte Figuren auf dem Brett und such nach Chancen."
+ },
+ {
+  "key": "path-je3mdh",
+  "who": "sage",
+  "text": "Which trade loses material?",
+  "de": "Welcher Tausch verliert Material?"
+ },
+ {
+  "key": "path-13xtesr",
+  "who": "sage",
+  "text": "A rook is worth about 5, a knight about 3.",
+  "de": "Ein Turm ist etwa 5 wert, ein Springer etwa 3."
+ },
+ {
+  "key": "path-rqctri",
+  "who": "sage",
+  "text": "You are a knight up. Trade the queens!",
+  "de": "Du hast einen Springer mehr. Tausch die Damen!"
+ },
+ {
+  "key": "path-n1wt5z",
+  "who": "sage",
+  "text": "Without queens Black has no counterplay, and your extra knight decides.",
+  "de": "Ohne Damen hat Schwarz kein Gegenspiel, und dein Mehrspringer entscheidet."
+ },
+ {
+  "key": "path-mnqsy1",
+  "who": "sage",
+  "text": "Practice: catch the trapped piece.",
+  "de": "Übung: Fang die gefangene Figur."
+ },
+ {
+  "key": "path-q4tzii",
+  "who": "sage",
+  "text": "Count attackers and defenders, then win the knight on e4.",
+  "de": "Zähl Angreifer und Verteidiger, dann gewinne den Springer e4."
+ },
+ {
+  "key": "path-1ear8bm",
+  "who": "sage",
+  "text": "Black chased your knight with a6. Where should it jump?",
+  "de": "Schwarz hat deinen Springer mit a6 verjagt. Wohin soll er springen?"
+ },
+ {
+  "key": "path-6sg5x7",
+  "who": "sage",
+  "text": "Win the black rook with a skewer.",
+  "de": "Gewinne den schwarzen Turm mit einem Spieß."
+ },
+ {
+  "key": "path-1yx63sn",
+  "who": "sage",
+  "text": "Find the pawn fork.",
+  "de": "Finde die Bauerngabel."
+ },
+ {
+  "key": "path-th4cr9",
+  "who": "sage",
+  "text": "A rook attacks a knight, and behind the knight stands the king. What is this?",
+  "de": "Ein Turm greift einen Springer an, und hinter dem Springer steht der König. Was ist das?"
+ },
+ {
+  "key": "path-1rxm4du",
+  "who": "sage",
+  "text": "A pawn is attacked twice and defended twice. Can you win it?",
+  "de": "Ein Bauer wird zweimal angegriffen und zweimal gedeckt. Kannst du ihn gewinnen?"
+ },
+ {
+  "key": "path-hz9h2g",
+  "who": "sage",
+  "text": "You are a rook down. Should you trade pieces?",
+  "de": "Du hast einen Turm weniger. Solltest du Figuren tauschen?"
+ },
+ {
+  "key": "path-hxiypg",
+  "who": "sage",
+  "text": "The four squares in the middle, d4, e4, d5 and e5, are the centre. Pieces there reach the most squares, so both sides fight for it from move one.",
+  "de": "Die vier Felder in der Mitte, d4, e4, d5 und e5, sind das Zentrum. Figuren dort erreichen die meisten Felder, darum kämpfen beide Seiten ab dem ersten Zug darum."
+ },
+ {
+  "key": "path-7titk8",
+  "who": "sage",
+  "text": "Make your first move: put a pawn in the centre.",
+  "de": "Mach deinen ersten Zug: Stell einen Bauern ins Zentrum."
+ },
+ {
+  "key": "path-1orlyud",
+  "who": "sage",
+  "text": "A strong start: the pawn takes space and opens lines for your queen and a bishop.",
+  "de": "Ein starker Start: Der Bauer nimmt Raum und öffnet Linien für Dame und Läufer."
+ },
+ {
+  "key": "path-pfx7d5",
+  "who": "sage",
+  "text": "Why are pieces stronger in the centre?",
+  "de": "Warum sind Figuren im Zentrum stärker?"
+ },
+ {
+  "key": "path-1embmri",
+  "who": "sage",
+  "text": "From the centre a piece can quickly switch to either side of the board.",
+  "de": "Aus dem Zentrum kann eine Figur schnell auf beide Flügel wechseln."
+ },
+ {
+  "key": "path-14gmf88",
+  "who": "sage",
+  "text": "Two pawns side by side on d4 and e4 are a dream centre. They take away the best squares from the enemy pieces.",
+  "de": "Zwei Bauern nebeneinander auf d4 und e4 sind ein Traumzentrum. Sie nehmen den gegnerischen Figuren die besten Felder weg."
+ },
+ {
+  "key": "path-x9597w",
+  "who": "sage",
+  "text": "Black ignored the centre with a6. Grab it with a second pawn!",
+  "de": "Schwarz hat das Zentrum mit a6 ignoriert. Schnapp es dir mit einem zweiten Bauern!"
+ },
+ {
+  "key": "path-15ogo0y",
+  "who": "sage",
+  "text": "Two pawns in the centre. Black will have to work hard for space.",
+  "de": "Zwei Bauern im Zentrum. Schwarz muss hart um Raum kämpfen."
+ },
+ {
+  "key": "path-4pn8si",
+  "who": "sage",
+  "text": "You are Black. White opened with d4. Claim your share of the centre.",
+  "de": "Du spielst Schwarz. Weiß hat mit d4 eröffnet. Hol dir deinen Teil vom Zentrum."
+ },
+ {
+  "key": "path-to7a13",
+  "who": "sage",
+  "text": "Good: you don’t leave the centre to White.",
+  "de": "Gut: Du überlässt Weiß nicht das Zentrum."
+ },
+ {
+  "key": "path-11xlelq",
+  "who": "sage",
+  "text": "A pawn or a knight can fight for e4 and d5.",
+  "de": "Ein Bauer oder ein Springer kann um e4 und d5 kämpfen."
+ },
+ {
+  "key": "path-31djub",
+  "who": "sage",
+  "text": "Practice: early-game puzzles.",
+  "de": "Übung: Aufgaben aus der Eröffnung."
+ },
+ {
+  "key": "path-u8vi7x",
+  "who": "sage",
+  "text": "Developing means bringing knights and bishops off the back rank toward the centre. Knights usually go first: their best squares are easy to pick.",
+  "de": "Entwickeln heißt, Springer und Läufer von der Grundreihe Richtung Zentrum zu bringen. Springer kommen meist zuerst: Ihre besten Felder sind leicht zu finden."
+ },
+ {
+  "key": "path-1s19hq5",
+  "who": "sage",
+  "text": "Develop a knight toward the centre.",
+  "de": "Entwickle einen Springer Richtung Zentrum."
+ },
+ {
+  "key": "path-1tmfmyi",
+  "who": "sage",
+  "text": "Out it comes, toward the centre. Your next pieces can follow just as quickly.",
+  "de": "Raus damit, Richtung Zentrum. Die nächsten Figuren können genauso schnell folgen."
+ },
+ {
+  "key": "path-18vj8s8",
+  "who": "sage",
+  "text": "You are Black, and your e5 pawn is attacked. Defend it by developing a piece.",
+  "de": "Du spielst Schwarz, und dein Bauer e5 wird angegriffen. Deck ihn, indem du eine Figur entwickelst."
+ },
+ {
+  "key": "path-t3eom2",
+  "who": "sage",
+  "text": "Defended and developed in one move.",
+  "de": "Gedeckt und entwickelt in einem Zug."
+ },
+ {
+  "key": "path-1swhrzq",
+  "who": "sage",
+  "text": "Which knight can guard e5?",
+  "de": "Welcher Springer kann e5 decken?"
+ },
+ {
+  "key": "path-17mol3r",
+  "who": "sage",
+  "text": "Which knight move is better: Knight f3 or Knight h3",
+  "de": "Welcher Springerzug ist besser: Sf3 oder Sh3?"
+ },
+ {
+  "key": "path-19hr5t0",
+  "who": "sage",
+  "text": "A knight on the edge reaches few squares and none in the centre.",
+  "de": "Ein Springer am Rand erreicht wenige Felder und keines im Zentrum."
+ },
+ {
+  "key": "path-1l01n9i",
+  "who": "sage",
+  "text": "Now bring a bishop to an active square.",
+  "de": "Bring jetzt einen Läufer auf ein aktives Feld."
+ },
+ {
+  "key": "path-h539nr",
+  "who": "sage",
+  "text": "The bishop is out, and your king is one step closer to castling.",
+  "de": "Der Läufer ist draußen, und dein König ist der Rochade einen Schritt näher."
+ },
+ {
+  "key": "path-162var1",
+  "who": "sage",
+  "text": "Two more rules: don’t move one piece twice without a reason, and don’t bring the queen out early. Enemy pieces chase her and develop with tempo.",
+  "de": "Noch zwei Regeln: Zieh nicht ohne Grund zweimal mit derselben Figur, und bring die Dame nicht zu früh raus. Gegnerische Figuren jagen sie und entwickeln sich dabei mit Tempo."
+ },
+ {
+  "key": "path-1hw3yx",
+  "who": "sage",
+  "text": "You are Black. White’s early queen threatens Queen takes f7 mate. Stop it by developing a knight.",
+  "de": "Du spielst Schwarz. Die frühe weiße Dame droht Dxf7 matt. Verhindere es, indem du einen Springer entwickelst."
+ },
+ {
+  "key": "path-1t7jokb",
+  "who": "sage",
+  "text": "The knight blocks the queen, and soon Knight d4 can chase her again.",
+  "de": "Der Springer sperrt die Dame aus, und bald kann …Sd4 sie wieder jagen."
+ },
+ {
+  "key": "path-1yzeg4l",
+  "who": "sage",
+  "text": "After 1. e4 e5, what is the best plan for the next few moves?",
+  "de": "Nach 1. e4 e5: Was ist der beste Plan für die nächsten Züge?"
+ },
+ {
+  "key": "path-we74sw",
+  "who": "sage",
+  "text": "A king in the middle is in danger once the centre opens. Castling tucks him away and brings a rook toward the centre, all in one move.",
+  "de": "Ein König in der Mitte ist in Gefahr, sobald sich das Zentrum öffnet. Die Rochade bringt ihn in Sicherheit und einen Turm Richtung Mitte, alles in einem Zug."
+ },
+ {
+  "key": "path-1y5b0i6",
+  "who": "sage",
+  "text": "To castle, the king moves two squares toward a rook, and the rook jumps over him. Neither may have moved, and the king may not be in check or cross an attacked square.",
+  "de": "Bei der Rochade zieht der König zwei Felder Richtung Turm, und der Turm springt über ihn. Beide dürfen noch nicht gezogen haben, und der König darf nicht im Schach stehen oder ein bedrohtes Feld überqueren."
+ },
+ {
+  "key": "path-l64a18",
+  "who": "sage",
+  "text": "Your knight and bishop are out. Castle now!",
+  "de": "Springer und Läufer sind draußen. Rochiere jetzt!"
+ },
+ {
+  "key": "path-hfl411",
+  "who": "sage",
+  "text": "King safe, rook ready. That’s how a good opening looks.",
+  "de": "König sicher, Turm bereit. So sieht eine gute Eröffnung aus."
+ },
+ {
+  "key": "path-1w82xbg",
+  "who": "sage",
+  "text": "Move the king two squares toward the rook.",
+  "de": "Zieh den König zwei Felder Richtung Turm."
+ },
+ {
+  "key": "path-12zbnpn",
+  "who": "sage",
+  "text": "Can White castle kingside right now?",
+  "de": "Darf Weiß jetzt kurz rochieren?"
+ },
+ {
+  "key": "path-z6e6fh",
+  "who": "sage",
+  "text": "The king may never castle into check. White must block that diagonal first.",
+  "de": "Der König darf nie ins Schach rochieren. Weiß muss diese Diagonale erst verstellen."
+ },
+ {
+  "key": "path-1jnx3mp",
+  "who": "sage",
+  "text": "After castling, leave the pawns in front of your king alone. Every pawn move there leaves holes that enemy pieces can use.",
+  "de": "Lass nach der Rochade die Bauern vor deinem König stehen. Jeder Bauernzug dort hinterlässt Löcher, die gegnerische Figuren nutzen können."
+ },
+ {
+  "key": "path-16z1xlk",
+  "who": "sage",
+  "text": "Your king has castled kingside. Which move weakens it the most?",
+  "de": "Dein König hat kurz rochiert. Welcher Zug schwächt ihn am meisten?"
+ },
+ {
+  "key": "path-1wawqec",
+  "who": "sage",
+  "text": "g4 tears open the king’s shelter and leaves holes on f3 and h3.",
+  "de": "g4 reißt den Schutz des Königs auf und lässt Löcher auf f3 und h3."
+ },
+ {
+  "key": "path-12kcozw",
+  "who": "sage",
+  "text": "You are Black. Your pieces are ready. Castle!",
+  "de": "Du spielst Schwarz. Deine Figuren sind bereit. Rochiere!"
+ },
+ {
+  "key": "path-lm53q3",
+  "who": "sage",
+  "text": "Both kings are safe. Now the real game begins.",
+  "de": "Beide Könige sind sicher. Jetzt beginnt das eigentliche Spiel."
+ },
+ {
+  "key": "path-112rvzy",
+  "who": "sage",
+  "text": "Your opponent’s king is still in the middle and the centre is opening up. What should you do?",
+  "de": "Der gegnerische König steht noch in der Mitte, und das Zentrum öffnet sich. Was solltest du tun?"
+ },
+ {
+  "key": "path-6evrad",
+  "who": "sage",
+  "text": "A king stuck in the centre is a target. Punish it before he castles.",
+  "de": "Ein König, der in der Mitte festsitzt, ist ein Ziel. Bestrafe es, bevor er rochiert."
+ },
+ {
+  "key": "path-skwi8y",
+  "who": "sage",
+  "text": "At the start only the king defends f7. That makes it Black’s weakest square and a favourite target of early attacks. For White, it’s f2.",
+  "de": "Am Anfang deckt nur der König f7. Darum ist es das schwächste Feld von Schwarz und ein beliebtes Ziel früher Angriffe. Bei Weiß ist es f2."
+ },
+ {
+  "key": "path-d0zuuu",
+  "who": "sage",
+  "text": "This is the Scholar’s Mate setup: queen and bishop both aim at f7. If Black doesn’t react, Queen takes f7 is checkmate.",
+  "de": "So sieht das Schäfermatt aus: Dame und Läufer zielen beide auf f7. Reagiert Schwarz nicht, ist Dxf7 matt."
+ },
+ {
+  "key": "path-1a5197v",
+  "who": "sage",
+  "text": "You are Black. Stop the mate on f7!",
+  "de": "Du spielst Schwarz. Verhindere das Matt auf f7!"
+ },
+ {
+  "key": "path-1mzqj5h",
+  "who": "sage",
+  "text": "Mate stopped. Next, Knight f6 and Bishop g7 will chase the queen.",
+  "de": "Matt verhindert. Als Nächstes jagen …Sf6 und …Lg7 die Dame."
+ },
+ {
+  "key": "path-156dw3u",
+  "who": "sage",
+  "text": "Block the queen or guard f7 once more.",
+  "de": "Sperr die Dame aus oder deck f7 ein weiteres Mal."
+ },
+ {
+  "key": "path-1re4c71",
+  "who": "sage",
+  "text": "Black played Knight f6? and forgot about f7. Punish it!",
+  "de": "Schwarz hat …Sf6?? gespielt und f7 vergessen. Bestraf das!"
+ },
+ {
+  "key": "path-1fotoqa",
+  "who": "sage",
+  "text": "Scholar’s Mate. Now you know it, you’ll never fall for it.",
+  "de": "Schäfermatt. Jetzt kennst du es und fällst nie mehr darauf herein."
+ },
+ {
+  "key": "path-174jv4l",
+  "who": "sage",
+  "text": "Black’s bishop pins the knight on f3 to the queen. But it’s only a relative pin, and that opens the door to Légal’s Mate.",
+  "de": "Der schwarze Läufer fesselt den Springer f3 an die Dame. Aber das ist nur eine relative Fesselung, und das öffnet die Tür zum Seekadettenmatt."
+ },
+ {
+  "key": "path-1clfp38",
+  "who": "sage",
+  "text": "Ignore the pin: take on e5 and offer your queen! If Black grabs her, finish with your minor pieces.",
+  "de": "Ignorier die Fesselung: Schlag auf e5 und biete deine Dame an! Nimmt Schwarz sie, setzt du mit den Leichtfiguren matt."
+ },
+ {
+  "key": "path-1cx02xk",
+  "who": "sage",
+  "text": "Légal’s Mate: three minor pieces beat a queen. As Black, never grab a queen without asking why it’s free.",
+  "de": "Seekadettenmatt: Drei Leichtfiguren schlagen eine Dame. Als Schwarzer nimm nie eine Dame, ohne zu fragen, warum sie frei ist."
+ },
+ {
+  "key": "path-10ble5",
+  "who": "sage",
+  "text": "You are Black. White’s knight and bishop both aim at f7, the start of the Fried Liver idea. Block the bishop with a pawn!",
+  "de": "Du spielst Schwarz. Springer und Läufer zielen beide auf f7, der Anfang der Fegatello-Idee. Sperr den Läufer mit einem Bauern ab!"
+ },
+ {
+  "key": "path-b2yj1p",
+  "who": "sage",
+  "text": "The bishop no longer sees f7.",
+  "de": "Der Läufer sieht f7 nicht mehr."
+ },
+ {
+  "key": "path-1nuf8sc",
+  "who": "sage",
+  "text": "After 5. e takes d5, taking back with 5…Knight takes d5 allows 6. Knight takes f7 King takes f7 7. Queen f3, check and a fierce attack on the king. That is the Fried Liver.",
+  "de": "Nach 5. e schlägt d5 erlaubt das Zurückschlagen 5…Sxd5? den Zug 6.Sxf7! König schlägt f7 7.Df3+ mit einem wilden Königsangriff. Das ist der Fegatello-Angriff."
+ },
+ {
+  "key": "path-1q6h474",
+  "who": "sage",
+  "text": "Don’t take back on d5. Chase the bishop with your knight instead.",
+  "de": "Schlag nicht auf d5 zurück. Jag stattdessen den Läufer mit deinem Springer."
+ },
+ {
+  "key": "path-agesrn",
+  "who": "sage",
+  "text": "The bishop must leave, and the attack on f7 fades. Black gets active play for the pawn.",
+  "de": "Der Läufer muss weg, und der Druck auf f7 lässt nach. Schwarz bekommt aktives Spiel für den Bauern."
+ },
+ {
+  "key": "path-gfbjcq",
+  "who": "sage",
+  "text": "Practice: traps and attacks on f7.",
+  "de": "Übung: Fallen und Angriffe auf f7."
+ },
+ {
+  "key": "path-1yrmkfm",
+  "who": "sage",
+  "text": "The opening is done when your knights and bishops are out, your king has castled and your rooks see each other. That last step is called connecting the rooks.",
+  "de": "Die Eröffnung ist geschafft, wenn Springer und Läufer draußen sind, der König rochiert hat und die Türme sich sehen. Den letzten Schritt nennt man Türme verbinden."
+ },
+ {
+  "key": "path-rro31h",
+  "who": "sage",
+  "text": "Are White’s rooks connected here?",
+  "de": "Sind die weißen Türme hier verbunden?"
+ },
+ {
+  "key": "path-1jh61gj",
+  "who": "sage",
+  "text": "Connect your rooks: move the queen off the back rank.",
+  "de": "Verbinde deine Türme: Zieh die Dame von der Grundreihe."
+ },
+ {
+  "key": "path-v7ogri",
+  "who": "sage",
+  "text": "Now the rooks protect each other and can go to any file.",
+  "de": "Jetzt decken sich die Türme und können auf jede Linie."
+ },
+ {
+  "key": "path-88nz25",
+  "who": "sage",
+  "text": "e2 or c2 are good squares for the queen.",
+  "de": "e2 oder c2 sind gute Felder für die Dame."
+ },
+ {
+  "key": "path-18wcp5l",
+  "who": "sage",
+  "text": "Rooks love open files, lines with no pawns on them. From there they reach deep into the enemy camp.",
+  "de": "Türme lieben offene Linien, also Linien ohne Bauern. Von dort reichen sie tief ins gegnerische Lager."
+ },
+ {
+  "key": "path-3yo1s7",
+  "who": "sage",
+  "text": "The queens are gone and the d-file is open. Put your rook on it, with check!",
+  "de": "Die Damen sind weg, und die d-Linie ist offen. Stell deinen Turm darauf, mit Schach!"
+ },
+ {
+  "key": "path-686pd5",
+  "who": "sage",
+  "text": "The rook owns the open file and pushes the king around.",
+  "de": "Der Turm beherrscht die offene Linie und scheucht den König herum."
+ },
+ {
+  "key": "path-1xz1y96",
+  "who": "sage",
+  "text": "Then make a plan. Look for a target: a weak pawn, a loose piece, a hole near the king. Bring your pieces toward it, one by one.",
+  "de": "Dann mach einen Plan. Such ein Ziel: einen schwachen Bauern, eine lose Figur, ein Loch beim König. Bring deine Figuren nach und nach dorthin."
+ },
+ {
+  "key": "path-i6f65e",
+  "who": "sage",
+  "text": "Your pieces are out and your king is safe. What next?",
+  "de": "Deine Figuren sind draußen, dein König ist sicher. Was jetzt?"
+ },
+ {
+  "key": "path-1u7ckq8",
+  "who": "sage",
+  "text": "Want to learn real openings move by move? The Openings section in the Learn tab teaches them one at a time, built on these principles.",
+  "de": "Willst du echte Eröffnungen Zug für Zug lernen? Der Bereich Eröffnungen im Lernen-Tab bringt sie dir einzeln bei, aufgebaut auf diesen Grundsätzen."
+ },
+ {
+  "key": "path-1wikkeb",
+  "who": "sage",
+  "text": "Which four squares form the centre?",
+  "de": "Welche vier Felder bilden das Zentrum?"
+ },
+ {
+  "key": "path-16rl2eo",
+  "who": "sage",
+  "text": "You are Black. Answer 1. e4 by putting a pawn in the centre.",
+  "de": "Du spielst Schwarz. Antworte auf 1. e4 mit einem Bauern im Zentrum."
+ },
+ {
+  "key": "path-fhg6m8",
+  "who": "sage",
+  "text": "When should your queen usually join the game?",
+  "de": "Wann sollte deine Dame meistens ins Spiel kommen?"
+ },
+ {
+  "key": "path-9gec6m",
+  "who": "sage",
+  "text": "You are Black. White threatens mate on f7. Stop it, ideally while developing.",
+  "de": "Du spielst Schwarz. Weiß droht Matt auf f7. Verhindere es, am besten mit einem Entwicklungszug."
+ },
+ {
+  "key": "path-zrb2s",
+  "who": "sage",
+  "text": "Black forgot about f7. Checkmate!",
+  "de": "Schwarz hat f7 vergessen. Setz matt!"
+ },
+ {
+  "key": "path-qonlys",
+  "who": "sage",
+  "text": "You are Black. Get your king to safety.",
+  "de": "Du spielst Schwarz. Bring deinen König in Sicherheit."
+ },
+ {
+  "key": "path-16d79a5",
+  "who": "sage",
+  "text": "When are your rooks connected?",
+  "de": "Wann sind deine Türme verbunden?"
+ },
+ {
+  "key": "path-z3i9tr",
+  "who": "sage",
+  "text": "A discovered attack: one piece steps aside and opens a line for the piece behind it. Now two pieces can attack at the same time.",
+  "de": "Ein Abzugsangriff: Eine Figur geht zur Seite und öffnet die Linie für die Figur dahinter. Jetzt können zwei Figuren gleichzeitig angreifen."
+ },
+ {
+  "key": "path-43d7h5",
+  "who": "sage",
+  "text": "Your knight jumps away from e4. Which black piece is then attacked by your rook?",
+  "de": "Dein Springer springt von e4 weg. Welche schwarze Figur greift dann dein Turm an?"
+ },
+ {
+  "key": "path-v9o64q",
+  "who": "sage",
+  "text": "The knight was blocking the e-file. Once it moves, the rook sees all the way to e8.",
+  "de": "Der Springer hat die e-Linie versperrt. Sobald er zieht, sieht der Turm bis nach e8."
+ },
+ {
+  "key": "path-yb5brp",
+  "who": "sage",
+  "text": "You’re Black. Your rook on d8 stares at White’s queen, but your own knight is in the way. Move it with check!",
+  "de": "Du spielst Schwarz. Dein Turm auf d8 zielt auf die weiße Dame, aber dein Springer steht im Weg. Zieh ihn mit Schach!"
+ },
+ {
+  "key": "path-6jzy1v",
+  "who": "sage",
+  "text": "Check! After g takes f3 your rook takes the queen on d2.",
+  "de": "Schach! Nach g schlägt f3 schlägt dein Turm die Dame auf d2."
+ },
+ {
+  "key": "path-vt7prt",
+  "who": "sage",
+  "text": "Which knight jump attacks the white king?",
+  "de": "Welcher Springersprung greift den weißen König an?"
+ },
+ {
+  "key": "path-d675n4",
+  "who": "sage",
+  "text": "If the uncovered piece gives check, it’s a discovered check. The piece that moved may go almost anywhere, because the check must be answered first.",
+  "de": "Gibt die freigelegte Figur Schach, ist es ein Abzugsschach. Die gezogene Figur darf fast überallhin, denn zuerst muss das Schach pariert werden."
+ },
+ {
+  "key": "path-56kei2",
+  "who": "sage",
+  "text": "This trap really happens in games. Your queen and the black king share the e-file. Find the knight move that wins the queen.",
+  "de": "Diese Falle passiert wirklich in Partien. Deine Dame und der schwarze König stehen auf der e-Linie. Finde den Springerzug, der die Dame gewinnt."
+ },
+ {
+  "key": "path-1yswpn1",
+  "who": "sage",
+  "text": "Discovered check! Black has to block it, and then Knight takes d8 picks up the queen.",
+  "de": "Abzugsschach! Schwarz muss es abwehren, danach holt Sxd8 die Dame."
+ },
+ {
+  "key": "path-4bfcmn",
+  "who": "sage",
+  "text": "Uncover the check and attack d8 at the same time.",
+  "de": "Gib Abzugsschach und greif gleichzeitig d8 an."
+ },
+ {
+  "key": "path-1cn3m78",
+  "who": "sage",
+  "text": "Why is a discovered check so dangerous?",
+  "de": "Warum ist ein Abzugsschach so gefährlich?"
+ },
+ {
+  "key": "path-u5wrhx",
+  "who": "sage",
+  "text": "Your opponent is busy with the check, so the piece that moved gets a free hit.",
+  "de": "Dein Gegner ist mit dem Schach beschäftigt, also bekommt die gezogene Figur einen freien Schlag."
+ },
+ {
+  "key": "path-v3vpu4",
+  "who": "sage",
+  "text": "Practice: uncover an attack.",
+  "de": "Übung: Deck einen Angriff auf."
+ },
+ {
+  "key": "path-jtqyda",
+  "who": "sage",
+  "text": "In a double check, two pieces give check at once. You can’t block two lines or capture two pieces, so the king must move.",
+  "de": "Beim Doppelschach geben zwei Figuren gleichzeitig Schach. Zwei Linien sperren oder zwei Figuren schlagen geht nicht, also muss der König ziehen."
+ },
+ {
+  "key": "path-48ppqi",
+  "who": "sage",
+  "text": "Your king is in double check. What can you do?",
+  "de": "Dein König steht im Doppelschach. Was kannst du tun?"
+ },
+ {
+  "key": "path-1lvk054",
+  "who": "sage",
+  "text": "Capturing or blocking stops just one check. Only a king move can escape both.",
+  "de": "Schlagen oder Dazwischenziehen stoppt nur ein Schach. Nur ein Königszug entkommt beiden."
+ },
+ {
+  "key": "path-jukj27",
+  "who": "sage",
+  "text": "The black king is stuck at home and the e-file is open behind your knight. Jump with double check — it’s mate!",
+  "de": "Der schwarze König steckt zu Hause fest, und hinter deinem Springer ist die e-Linie offen. Spring mit Doppelschach – das ist matt!"
+ },
+ {
+  "key": "path-y0t3db",
+  "who": "sage",
+  "text": "Mate! Black could capture the knight, but not both checking pieces at once.",
+  "de": "Matt! Schwarz könnte den Springer schlagen, aber nicht beide Angreifer zugleich."
+ },
+ {
+  "key": "path-3gsq7j",
+  "who": "sage",
+  "text": "Double check doesn’t have to be mate to win. Find the knight jump that checks twice and also hits the black queen.",
+  "de": "Ein Doppelschach muss nicht matt sein, um zu gewinnen. Finde den Springersprung, der doppelt Schach gibt und die Dame angreift."
+ },
+ {
+  "key": "path-1q569el",
+  "who": "sage",
+  "text": "The king had to step aside, and the queen fell.",
+  "de": "Der König musste ausweichen, und die Dame fiel."
+ },
+ {
+  "key": "path-v2efwy",
+  "who": "sage",
+  "text": "g takes f6 is not allowed in a double check.",
+  "de": "g schlägt f6 ist im Doppelschach nicht erlaubt."
+ },
+ {
+  "key": "path-1sv24ff",
+  "who": "sage",
+  "text": "Knight plus long-range piece is the classic double check team. Look for it whenever a knight stands in front of your rook, queen or bishop.",
+  "de": "Springer plus Langschrittler ist das klassische Doppelschach-Team. Achte darauf, wenn ein Springer vor deinem Turm, deiner Dame oder deinem Läufer steht."
+ },
+ {
+  "key": "path-yu26kw",
+  "who": "sage",
+  "text": "Mate in 2! Start with a double check, then the knight finishes alone.",
+  "de": "Matt in 2! Beginne mit einem Doppelschach, dann setzt der Springer allein matt."
+ },
+ {
+  "key": "path-tebtck",
+  "who": "sage",
+  "text": "The king had one square, g8, and the knight followed it there. Beautiful!",
+  "de": "Der König hatte nur g8, und der Springer ist ihm gefolgt. Wunderschön!"
+ },
+ {
+  "key": "path-10qh1zq",
+  "who": "sage",
+  "text": "Take on f7: knight and bishop both check h8.",
+  "de": "Schlag auf f7: Springer und Läufer geben beide Schach auf h8."
+ },
+ {
+  "key": "path-1y43bt7",
+  "who": "sage",
+  "text": "Practice: double check.",
+  "de": "Übung: Doppelschach."
+ },
+ {
+  "key": "path-169f6j9",
+  "who": "sage",
+  "text": "Many pieces have a job, like guarding a square or another piece. Deflection forces the guard away, often with a capture it can’t ignore.",
+  "de": "Viele Figuren haben eine Aufgabe, etwa ein Feld oder eine Figur zu decken. Die Ablenkung zwingt den Wächter weg, oft mit einem Schlag, den er nicht ignorieren kann."
+ },
+ {
+  "key": "path-1prnsyu",
+  "who": "sage",
+  "text": "The black rook guards both the queen and the back rank. Give it one job too many!",
+  "de": "Der schwarze Turm deckt die Dame und die Grundreihe. Gib ihm eine Aufgabe zu viel!"
+ },
+ {
+  "key": "path-xb1bvc",
+  "who": "sage",
+  "text": "If Rook takes d6, then Rook e8 is mate. The rook can’t do both jobs, so the queen is simply gone.",
+  "de": "Nach Txd6 ist Te8 matt. Der Turm schafft nicht beide Aufgaben, also ist die Dame einfach weg."
+ },
+ {
+  "key": "path-hydjx5",
+  "who": "sage",
+  "text": "What happens if the rook leaves d8?",
+  "de": "Was passiert, wenn der Turm d8 verlässt?"
+ },
+ {
+  "key": "path-1539h5m",
+  "who": "sage",
+  "text": "A piece that must guard two things at once is called…",
+  "de": "Eine Figur, die zwei Dinge gleichzeitig decken muss, nennt man …"
+ },
+ {
+  "key": "path-vnapbt",
+  "who": "sage",
+  "text": "An overloaded piece is the perfect target for deflection: pull it away from one job.",
+  "de": "Eine überlastete Figur ist das perfekte Ziel für Ablenkung: Lock sie von einer Aufgabe weg."
+ },
+ {
+  "key": "path-1hmluyx",
+  "who": "sage",
+  "text": "A decoy (attraction) does the opposite: a sacrifice lures a piece, often the king, onto a bad square where a fork or mate is waiting.",
+  "de": "Die Hinlenkung macht das Gegenteil: Ein Opfer lockt eine Figur, oft den König, auf ein schlechtes Feld, wo eine Gabel oder ein Matt wartet."
+ },
+ {
+  "key": "path-1l0qpz1",
+  "who": "sage",
+  "text": "Lure the king to f8 with a sacrifice, then fork king and queen.",
+  "de": "Lock den König mit einem Opfer nach f8, dann gabel König und Dame."
+ },
+ {
+  "key": "path-1jz0d24",
+  "who": "sage",
+  "text": "Check and attack on b6: the queen is lost. The king went exactly where you wanted.",
+  "de": "Schach und Angriff auf b6: Die Dame ist verloren. Der König ging genau dorthin, wo du ihn wolltest."
+ },
+ {
+  "key": "path-19yi5ku",
+  "who": "sage",
+  "text": "Start with Rook takes f8, check. The king has to take back.",
+  "de": "Beginne mit Txf8+. Der König muss zurückschlagen."
+ },
+ {
+  "key": "path-aysq2t",
+  "who": "sage",
+  "text": "Practice: deflect and decoy.",
+  "de": "Übung: Ablenken und Hinlenken."
+ },
+ {
+  "key": "path-19j1urn",
+  "who": "sage",
+  "text": "If a piece is defended only once, capture or chase away its defender. Then the piece hangs, and you can take it.",
+  "de": "Ist eine Figur nur einmal gedeckt, schlag oder vertreib ihren Verteidiger. Dann hängt die Figur, und du kannst sie nehmen."
+ },
+ {
+  "key": "path-x4cxpb",
+  "who": "sage",
+  "text": "Which black piece defends the bishop on d5?",
+  "de": "Welche schwarze Figur deckt den Läufer auf d5?"
+ },
+ {
+  "key": "path-1f1eqp3",
+  "who": "sage",
+  "text": "Only the knight guards d5. Your rook on d1 already attacks it.",
+  "de": "Nur der Springer deckt d5. Dein Turm auf d1 greift ihn schon an."
+ },
+ {
+  "key": "path-td4v57",
+  "who": "sage",
+  "text": "Now use it: take away the defender, and the bishop on d5 falls.",
+  "de": "Jetzt nutz es: Nimm den Verteidiger weg, und der Läufer auf d5 fällt."
+ },
+ {
+  "key": "path-8mdyod",
+  "who": "sage",
+  "text": "If Black takes back on f6, Rook takes d5 wins the bishop. A piece up!",
+  "de": "Schlägt Schwarz auf f6 zurück, gewinnt Txd5 den Läufer. Eine Figur mehr!"
+ },
+ {
+  "key": "path-fbesqp",
+  "who": "sage",
+  "text": "A defender may also guard a mating square. Remove it, and the mate comes through.",
+  "de": "Ein Verteidiger kann auch ein Mattfeld decken. Beseitige ihn, und das Matt kommt durch."
+ },
+ {
+  "key": "path-1bbynxu",
+  "who": "sage",
+  "text": "You’re Black. The knight on f3 is the only guard of h2, and it attacks your queen. Get rid of it!",
+  "de": "Du spielst Schwarz. Der Springer auf f3 ist der einzige Wächter von h2 und greift deine Dame an. Weg mit ihm!"
+ },
+ {
+  "key": "path-17175xp",
+  "who": "sage",
+  "text": "If g takes f3, then Queen takes h2 is mate. White has to give up the queen instead.",
+  "de": "Nach g schlägt f3 ist Dxh2 matt. Weiß muss stattdessen die Dame hergeben."
+ },
+ {
+  "key": "path-1sjtxo1",
+  "who": "sage",
+  "text": "Your target is defended once and attacked once. What’s the plan?",
+  "de": "Dein Ziel ist einmal gedeckt und einmal angegriffen. Was ist der Plan?"
+ },
+ {
+  "key": "path-1rv4w7b",
+  "who": "sage",
+  "text": "Taking first only trades. Remove the defender, and the target is free.",
+  "de": "Zuerst schlagen ist nur ein Tausch. Beseitige den Verteidiger, und das Ziel ist frei."
+ },
+ {
+  "key": "path-p713oy",
+  "who": "sage",
+  "text": "Practice: remove the defender.",
+  "de": "Übung: Beseitige den Verteidiger."
+ },
+ {
+  "key": "path-rkzias",
+  "who": "sage",
+  "text": "Don’t take back on autopilot. An in-between move (German: Zwischenzug) is a stronger move played first, often a check, before the expected recapture.",
+  "de": "Schlag nicht automatisch zurück. Ein Zwischenzug ist ein stärkerer Zug, den du zuerst spielst, oft ein Schach, bevor du zurückschlägst."
+ },
+ {
+  "key": "path-15i0vu1",
+  "who": "sage",
+  "text": "Black just took your queen on e2. Before you take back, is there something even better?",
+  "de": "Schwarz hat gerade deine Dame auf e2 geschlagen. Bevor du zurückschlägst: Gibt es etwas noch Besseres?"
+ },
+ {
+  "key": "path-e6tsfb",
+  "who": "sage",
+  "text": "Rook takes d8, check first, Bishop takes e2 next. You end up a whole rook ahead.",
+  "de": "Erst Txd8+, dann Lxe2. Am Ende hast du einen ganzen Turm mehr."
+ },
+ {
+  "key": "path-1hwyt1w",
+  "who": "sage",
+  "text": "Look at the black rook on d8. Who defends it now?",
+  "de": "Schau auf den schwarzen Turm auf d8. Wer deckt ihn jetzt?"
+ },
+ {
+  "key": "path-m8r70c",
+  "who": "sage",
+  "text": "When is an in-between move the strongest?",
+  "de": "Wann ist ein Zwischenzug am stärksten?"
+ },
+ {
+  "key": "path-1jul8p2",
+  "who": "sage",
+  "text": "A forcing move keeps your opponent busy, so your recapture still waits for you afterwards.",
+  "de": "Ein forcierender Zug beschäftigt den Gegner, also wartet dein Zurückschlagen danach noch auf dich."
+ },
+ {
+  "key": "path-1kz13zu",
+  "who": "sage",
+  "text": "In a mate in 2, your first move forces the reply, often with a check or a sacrifice, and your second move mates. Look at checks first.",
+  "de": "Bei Matt in 2 erzwingt dein erster Zug die Antwort, oft mit Schach oder Opfer, und dein zweiter Zug setzt matt. Schau zuerst auf Schachgebote."
+ },
+ {
+  "key": "path-127edzj",
+  "who": "sage",
+  "text": "Mate in 2. The black king has no escape square on the back rank.",
+  "de": "Matt in 2. Der schwarze König hat auf der Grundreihe kein Fluchtfeld."
+ },
+ {
+  "key": "path-74cyah",
+  "who": "sage",
+  "text": "The rook had to take, and your other rook mated on the same square.",
+  "de": "Der Turm musste schlagen, und dein anderer Turm setzte auf demselben Feld matt."
+ },
+ {
+  "key": "path-yqbo68",
+  "who": "sage",
+  "text": "Sacrifice the queen on d8.",
+  "de": "Opfere die Dame auf d8."
+ },
+ {
+  "key": "path-41ifs5",
+  "who": "sage",
+  "text": "You’re Black, mate in 2. Taking the queen is good, but there’s something much better.",
+  "de": "Du spielst Schwarz, Matt in 2. Die Dame schlagen ist gut, aber es gibt viel Besseres."
+ },
+ {
+  "key": "path-9qpfou",
+  "who": "sage",
+  "text": "Queen sacrifice, then back-rank mate. Checks first, always!",
+  "de": "Damenopfer, dann Grundreihenmatt. Immer zuerst Schachgebote!"
+ },
+ {
+  "key": "path-1f35yx6",
+  "who": "sage",
+  "text": "Your queen and rook share the e-file.",
+  "de": "Deine Dame und dein Turm stehen auf der e-Linie."
+ },
+ {
+  "key": "path-1f1o25u",
+  "who": "sage",
+  "text": "Practice: in-between moves and mate in 2.",
+  "de": "Übung: Zwischenzüge und Matt in 2."
+ },
+ {
+  "key": "path-1daare4",
+  "who": "sage",
+  "text": "Win the queen with a discovered check.",
+  "de": "Gewinn die Dame mit einem Abzugsschach."
+ },
+ {
+  "key": "path-50kqht",
+  "who": "sage",
+  "text": "You’re Black. Mate in one with a double check.",
+  "de": "Du spielst Schwarz. Matt in einem Zug mit Doppelschach."
+ },
+ {
+  "key": "path-11rr4rp",
+  "who": "sage",
+  "text": "You’re Black. White’s rook has two jobs. Exploit it!",
+  "de": "Du spielst Schwarz. Der weiße Turm hat zwei Aufgaben. Nutz das aus!"
+ },
+ {
+  "key": "path-1upf5g6",
+  "who": "sage",
+  "text": "You’re Black. Remove a defender and win material.",
+  "de": "Du spielst Schwarz. Beseitige einen Verteidiger und gewinn Material."
+ },
+ {
+  "key": "path-1sgvps7",
+  "who": "sage",
+  "text": "You’re Black. White just took your queen. Don’t rush to take back!",
+  "de": "Du spielst Schwarz. Weiß hat gerade deine Dame geschlagen. Schlag nicht vorschnell zurück!"
+ },
+ {
+  "key": "path-1t2fias",
+  "who": "sage",
+  "text": "Mate in 2. Decoy a black piece onto g8, and the king is boxed in by its own army.",
+  "de": "Matt in 2. Lock eine schwarze Figur nach g8, und der König ist von der eigenen Armee eingesperrt."
+ },
+ {
+  "key": "path-v6qum7",
+  "who": "sage",
+  "text": "Your opponent gives double check. Which move can help?",
+  "de": "Dein Gegner gibt Doppelschach. Welcher Zug kann helfen?"
+ },
+ {
+  "key": "path-jhagva",
+  "who": "sage",
+  "text": "You sacrifice a rook so the king must step onto a square where your knight forks it. What is that idea called?",
+  "de": "Du opferst einen Turm, damit der König auf ein Feld muss, wo dein Springer ihn gabelt. Wie heißt diese Idee?"
+ },
+ {
+  "key": "path-1ud2erp",
+  "who": "sage",
+  "text": "In the middlegame your king hides. Once the queens are gone, it becomes a fighter: bring it to the centre, where it reaches both sides fast.",
+  "de": "Im Mittelspiel versteckt sich der König. Sind die Damen weg, wird er zum Kämpfer: Bring ihn ins Zentrum, von dort erreicht er schnell beide Seiten."
+ },
+ {
+  "key": "path-13lhlp7",
+  "who": "sage",
+  "text": "Queens are traded and only pawns are left. Where does your king belong?",
+  "de": "Die Damen sind getauscht, nur Bauern sind übrig. Wohin gehört dein König?"
+ },
+ {
+  "key": "path-1aee072",
+  "who": "sage",
+  "text": "With little material left there’s no mating danger, and the king is a strong piece.",
+  "de": "Mit wenig Material droht kein Matt mehr, und der König ist eine starke Figur."
+ },
+ {
+  "key": "path-12o4j8i",
+  "who": "sage",
+  "text": "Take your king for a walk and eat every pawn. Mind the squares the pawns attack!",
+  "de": "Geh mit deinem König spazieren und friss jeden Bauern. Achte auf die Felder, die die Bauern angreifen!"
+ },
+ {
+  "key": "path-19xbd8k",
+  "who": "sage",
+  "text": "A hungry king wins endgames.",
+  "de": "Ein hungriger König gewinnt Endspiele."
+ },
+ {
+  "key": "path-uev9pf",
+  "who": "sage",
+  "text": "Your pawn needs its king. Only one king move gets there in time. Which one?",
+  "de": "Dein Bauer braucht seinen König. Nur ein Königszug kommt rechtzeitig an. Welcher?"
+ },
+ {
+  "key": "path-106ldx8",
+  "who": "sage",
+  "text": "Next comes King d3 and your king guards the pawn on its way.",
+  "de": "Als Nächstes kommt König d3, und dein König begleitet den Bauern."
+ },
+ {
+  "key": "path-19c5tfv",
+  "who": "sage",
+  "text": "Head for d3 and the centre, not along the edge.",
+  "de": "Zieh Richtung d3 und Zentrum, nicht am Rand entlang."
+ },
+ {
+  "key": "path-1fdauub",
+  "who": "sage",
+  "text": "You’re Black. The defending king must hurry too. Find the only move that stops this pawn.",
+  "de": "Du spielst Schwarz. Auch der verteidigende König muss sich beeilen. Finde den einzigen Zug, der diesen Bauern stoppt."
+ },
+ {
+  "key": "path-if3k7",
+  "who": "sage",
+  "text": "Your king attacks the pawn and gets in front of it. That’s a draw.",
+  "de": "Dein König greift den Bauern an und kommt vor ihn. Das ist remis."
+ },
+ {
+  "key": "path-1qv9s2p",
+  "who": "sage",
+  "text": "Practice: endgames.",
+  "de": "Übung: Endspiele."
+ },
+ {
+  "key": "path-rhssfh",
+  "who": "sage",
+  "text": "Kings may never stand next to each other. When they face each other with one square between, whoever must move has to give way. The other side has the opposition.",
+  "de": "Könige dürfen nie nebeneinander stehen. Stehen sie sich mit einem Feld Abstand gegenüber, muss der Ziehende ausweichen. Die andere Seite hat die Opposition."
+ },
+ {
+  "key": "path-136ep80",
+  "who": "sage",
+  "text": "It’s White’s move. Who has the opposition?",
+  "de": "Weiß ist am Zug. Wer hat die Opposition?"
+ },
+ {
+  "key": "path-b9s4az",
+  "who": "sage",
+  "text": "White must move and give way, so Black has the opposition.",
+  "de": "Weiß muss ziehen und ausweichen, also hat Schwarz die Opposition."
+ },
+ {
+  "key": "path-13vs7fp",
+  "who": "sage",
+  "text": "Key squares: if your king reaches one, the pawn queens no matter who moves. For a pawn up to the 4th rank, they are the three squares two ranks in front of it.",
+  "de": "Schlüsselfelder: Erreicht dein König eines, wird der Bauer Dame, egal wer am Zug ist. Bei einem Bauern bis zur 4. Reihe sind es die drei Felder zwei Reihen vor ihm."
+ },
+ {
+  "key": "path-1o4kp13",
+  "who": "sage",
+  "text": "Your king wants to reach d5, e5 or f5. Take the opposition, and the black king will have to let you through.",
+  "de": "Dein König will nach d5, e5 oder f5. Nimm die Opposition, dann muss dich der schwarze König durchlassen."
+ },
+ {
+  "key": "path-u89pbs",
+  "who": "sage",
+  "text": "Now Black must step aside, and your king walks onto a key square.",
+  "de": "Jetzt muss Schwarz ausweichen, und dein König betritt ein Schlüsselfeld."
+ },
+ {
+  "key": "path-199654q",
+  "who": "sage",
+  "text": "Face the black king with one square between you.",
+  "de": "Stell dich dem schwarzen König mit einem Feld Abstand gegenüber."
+ },
+ {
+  "key": "path-9z9ipa",
+  "who": "sage",
+  "text": "You’re Black and defending. Take the opposition yourself, and White can’t get past.",
+  "de": "Du spielst Schwarz und verteidigst. Nimm selbst die Opposition, dann kommt Weiß nicht vorbei."
+ },
+ {
+  "key": "path-1ci3n9",
+  "who": "sage",
+  "text": "Keep facing the white king like this, and it’s a draw.",
+  "de": "Bleib dem weißen König weiter so gegenüber, dann ist es remis."
+ },
+ {
+  "key": "path-13dz0dx",
+  "who": "sage",
+  "text": "Stand right opposite the white king.",
+  "de": "Stell dich direkt gegenüber dem weißen König auf."
+ },
+ {
+  "key": "path-6w1zao",
+  "who": "sage",
+  "text": "One exception: with an a- or h-pawn, the defender draws if his king reaches the corner in front of it. Why?",
+  "de": "Eine Ausnahme: Beim a- oder h-Bauern hält der Verteidiger remis, wenn sein König die Ecke davor erreicht. Warum?"
+ },
+ {
+  "key": "path-zdxvka",
+  "who": "sage",
+  "text": "There’s no room on the other side of the pawn, so the defending king can’t be pushed out.",
+  "de": "Auf der anderen Seite des Bauern ist kein Platz, also lässt sich der König nicht vertreiben."
+ },
+ {
+  "key": "path-9pvuyc",
+  "who": "sage",
+  "text": "Practice: pawn endgames.",
+  "de": "Übung: Bauernendspiele."
+ },
+ {
+  "key": "path-1eph62y",
+  "who": "sage",
+  "text": "The rule of the square: draw a square from the pawn to its promotion rank. If the defending king can step into it, it catches the pawn.",
+  "de": "Die Quadratregel: Zeichne ein Quadrat vom Bauern bis zur Umwandlungsreihe. Kann der verteidigende König hineintreten, fängt er den Bauern."
+ },
+ {
+  "key": "path-1f02s9h",
+  "who": "sage",
+  "text": "White to move plays b5. Can the black king still catch the pawn?",
+  "de": "Weiß am Zug spielt b5. Kann der schwarze König den Bauern noch fangen?"
+ },
+ {
+  "key": "path-1fh9zvm",
+  "who": "sage",
+  "text": "After b5 the square shrinks to b5–e8. The king on g3 can’t step into it.",
+  "de": "Nach b5 schrumpft das Quadrat auf b5–e8. Der König auf g3 kommt nicht mehr hinein."
+ },
+ {
+  "key": "path-1bpfiit",
+  "who": "sage",
+  "text": "Same position, but you’re Black and it’s your move. Step into the square!",
+  "de": "Dieselbe Stellung, aber du spielst Schwarz und bist am Zug. Tritt ins Quadrat!"
+ },
+ {
+  "key": "path-16imbjs",
+  "who": "sage",
+  "text": "Inside the square. The pawn can run, but your king catches it.",
+  "de": "Im Quadrat. Der Bauer kann laufen, aber dein König holt ihn ein."
+ },
+ {
+  "key": "path-aq9i0c",
+  "who": "sage",
+  "text": "A passed pawn has no enemy pawns in its way. An outside passed pawn, far from the other pawns, is gold: it drags the enemy king away while your king feasts elsewhere.",
+  "de": "Ein Freibauer hat keine gegnerischen Bauern im Weg. Ein entfernter Freibauer ist Gold wert: Er lockt den feindlichen König weg, während deiner woanders zuschlägt."
+ },
+ {
+  "key": "path-q1zbyx",
+  "who": "sage",
+  "text": "Your a-pawn is far from the black king. Check the square, then find the winning move.",
+  "de": "Dein a-Bauer ist weit weg vom schwarzen König. Prüf das Quadrat und finde den Gewinnzug."
+ },
+ {
+  "key": "path-o6bp0k",
+  "who": "sage",
+  "text": "The black king is outside the square. Nothing stops the pawn now.",
+  "de": "Der schwarze König steht außerhalb des Quadrats. Nichts hält den Bauern mehr auf."
+ },
+ {
+  "key": "path-mpsbdr",
+  "who": "sage",
+  "text": "A breakthrough: three pawns against three, all far from the kings. A sacrifice in the middle opens a path, and one pawn runs through.",
+  "de": "Ein Durchbruch: drei Bauern gegen drei, weit weg von den Königen. Ein Opfer in der Mitte öffnet den Weg, und ein Bauer läuft durch."
+ },
+ {
+  "key": "path-1eqkji2",
+  "who": "sage",
+  "text": "Break through! Sacrifice a pawn, then another, and the last one queens.",
+  "de": "Brich durch! Opfere einen Bauern, dann noch einen, und der letzte wird Dame."
+ },
+ {
+  "key": "path-gs4wcx",
+  "who": "sage",
+  "text": "No black pawn can stop the a-pawn, and the black king is too far away.",
+  "de": "Kein schwarzer Bauer hält den a-Bauern auf, und der schwarze König ist zu weit weg."
+ },
+ {
+  "key": "path-1vvawqo",
+  "who": "sage",
+  "text": "Start with the middle pawn: b6!",
+  "de": "Beginne mit dem mittleren Bauern: b6!"
+ },
+ {
+  "key": "path-j8cw5s",
+  "who": "sage",
+  "text": "Practice: passed pawns.",
+  "de": "Übung: Freibauern."
+ },
+ {
+  "key": "path-u8f0p1",
+  "who": "sage",
+  "text": "The Lucena position: your pawn is on the 7th, your king on the promotion square, the enemy king cut off by your rook. It’s a win, if you know how.",
+  "de": "Die Lucena-Stellung: Dein Bauer steht auf der 7., dein König auf dem Umwandlungsfeld, der gegnerische König ist von deinem Turm abgeschnitten. Gewonnen, wenn man weiß, wie."
+ },
+ {
+  "key": "path-1bxdup3",
+  "who": "sage",
+  "text": "The problem: your king wants to step out, but then the black rook checks it from behind. The answer is to build a bridge with your rook on the 4th rank.",
+  "de": "Das Problem: Dein König will heraus, aber dann gibt der schwarze Turm von hinten Schach. Die Lösung: Bau eine Brücke mit deinem Turm auf der 4. Reihe."
+ },
+ {
+  "key": "path-19tkbfx",
+  "who": "sage",
+  "text": "Step 1: check the king one more file away with Rook e1, check. Step 2: lift your rook to the 4th rank with Rook e4.",
+  "de": "Schritt 1: Treib den König mit Te1+ eine Linie weiter weg. Schritt 2: Heb deinen Turm mit Te4 auf die 4. Reihe."
+ },
+ {
+  "key": "path-1m9ifjb",
+  "who": "sage",
+  "text": "The bridge is ready. Now the king can walk out.",
+  "de": "Die Brücke steht. Jetzt kann der König hinaus."
+ },
+ {
+  "key": "path-1ipypkb",
+  "who": "sage",
+  "text": "First Rook e1, check, then Rook e4.",
+  "de": "Erst Te1+, dann Te4."
+ },
+ {
+  "key": "path-1sm6lcy",
+  "who": "sage",
+  "text": "Step 3: walk out with King d7 and zigzag towards your rook (King c6, King d6, King c5) while the black rook checks.",
+  "de": "Schritt 3: Geh mit König d7 hinaus und zickzack Richtung Turm (König c6, König d6, König c5), während der schwarze Turm Schach gibt."
+ },
+ {
+  "key": "path-a4fsrw",
+  "who": "sage",
+  "text": "The king is close to the rook now. One more step!",
+  "de": "Der König ist jetzt nah am Turm. Noch ein Schritt!"
+ },
+ {
+  "key": "path-rokfej",
+  "who": "sage",
+  "text": "King d7, then King c6, King d6 and King c5.",
+  "de": "König d7, dann König c6, König d6 und König c5."
+ },
+ {
+  "key": "path-125v7i4",
+  "who": "sage",
+  "text": "Black checks again. Finish the bridge!",
+  "de": "Schwarz gibt wieder Schach. Vollende die Brücke!"
+ },
+ {
+  "key": "path-1scdyd2",
+  "who": "sage",
+  "text": "The checks are over and the pawn queens. That’s the bridge!",
+  "de": "Die Schachs sind vorbei, und der Bauer wird Dame. Das ist die Brücke!"
+ },
+ {
+  "key": "path-barqbx",
+  "who": "sage",
+  "text": "Block the check with your rook.",
+  "de": "Deck das Schach mit deinem Turm ab."
+ },
+ {
+  "key": "path-1i47j5e",
+  "who": "sage",
+  "text": "Why does the rook go to the 4th rank to build the bridge?",
+  "de": "Warum geht der Turm für die Brücke auf die 4. Reihe?"
+ },
+ {
+  "key": "path-1plkea6",
+  "who": "sage",
+  "text": "From the 4th rank it can step in front of your king just when the checks run out.",
+  "de": "Von der 4. Reihe kann er sich genau dann vor deinen König stellen, wenn die Schachs enden."
+ },
+ {
+  "key": "path-142bhyc",
+  "who": "sage",
+  "text": "Practice: rook endgames.",
+  "de": "Übung: Turmendspiele."
+ },
+ {
+  "key": "path-15z4rqd",
+  "who": "sage",
+  "text": "Now you defend. The Philidor position: your king stands in front of the pawn, and your rook guards your 3rd rank so the white king can’t come closer.",
+  "de": "Jetzt verteidigst du. Die Philidor-Stellung: Dein König steht vor dem Bauern, und dein Turm hält deine 3. Reihe, damit der weiße König nicht näher kommt."
+ },
+ {
+  "key": "path-1vcgruj",
+  "who": "sage",
+  "text": "You’re Black. Put your rook on your 3rd rank (the 6th) to keep the white king out.",
+  "de": "Du spielst Schwarz. Stell deinen Turm auf deine 3. Reihe (die 6.), um den weißen König fernzuhalten."
+ },
+ {
+  "key": "path-1qjabu1",
+  "who": "sage",
+  "text": "The white king can’t reach the 6th rank. White can only push the pawn.",
+  "de": "Der weiße König kommt nicht auf die 6. Reihe. Weiß kann nur den Bauern ziehen."
+ },
+ {
+  "key": "path-uyjnjm",
+  "who": "sage",
+  "text": "Your rook goes to b6.",
+  "de": "Dein Turm geht nach b6."
+ },
+ {
+  "key": "path-1jp75x5",
+  "who": "sage",
+  "text": "Once the pawn steps onto your 3rd rank, the white king has no shelter left. Drop your rook back and check from behind, again and again.",
+  "de": "Sobald der Bauer auf deine 3. Reihe zieht, hat der weiße König keinen Schutz mehr. Zieh den Turm zurück und gib von hinten Schach, immer wieder."
+ },
+ {
+  "key": "path-1s66r2k",
+  "who": "sage",
+  "text": "The pawn has moved to e6. Drop your rook back, then start checking!",
+  "de": "Der Bauer ist nach e6 gezogen. Zieh deinen Turm zurück und fang an, Schach zu geben!"
+ },
+ {
+  "key": "path-rhez2x",
+  "who": "sage",
+  "text": "Check from behind. The king can’t hide, and the pawn can’t move forward. Draw!",
+  "de": "Schach von hinten. Der König findet kein Versteck, und der Bauer kommt nicht weiter. Remis!"
+ },
+ {
+  "key": "path-1n4h67o",
+  "who": "sage",
+  "text": "Go far down the b-file, away from the white king.",
+  "de": "Geh die b-Linie weit hinunter, weg vom weißen König."
+ },
+ {
+  "key": "path-1c76d8t",
+  "who": "sage",
+  "text": "Why must the defending rook check from far away?",
+  "de": "Warum muss der verteidigende Turm von weit weg Schach geben?"
+ },
+ {
+  "key": "path-1dv6i02",
+  "who": "sage",
+  "text": "If the king can walk up to the rook, the checks stop. Distance keeps them coming.",
+  "de": "Kann der König zum Turm laufen, enden die Schachs. Abstand hält sie am Laufen."
+ },
+ {
+  "key": "path-3wv4yu",
+  "who": "sage",
+  "text": "Find the only winning move.",
+  "de": "Finde den einzigen Gewinnzug."
+ },
+ {
+  "key": "path-1awmzlh",
+  "who": "sage",
+  "text": "You’re Black. Find the only drawing move.",
+  "de": "Du spielst Schwarz. Finde den einzigen Remiszug."
+ },
+ {
+  "key": "path-an6j9u",
+  "who": "sage",
+  "text": "You’re Black. Catch the pawn!",
+  "de": "Du spielst Schwarz. Fang den Bauern!"
+ },
+ {
+  "key": "path-teeodq",
+  "who": "sage",
+  "text": "You’re Black. Break through and make a queen.",
+  "de": "Du spielst Schwarz. Brich durch und mach eine Dame."
+ },
+ {
+  "key": "path-13b6lsw",
+  "who": "sage",
+  "text": "Lucena: stop the checks and win.",
+  "de": "Lucena: Beende die Schachs und gewinne."
+ },
+ {
+  "key": "path-drk7nr",
+  "who": "sage",
+  "text": "You’re Black. Philidor: the pawn reached d6. Save the draw.",
+  "de": "Du spielst Schwarz. Philidor: Der Bauer steht auf d6. Rette das Remis."
+ },
+ {
+  "key": "path-w2pmcx",
+  "who": "sage",
+  "text": "Kings face each other with one square between. Who has the opposition?",
+  "de": "Die Könige stehen sich mit einem Feld Abstand gegenüber. Wer hat die Opposition?"
+ },
+ {
+  "key": "path-ii5u9r",
+  "who": "sage",
+  "text": "In the Lucena position, on which rank do you build the bridge?",
+  "de": "Auf welcher Reihe baust du in der Lucena-Stellung die Brücke?"
+ },
+ {
+  "key": "path-ik29ph",
+  "who": "sage",
+  "text": "Pawns can’t move back, so every pawn move shapes the rest of the game. White’s d4 pawn has no friends on the c- or e-file: it is isolated.",
+  "de": "Bauern können nicht zurück, darum prägt jeder Bauernzug die ganze Partie. Der weiße d4-Bauer hat keine Nachbarn auf der c- oder e-Linie: Er ist isoliert."
+ },
+ {
+  "key": "path-1fz9v47",
+  "who": "sage",
+  "text": "An isolated pawn gives you open lines and the e5 square for a knight: good for attacking. But no pawn can defend it, and d5 in front of it is a perfect blockade square.",
+  "de": "Ein isolierter Bauer bringt offene Linien und das Feld e5 für einen Springer: gut zum Angreifen. Aber kein Bauer kann ihn decken, und d5 davor ist ein ideales Blockadefeld."
+ },
+ {
+  "key": "path-13px4fz",
+  "who": "sage",
+  "text": "Doubled pawns stand on the same file, like White’s c3 and c4. They are clumsy and hard to defend, but here White got the bishop pair and the half-open b-file for them.",
+  "de": "Doppelbauern stehen auf derselben Linie, wie die weißen Bauern c3 und c4. Sie sind schwerfällig und schwer zu decken, aber Weiß hat dafür das Läuferpaar und die halboffene b-Linie."
+ },
+ {
+  "key": "path-t95tn5",
+  "who": "sage",
+  "text": "Black’s d6 pawn is backward: its neighbours have gone, so no pawn can ever protect it. And d5 in front of it is a hole White would love to own.",
+  "de": "Der schwarze d6-Bauer ist rückständig: Seine Nachbarn sind weg, kein Bauer kann ihn je decken. Und d5 davor ist ein Loch, das Weiß gern besetzen möchte."
+ },
+ {
+  "key": "path-w5hbk7",
+  "who": "sage",
+  "text": "What do you call a pawn with no friendly pawns on the files next to it?",
+  "de": "Wie heißt ein Bauer, der auf den Nachbarlinien keine eigenen Bauern hat?"
+ },
+ {
+  "key": "path-q99fil",
+  "who": "sage",
+  "text": "With no neighbours, only pieces can defend it.",
+  "de": "Ohne Nachbarn können ihn nur Figuren decken."
+ },
+ {
+  "key": "path-1qss0tm",
+  "who": "sage",
+  "text": "A passed pawn has no enemy pawns in front of it or on the files beside it. Only pieces can stop it, so remember: passed pawns must be pushed!",
+  "de": "Ein Freibauer hat keine gegnerischen Bauern vor sich oder auf den Nachbarlinien. Nur Figuren können ihn stoppen, darum gilt: Freibauern müssen laufen!"
+ },
+ {
+  "key": "path-tu4b17",
+  "who": "sage",
+  "text": "Your b-pawn is passed. Find the move that wins the race against the black king.",
+  "de": "Dein b-Bauer ist frei. Finde den Zug, der das Wettrennen gegen den schwarzen König gewinnt."
+ },
+ {
+  "key": "path-1ntoefh",
+  "who": "sage",
+  "text": "Right! After b5 the king is outside the pawn’s square and can never catch it.",
+  "de": "Richtig! Nach b5 steht der König außerhalb des Quadrats und holt den Bauern nie ein."
+ },
+ {
+  "key": "path-1yotxil",
+  "who": "sage",
+  "text": "Draw a square from the pawn to the last rank. Can the king still step into it?",
+  "de": "Zeichne ein Quadrat vom Bauern bis zur letzten Reihe. Kann der König noch hineintreten?"
+ },
+ {
+  "key": "path-v7umou",
+  "who": "sage",
+  "text": "Three pawns against three, but you can force a passed pawn. Find the breakthrough!",
+  "de": "Drei Bauern gegen drei, aber du kannst einen Freibauern erzwingen. Finde den Durchbruch!"
+ },
+ {
+  "key": "path-lbabfl",
+  "who": "sage",
+  "text": "The classic breakthrough: the c-pawn runs through and queens.",
+  "de": "Der klassische Durchbruch: Der c-Bauer läuft durch und wird zur Dame."
+ },
+ {
+  "key": "path-xpg1uq",
+  "who": "sage",
+  "text": "Give up the middle pawn first.",
+  "de": "Gib zuerst den mittleren Bauern."
+ },
+ {
+  "key": "path-1mhdffh",
+  "who": "sage",
+  "text": "Practice: make your pawns count.",
+  "de": "Übung: Lass deine Bauern zählen."
+ },
+ {
+  "key": "path-1n1jeyh",
+  "who": "sage",
+  "text": "An outpost is a square in the enemy half that no enemy pawn can ever attack, best guarded by your own pawn. A knight planted there, like this one on d5, is a monster.",
+  "de": "Ein Vorposten ist ein Feld in der gegnerischen Hälfte, das kein gegnerischer Bauer je angreifen kann, am besten von einem eigenen Bauern gedeckt. Ein Springer dort, wie auf d5, ist ein Monster."
+ },
+ {
+  "key": "path-1thtft6",
+  "who": "sage",
+  "text": "Which marked square is a real outpost for White’s knights?",
+  "de": "Welches markierte Feld ist ein echter Vorposten für die weißen Springer?"
+ },
+ {
+  "key": "path-1fdisx7",
+  "who": "sage",
+  "text": "A knight on b5 is hit by the a6 pawn, and on f5 by g6. On d5 no black pawn can ever touch it.",
+  "de": "Auf b5 greift der a6-Bauer an, auf f5 kommt g6. Auf d5 kann ihn kein schwarzer Bauer je vertreiben."
+ },
+ {
+  "key": "path-424saq",
+  "who": "sage",
+  "text": "Your e3 knight can jump to a great outpost, and it comes with a threat. Find it!",
+  "de": "Dein Springer auf e3 kann auf einen starken Vorposten springen, und das mit Drohung. Finde den Zug!"
+ },
+ {
+  "key": "path-2178zv",
+  "who": "sage",
+  "text": "The knight on d5 hit the queen, and she had no good square left.",
+  "de": "Der Springer auf d5 griff die Dame an, und sie hatte kein gutes Feld mehr."
+ },
+ {
+  "key": "path-u8trs8",
+  "who": "sage",
+  "text": "Black’s c- and e-pawns have already passed d5.",
+  "de": "Die schwarzen c- und e-Bauern sind schon an d5 vorbei."
+ },
+ {
+  "key": "path-vskl1p",
+  "who": "sage",
+  "text": "A bishop is bad when its own pawns stand on its colour. Black’s d7 bishop bites on its pawns on d5 and e6, while White’s d3 bishop has open diagonals.",
+  "de": "Ein Läufer ist schlecht, wenn die eigenen Bauern auf seiner Farbe stehen. Der schwarze Läufer d7 beißt auf d5 und e6, der weiße auf d3 hat freie Diagonalen."
+ },
+ {
+  "key": "path-1j2e01c",
+  "who": "sage",
+  "text": "Your central pawns are fixed on dark squares. Which bishop would you rather keep?",
+  "de": "Deine Zentrumsbauern stehen fest auf dunklen Feldern. Welchen Läufer behältst du lieber?"
+ },
+ {
+  "key": "path-15urhgt",
+  "who": "sage",
+  "text": "Your pawns already guard the dark squares. The light-squared bishop covers the rest and isn’t blocked.",
+  "de": "Deine Bauern decken schon die dunklen Felder. Der weißfeldrige Läufer deckt den Rest und wird nicht blockiert."
+ },
+ {
+  "key": "path-34ywhu",
+  "who": "sage",
+  "text": "How to fix a bad bishop: trade it off, bring it outside the pawn chain, or slowly move your pawns to the other colour.",
+  "de": "Was gegen einen schlechten Läufer hilft: ihn abtauschen, ihn vor die Bauernkette bringen oder die Bauern nach und nach auf die andere Farbe stellen."
+ },
+ {
+  "key": "path-i03g1q",
+  "who": "sage",
+  "text": "In this endgame, who has the better bishop?",
+  "de": "Wer hat in diesem Endspiel den besseren Läufer?"
+ },
+ {
+  "key": "path-1uosi05",
+  "who": "sage",
+  "text": "White’s pawns stand on dark squares, so the light bishop is free. Black’s pawns block his own bishop.",
+  "de": "Die weißen Bauern stehen auf dunklen Feldern, der weiße Läufer ist frei. Die schwarzen Bauern sperren den eigenen Läufer ein."
+ },
+ {
+  "key": "path-18lp29r",
+  "who": "sage",
+  "text": "Practice: find the strong quiet move.",
+  "de": "Übung: Finde den starken ruhigen Zug."
+ },
+ {
+  "key": "path-5j9k48",
+  "who": "sage",
+  "text": "Rooks want open files, files with no pawns on them. Here the c- and d-files are open: whoever puts a rook there first controls them.",
+  "de": "Türme wollen offene Linien, also Linien ohne Bauern. Hier sind die c- und die d-Linie offen: Wer zuerst einen Turm dorthin stellt, beherrscht sie."
+ },
+ {
+  "key": "path-t1mjqv",
+  "who": "sage",
+  "text": "Which move puts a white rook on an open file?",
+  "de": "Welcher Zug stellt einen weißen Turm auf eine offene Linie?"
+ },
+ {
+  "key": "path-lsptts",
+  "who": "sage",
+  "text": "The d-file has no pawns at all. The b- and e-files are blocked by pawns.",
+  "de": "Auf der d-Linie steht kein einziger Bauer. Die b- und e-Linie sind durch Bauern versperrt."
+ },
+ {
+  "key": "path-1yemike",
+  "who": "sage",
+  "text": "A half-open file has only an enemy pawn on it. White’s c-file is half-open: rooks and queen can pile up against c6.",
+  "de": "Eine halboffene Linie hat nur einen gegnerischen Bauern. Die c-Linie ist für Weiß halboffen: Türme und Dame können Druck auf c6 machen."
+ },
+ {
+  "key": "path-gwbtms",
+  "who": "sage",
+  "text": "The d-file is open, and Black’s king hides behind the d7 bishop. Make the most of the file!",
+  "de": "Die d-Linie ist offen, und der schwarze König steht hinter dem Läufer d7. Nutze die Linie!"
+ },
+ {
+  "key": "path-mkzv98",
+  "who": "sage",
+  "text": "Doubled rooks on an open file: the d7 bishop can’t be saved.",
+  "de": "Verdoppelte Türme auf der offenen Linie: Der Läufer d7 ist nicht zu retten."
+ },
+ {
+  "key": "path-a8tv41",
+  "who": "sage",
+  "text": "Your second rook belongs on the d-file too.",
+  "de": "Dein zweiter Turm gehört auch auf die d-Linie."
+ },
+ {
+  "key": "path-ku1ib5",
+  "who": "sage",
+  "text": "The 7th rank is a rook’s dream. It attacks unmoved pawns from the side and locks the enemy king on the back rank.",
+  "de": "Die 7. Reihe ist der Traum jedes Turms. Er greift ungezogene Bauern von der Seite an und sperrt den gegnerischen König auf der Grundreihe ein."
+ },
+ {
+  "key": "path-klod0w",
+  "who": "sage",
+  "text": "Your c7 rook is already strong. Find the move that makes it twice as strong.",
+  "de": "Dein Turm auf c7 ist schon stark. Finde den Zug, der ihn doppelt so stark macht."
+ },
+ {
+  "key": "path-1h2uir2",
+  "who": "sage",
+  "text": "Two rooks on the 7th: f7 and g7 can’t both be held.",
+  "de": "Zwei Türme auf der 7. Reihe: f7 und g7 sind nicht beide zu halten."
+ },
+ {
+  "key": "path-csk7ew",
+  "who": "sage",
+  "text": "The d-file leads straight to the 7th rank.",
+  "de": "Die d-Linie führt direkt auf die 7. Reihe."
+ },
+ {
+  "key": "path-1q065h6",
+  "who": "sage",
+  "text": "Your rook has reached the 7th rank. What does it usually attack there?",
+  "de": "Dein Turm hat die 7. Reihe erreicht. Was greift er dort meistens an?"
+ },
+ {
+  "key": "path-gv0tzh",
+  "who": "sage",
+  "text": "Unmoved pawns sit on the 7th, and only pieces can defend them there.",
+  "de": "Ungezogene Bauern stehen auf der 7. Reihe, und dort können sie nur Figuren decken."
+ },
+ {
+  "key": "path-1yh6m0o",
+  "who": "sage",
+  "text": "Practice: rooks in action.",
+  "de": "Übung: Türme in Aktion."
+ },
+ {
+  "key": "path-c5urf2",
+  "who": "sage",
+  "text": "A weak square, or hole, is one your pawns can never guard again. After g6 and without the dark bishop, f6 and h6 are holes next to Black’s king.",
+  "de": "Ein schwaches Feld, ein Loch, kann kein eigener Bauer mehr decken. Nach g6 und ohne den schwarzfeldrigen Läufer sind f6 und h6 Löcher neben dem schwarzen König."
+ },
+ {
+  "key": "path-3vzfcg",
+  "who": "sage",
+  "text": "Why are f6 and h6 so weak here?",
+  "de": "Warum sind f6 und h6 hier so schwach?"
+ },
+ {
+  "key": "path-1l9yvoq",
+  "who": "sage",
+  "text": "Pawns can’t go back, so a hole stays a hole. White’s queen and knight will aim at it.",
+  "de": "Bauern können nicht zurück, ein Loch bleibt ein Loch. Weiße Dame und Springer werden es anpeilen."
+ },
+ {
+  "key": "path-1nm5kzc",
+  "who": "sage",
+  "text": "Every pawn move leaves squares behind. Before you push a pawn, ask which squares it will stop guarding.",
+  "de": "Jeder Bauernzug lässt Felder zurück. Frag dich vor jedem Bauernzug, welche Felder er danach nicht mehr deckt."
+ },
+ {
+  "key": "path-12akh8w",
+  "who": "sage",
+  "text": "Trades change everything. Swap off your bad pieces and your opponent’s good ones, and keep the pieces that fight for the weak squares.",
+  "de": "Abtausche verändern alles. Tausche deine schlechten Figuren gegen seine guten, und behalte die Figuren, die um die schwachen Felder kämpfen."
+ },
+ {
+  "key": "path-1xj3dl8",
+  "who": "sage",
+  "text": "You are a piece up. What are you happy to trade?",
+  "de": "Du hast eine Figur mehr. Was tauschst du gern?"
+ },
+ {
+  "key": "path-1sukmha",
+  "who": "sage",
+  "text": "With fewer pieces left, your extra piece counts for more. Keep the pawns: one may become a queen.",
+  "de": "Mit weniger Figuren zählt deine Mehrfigur umso mehr. Behalte die Bauern: Einer kann eine Dame werden."
+ },
+ {
+  "key": "path-1ssv0la",
+  "who": "sage",
+  "text": "One exchange here wins a piece. Remove the right defender!",
+  "de": "Ein Abtausch gewinnt hier eine Figur. Schalte den richtigen Verteidiger aus!"
+ },
+ {
+  "key": "path-sy1yx9",
+  "who": "sage",
+  "text": "After Bishop takes g6 nothing guards f4 any more.",
+  "de": "Nach Lxg6 deckt nichts mehr f4."
+ },
+ {
+  "key": "path-63zmp5",
+  "who": "sage",
+  "text": "What protects the bishop on f4?",
+  "de": "Was deckt den Läufer auf f4?"
+ },
+ {
+  "key": "path-1v6k9sj",
+  "who": "sage",
+  "text": "The queens face each other. Trade them in a way that wins material.",
+  "de": "Die Damen stehen sich gegenüber. Tausche sie so, dass du Material gewinnst."
+ },
+ {
+  "key": "path-1hzxof0",
+  "who": "sage",
+  "text": "Black’s queen was the only guard of g4. After the trade, the bishop simply hangs.",
+  "de": "Die schwarze Dame war der einzige Schutz von g4. Nach dem Tausch hängt der Läufer einfach."
+ },
+ {
+  "key": "path-tfiw1f",
+  "who": "sage",
+  "text": "After the queen trade, which black piece is left alone?",
+  "de": "Welche schwarze Figur steht nach dem Damentausch allein da?"
+ },
+ {
+  "key": "path-mh3ef1",
+  "who": "sage",
+  "text": "Practice: take out the defender.",
+  "de": "Übung: Schalte den Verteidiger aus."
+ },
+ {
+  "key": "path-ls898e",
+  "who": "sage",
+  "text": "No tactic on the board? Then judge the position. Check four things: material, king safety, piece activity and pawn structure.",
+  "de": "Keine Taktik auf dem Brett? Dann bewerte die Stellung. Prüfe vier Dinge: Material, Königssicherheit, Aktivität der Figuren und Bauernstruktur."
+ },
+ {
+  "key": "path-1e67bd1",
+  "who": "sage",
+  "text": "Then let the position pick the plan: attack where you are stronger, hit the biggest weakness, or improve your worst piece.",
+  "de": "Dann wählt die Stellung den Plan: Greif dort an, wo du stärker bist, nimm die größte Schwäche aufs Korn oder verbessere deine schlechteste Figur."
+ },
+ {
+  "key": "path-1xnncst",
+  "who": "sage",
+  "text": "Black’s king is still in the centre and White is better developed. What should White aim for?",
+  "de": "Der schwarze König steht noch im Zentrum, und Weiß ist besser entwickelt. Worauf sollte Weiß zielen?"
+ },
+ {
+  "key": "path-1ai8xj3",
+  "who": "sage",
+  "text": "A king in the centre is a target. Strike before it can castle.",
+  "de": "Ein König im Zentrum ist ein Ziel. Schlag zu, bevor er rochieren kann."
+ },
+ {
+  "key": "path-1mvhb9u",
+  "who": "sage",
+  "text": "White has two queenside pawns against three. What is the classic plan here?",
+  "de": "Weiß hat am Damenflügel zwei Bauern gegen drei. Was ist hier der klassische Plan?"
+ },
+ {
+  "key": "path-3psck",
+  "who": "sage",
+  "text": "This minority attack forces a trade that leaves Black with a weak c- or d-pawn on a half-open file.",
+  "de": "Dieser Minoritätsangriff erzwingt einen Tausch, nach dem Schwarz einen schwachen c- oder d-Bauern auf halboffener Linie hat."
+ },
+ {
+  "key": "path-mmofra",
+  "who": "sage",
+  "text": "With the kings on opposite sides it’s a race. Throw your pawns at the enemy king: speed counts more than anything.",
+  "de": "Stehen die Könige auf verschiedenen Seiten, ist es ein Wettrennen. Wirf deine Bauern gegen den gegnerischen König: Tempo zählt mehr als alles andere."
+ },
+ {
+  "key": "path-1auljhm",
+  "who": "sage",
+  "text": "White castled long, Black short. Which plan fits White?",
+  "de": "Weiß hat lang rochiert, Schwarz kurz. Welcher Plan passt zu Weiß?"
+ },
+ {
+  "key": "path-3ifbh1",
+  "who": "sage",
+  "text": "Your pawns there don’t shield your own king, so they’re free to attack.",
+  "de": "Diese Bauern schützen deinen König nicht, also dürfen sie angreifen."
+ },
+ {
+  "key": "path-p5b8oc",
+  "who": "sage",
+  "text": "Still not sure? Find your worst piece and ask where it would be happy. Then take it there, step by step.",
+  "de": "Immer noch unsicher? Such deine schlechteste Figur und frag, wo sie glücklich wäre. Dann bring sie Schritt für Schritt dorthin."
+ },
+ {
+  "key": "path-h2owhk",
+  "who": "sage",
+  "text": "You are Black. Which is your worst piece?",
+  "de": "Du spielst Schwarz. Welche ist deine schlechteste Figur?"
+ },
+ {
+  "key": "path-jcpgd6",
+  "who": "sage",
+  "text": "Black’s pawns on d5 and e6 stand on light squares and wall in the c8 bishop.",
+  "de": "Die schwarzen Bauern d5 und e6 stehen auf hellen Feldern und mauern den Läufer c8 ein."
+ },
+ {
+  "key": "path-6r0w74",
+  "who": "sage",
+  "text": "Practice: turn your advantage into a win.",
+  "de": "Übung: Mach aus deinem Vorteil einen Sieg."
+ },
+ {
+  "key": "path-1sg2dhk",
+  "who": "sage",
+  "text": "What kind of pawn is White’s marked pawn?",
+  "de": "Was für ein Bauer ist der markierte weiße Bauer?"
+ },
+ {
+  "key": "path-1ug1ld3",
+  "who": "sage",
+  "text": "Which bishop is the bad one?",
+  "de": "Welcher Läufer ist der schlechte?"
+ },
+ {
+  "key": "path-13u2ul0",
+  "who": "sage",
+  "text": "You are Black. Only one king move stops the a-pawn. Find it!",
+  "de": "Du spielst Schwarz. Nur ein Königszug hält den a-Bauern auf. Finde ihn!"
+ },
+ {
+  "key": "path-16r1vi0",
+  "who": "sage",
+  "text": "Step into the pawn’s square.",
+  "de": "Tritt in das Quadrat des Bauern."
+ },
+ {
+  "key": "path-1gyjzp",
+  "who": "sage",
+  "text": "Why is d5 such a good square for White’s knight?",
+  "de": "Warum ist d5 so ein gutes Feld für den weißen Springer?"
+ },
+ {
+  "key": "path-jlfgc3",
+  "who": "sage",
+  "text": "Black’s c3 knight is pinned on the c-file. Find the strongest way to use it.",
+  "de": "Der schwarze Springer c3 ist auf der c-Linie gefesselt. Finde den stärksten Weg, das zu nutzen."
+ },
+ {
+  "key": "path-1p8ote7",
+  "who": "sage",
+  "text": "Bring the idle rook to the c-file.",
+  "de": "Bring den untätigen Turm auf die c-Linie."
+ },
+ {
+  "key": "path-mdzxoj",
+  "who": "sage",
+  "text": "You are a pawn up in an endgame. Which trades help you?",
+  "de": "Du hast im Endspiel einen Bauern mehr. Welche Abtausche helfen dir?"
+ },
+ {
+  "key": "path-qyezp3",
+  "who": "sage",
+  "text": "You are Black. Find the queen trade that wins material.",
+  "de": "Du spielst Schwarz. Finde den Damentausch, der Material gewinnt."
+ },
+ {
+  "key": "path-1xmo159",
+  "who": "sage",
+  "text": "Which white piece guards the c2 rook?",
+  "de": "Welche weiße Figur deckt den Turm c2?"
+ },
+ {
+  "key": "path-1rh7vq4",
+  "who": "sage",
+  "text": "The kings have castled on opposite sides. What matters most?",
+  "de": "Die Könige haben auf verschiedene Seiten rochiert. Was zählt am meisten?"
+ },
+ {
+  "key": "path-vursn7",
+  "who": "sage",
+  "text": "Two more positions to finish the unit.",
+  "de": "Noch zwei Stellungen zum Abschluss."
+ },
+ {
+  "key": "path-16820lm",
+  "who": "sage",
+  "text": "Strong players don’t calculate everything. They first list a few candidate moves, then look at each one in turn.",
+  "de": "Starke Spieler berechnen nicht alles. Sie suchen zuerst ein paar Kandidatenzüge und prüfen dann einen nach dem anderen."
+ },
+ {
+  "key": "path-1wn8re9",
+  "who": "sage",
+  "text": "Start with the forcing moves: checks, then captures, then threats. They leave your opponent the fewest answers, so they are the easiest to calculate.",
+  "de": "Beginne mit den forcierenden Zügen: Schachs, dann Schlagzüge, dann Drohungen. Sie lassen dem Gegner die wenigsten Antworten und sind am leichtesten zu berechnen."
+ },
+ {
+  "key": "path-t6fa6b",
+  "who": "sage",
+  "text": "Your first job: how many checks does White have here?",
+  "de": "Deine erste Aufgabe: Wie viele Schachgebote hat Weiß hier?"
+ },
+ {
+  "key": "path-153w4v4",
+  "who": "sage",
+  "text": "Knight e5, check and Knight g5, check. The queen can’t reach h5: the f3 knight is in the way.",
+  "de": "Se5+ und Sg5+. Die Dame kommt nicht nach h5: Der Springer f3 steht im Weg."
+ },
+ {
+  "key": "path-17q6lso",
+  "who": "sage",
+  "text": "Now test both checks. Which one wins material?",
+  "de": "Jetzt prüfe beide Schachs. Welches gewinnt Material?"
+ },
+ {
+  "key": "path-mtv1ud",
+  "who": "sage",
+  "text": "A check with a second target: the fork wins the bishop.",
+  "de": "Ein Schach mit zweitem Ziel: Die Gabel gewinnt den Läufer."
+ },
+ {
+  "key": "path-gf0gwf",
+  "who": "sage",
+  "text": "Look for a check that also hits the e4 bishop.",
+  "de": "Such ein Schach, das auch den Läufer e4 angreift."
+ },
+ {
+  "key": "path-1ry5gf2",
+  "who": "sage",
+  "text": "Your only check, Knight f6, check, loses the knight. So go on to the captures: one of them wins.",
+  "de": "Dein einziges Schach, Sf6+, kostet den Springer. Also weiter zu den Schlagzügen: Einer davon gewinnt."
+ },
+ {
+  "key": "path-1t2t7ve",
+  "who": "sage",
+  "text": "Queen for queen, but you also took the bishop back: a piece up.",
+  "de": "Dame gegen Dame, aber du hast auch den Läufer zurückgeschlagen: eine Figur mehr."
+ },
+ {
+  "key": "path-16er2yw",
+  "who": "sage",
+  "text": "Black’s queen is attacked. Count what each side takes.",
+  "de": "Die schwarze Dame ist angegriffen. Zähl, was jede Seite schlägt."
+ },
+ {
+  "key": "path-1ini30t",
+  "who": "sage",
+  "text": "No check or capture works here. Look for a quiet threat Black can’t meet.",
+  "de": "Hier klappt kein Schach und kein Schlagzug. Such eine ruhige Drohung, gegen die Schwarz nichts hat."
+ },
+ {
+  "key": "path-hc32m",
+  "who": "sage",
+  "text": "The queen had to stay on the long diagonal and got lost there.",
+  "de": "Die Dame musste auf der langen Diagonale bleiben und ging dort verloren."
+ },
+ {
+  "key": "path-nvqhgj",
+  "who": "sage",
+  "text": "Black’s queen must keep guarding g7. Chase her.",
+  "de": "Die schwarze Dame muss g7 weiter decken. Jag sie."
+ },
+ {
+  "key": "path-1aclxwj",
+  "who": "sage",
+  "text": "Do the same for your opponent: before you move, ask what checks, captures and threats they will have after it.",
+  "de": "Mach dasselbe für deinen Gegner: Frag vor jedem Zug, welche Schachs, Schlagzüge und Drohungen er danach hat."
+ },
+ {
+  "key": "path-13xg31e",
+  "who": "sage",
+  "text": "Practice: checks, captures, threats.",
+  "de": "Übung: Schachs, Schlagzüge, Drohungen."
+ },
+ {
+  "key": "path-gb6yt3",
+  "who": "sage",
+  "text": "A mate in three means: your move, best reply, your move, best reply, mate. Forcing moves keep the tree small enough to see to the end.",
+  "de": "Matt in drei heißt: dein Zug, beste Antwort, dein Zug, beste Antwort, Matt. Forcierende Züge halten den Variantenbaum klein genug, um ihn bis zum Ende zu sehen."
+ },
+ {
+  "key": "path-hz2spe",
+  "who": "sage",
+  "text": "Mate in three. Your knight is blocking your queen’s diagonal. Use that!",
+  "de": "Matt in drei. Dein Springer verstellt die Diagonale deiner Dame. Nutze das!"
+ },
+ {
+  "key": "path-8my6o3",
+  "who": "sage",
+  "text": "The smothered mate: double check, queen sacrifice, and the king is buried by his own rook.",
+  "de": "Das erstickte Matt: Doppelschach, Damenopfer, und der König wird vom eigenen Turm eingemauert."
+ },
+ {
+  "key": "path-56vxor",
+  "who": "sage",
+  "text": "A double check leaves the king only one square.",
+  "de": "Ein Doppelschach lässt dem König nur ein Feld."
+ },
+ {
+  "key": "path-tclsjd",
+  "who": "sage",
+  "text": "When the king has only a few squares, look for sacrifices that drag him into the open or pull his defenders away.",
+  "de": "Hat der König nur wenige Felder, such nach Opfern, die ihn herauslocken oder seine Verteidiger weglenken."
+ },
+ {
+  "key": "path-ar4a0a",
+  "who": "sage",
+  "text": "Mate in three. Both rooks and the queen point at h7.",
+  "de": "Matt in drei. Beide Türme und die Dame zielen auf h7."
+ },
+ {
+  "key": "path-1rb2fcj",
+  "who": "sage",
+  "text": "Two sacrifices, and the last rook mates on h5. Your d3 bishop guards g6.",
+  "de": "Zwei Opfer, und der letzte Turm setzt auf h5 matt. Dein Läufer d3 deckt g6."
+ },
+ {
+  "key": "path-mzshjv",
+  "who": "sage",
+  "text": "Open the h-file, even if it costs a lot.",
+  "de": "Öffne die h-Linie, auch wenn es viel kostet."
+ },
+ {
+  "key": "path-13qm5pn",
+  "who": "sage",
+  "text": "Mate in three. Black’s back rank is weak, and your e6 pawn is close to queening.",
+  "de": "Matt in drei. Die schwarze Grundreihe ist schwach, und dein e6-Bauer ist kurz vor der Umwandlung."
+ },
+ {
+  "key": "path-1ajf69s",
+  "who": "sage",
+  "text": "Check, deflect the rook, promote with mate. Every move was forcing.",
+  "de": "Schach, Turm weglenken, mit Matt umwandeln. Jeder Zug war forcierend."
+ },
+ {
+  "key": "path-14ws3s0",
+  "who": "sage",
+  "text": "Start with a check that also attacks.",
+  "de": "Beginne mit einem Schach, das auch angreift."
+ },
+ {
+  "key": "path-1dgww5",
+  "who": "sage",
+  "text": "Your opponent has several replies to your first move. Which one must you calculate?",
+  "de": "Dein Gegner hat mehrere Antworten auf deinen ersten Zug. Welche musst du berechnen?"
+ },
+ {
+  "key": "path-6rizpd",
+  "who": "sage",
+  "text": "A mate only counts if it works against every defence.",
+  "de": "Ein Matt zählt nur, wenn es gegen jede Verteidigung klappt."
+ },
+ {
+  "key": "path-1d7362z",
+  "who": "sage",
+  "text": "Practice: mate in three.",
+  "de": "Übung: Matt in drei."
+ },
+ {
+  "key": "path-pbyvp7",
+  "who": "sage",
+  "text": "The Greek gift: Bishop takes h7, check King takes h7, Knight g5, check and Queen h5 hunt the king. It works best with a pawn on e5 (no knight on f6) and your queen ready for h5.",
+  "de": "Das griechische Geschenk: Lxh7+ König schlägt h7, Sg5+ und Dh5 jagen den König. Es klappt am besten mit einem Bauern auf e5 (kein Springer auf f6) und der Dame bereit für h5."
+ },
+ {
+  "key": "path-16ljbs0",
+  "who": "sage",
+  "text": "Why does White’s h4 pawn make the Greek gift even stronger here?",
+  "de": "Warum macht der weiße h4-Bauer das griechische Geschenk hier noch stärker?"
+ },
+ {
+  "key": "path-63likt",
+  "who": "sage",
+  "text": "If Bishop takes g5, h takes g5 opens the h-file for the rook on h1.",
+  "de": "Nach …Lxg5 öffnet h schlägt g5 die h-Linie für den Turm h1."
+ },
+ {
+  "key": "path-mjjhw5",
+  "who": "sage",
+  "text": "All the conditions are there. Give the Greek gift!",
+  "de": "Alle Bedingungen sind erfüllt. Mach das griechische Geschenk!"
+ },
+ {
+  "key": "path-16nm0pa",
+  "who": "sage",
+  "text": "After King takes h7 comes Knight g5, check, and the queen and h-pawn join the attack.",
+  "de": "Nach König schlägt h7 kommt Sg5+, und Dame und h-Bauer greifen mit an."
+ },
+ {
+  "key": "path-11wt2k1",
+  "who": "sage",
+  "text": "The bishop goes first, with check.",
+  "de": "Der Läufer geht zuerst, mit Schach."
+ },
+ {
+  "key": "path-lqjckj",
+  "who": "sage",
+  "text": "At the start, f7 is guarded only by the king. A sacrifice there can drag the king forward into a mating net.",
+  "de": "Am Anfang deckt nur der König f7. Ein Opfer dort kann den König nach vorn in ein Mattnetz ziehen."
+ },
+ {
+  "key": "path-4u7or8",
+  "who": "sage",
+  "text": "Black has just taken your queen. Don’t take back: mate in two!",
+  "de": "Schwarz hat gerade deine Dame geschlagen. Nicht zurückschlagen: Matt in zwei!"
+ },
+ {
+  "key": "path-yg9n6p",
+  "who": "sage",
+  "text": "This is Légal’s mate: three minor pieces beat a whole army.",
+  "de": "Das ist das Seekadettenmatt: Drei Leichtfiguren schlagen eine ganze Armee."
+ },
+ {
+  "key": "path-77hjfg",
+  "who": "sage",
+  "text": "Your minor pieces are enough. Start on f7.",
+  "de": "Deine Leichtfiguren reichen. Fang auf f7 an."
+ },
+ {
+  "key": "path-1n3qi91",
+  "who": "sage",
+  "text": "The g7 pawn is the last wall in front of a castled king. A sacrifice on g7 often lets the queen pour in through the holes.",
+  "de": "Der g7-Bauer ist die letzte Mauer vor dem rochierten König. Ein Opfer auf g7 lässt die Dame oft durch die Löcher eindringen."
+ },
+ {
+  "key": "path-sv4hbk",
+  "who": "sage",
+  "text": "Smash the king’s shelter. Mate in two!",
+  "de": "Zerschlag die Deckung des Königs. Matt in zwei!"
+ },
+ {
+  "key": "path-1u86oci",
+  "who": "sage",
+  "text": "Your rook and queen work together on the g- and h-files.",
+  "de": "Turm und Dame arbeiten auf der g- und h-Linie zusammen."
+ },
+ {
+  "key": "path-e8zji2",
+  "who": "sage",
+  "text": "Practice: sacrifice to attack.",
+  "de": "Übung: Opfern für den Angriff."
+ },
+ {
+  "key": "path-1i63r49",
+  "who": "sage",
+  "text": "The best move isn’t always a check or capture. A quiet move can create a threat that can’t be stopped, or cut a defender off.",
+  "de": "Der beste Zug ist nicht immer ein Schach oder Schlagzug. Ein ruhiger Zug kann eine unaufhaltsame Drohung schaffen oder einen Verteidiger abschneiden."
+ },
+ {
+  "key": "path-1xg955s",
+  "who": "sage",
+  "text": "Black’s queen guards g7 from far away. Find the quiet move that breaks her defence.",
+  "de": "Die schwarze Dame deckt g7 aus der Ferne. Finde den ruhigen Zug, der ihre Verteidigung bricht."
+ },
+ {
+  "key": "path-15to4sw",
+  "who": "sage",
+  "text": "e5 cut the long diagonal. Queen takes g7 mate was coming, so Black gave up the queen.",
+  "de": "e5 hat die lange Diagonale abgeschnitten. Dxg7 matt drohte, also gab Schwarz die Dame."
+ },
+ {
+  "key": "path-10nu26w",
+  "who": "sage",
+  "text": "Which long line does she use?",
+  "de": "Welche lange Linie nutzt sie?"
+ },
+ {
+  "key": "path-1j53lwp",
+  "who": "sage",
+  "text": "Find a quiet move that builds a winning battery.",
+  "de": "Finde einen ruhigen Zug, der eine gewinnende Batterie aufbaut."
+ },
+ {
+  "key": "path-1iv7bd",
+  "who": "sage",
+  "text": "The bishop guards the rook and hides a check behind it.",
+  "de": "Der Läufer deckt den Turm und versteckt ein Schach dahinter."
+ },
+ {
+  "key": "path-rjfgtr",
+  "who": "sage",
+  "text": "Line up a bishop behind your d6 rook, aimed at the king.",
+  "de": "Stell einen Läufer hinter deinen Turm d6, gezielt auf den König."
+ },
+ {
+  "key": "path-nyun5o",
+  "who": "sage",
+  "text": "Defence starts with one question: what does my opponent threaten? Then you can take, block, step away, or hit back.",
+  "de": "Verteidigung beginnt mit einer Frage: Was droht mein Gegner? Dann kannst du schlagen, dazwischenziehen, ausweichen oder zurückschlagen."
+ },
+ {
+  "key": "path-1fjukls",
+  "who": "sage",
+  "text": "What does Black threaten here?",
+  "de": "Was droht Schwarz hier?"
+ },
+ {
+  "key": "path-1a48237",
+  "who": "sage",
+  "text": "The b7 bishop backs up the queen on the long diagonal.",
+  "de": "Der Läufer b7 unterstützt die Dame auf der langen Diagonale."
+ },
+ {
+  "key": "path-r16mat",
+  "who": "sage",
+  "text": "Now stop the mate, in the most active way.",
+  "de": "Jetzt verhindere das Matt, und zwar so aktiv wie möglich."
+ },
+ {
+  "key": "path-3ldlb0",
+  "who": "sage",
+  "text": "Rook e6 chased the queen off the g-file, and your other rook joins in.",
+  "de": "Te6 hat die Dame von der g-Linie vertrieben, und dein anderer Turm kommt dazu."
+ },
+ {
+  "key": "path-usgdnp",
+  "who": "sage",
+  "text": "A defence that attacks gains time.",
+  "de": "Eine Verteidigung, die angreift, gewinnt Zeit."
+ },
+ {
+  "key": "path-15iu1ai",
+  "who": "sage",
+  "text": "Practice: quiet moves and calm defence.",
+  "de": "Übung: Ruhige Züge und kühle Verteidigung."
+ },
+ {
+  "key": "path-1714cr9",
+  "who": "sage",
+  "text": "Zugzwang means every move makes your position worse, yet you have to move. It happens most in endgames, where every tempo counts.",
+  "de": "Zugzwang heißt: Jeder Zug verschlechtert deine Stellung, aber du musst ziehen. Das passiert vor allem im Endspiel, wo jedes Tempo zählt."
+ },
+ {
+  "key": "path-wqie2v",
+  "who": "sage",
+  "text": "White to move. What happens?",
+  "de": "Weiß ist am Zug. Was passiert?"
+ },
+ {
+  "key": "path-167wdbk",
+  "who": "sage",
+  "text": "Each king guards its own pawn and attacks the other. Whoever must move loses their pawn: a mutual zugzwang.",
+  "de": "Jeder König deckt den eigenen Bauern und greift den anderen an. Wer ziehen muss, verliert seinen Bauern: ein gegenseitiger Zugzwang."
+ },
+ {
+  "key": "path-mt7br3",
+  "who": "sage",
+  "text": "Kings facing each other with one square between them stand in opposition. The side that doesn’t have to move holds it, and the other must give way.",
+  "de": "Stehen sich die Könige mit einem Feld Abstand gegenüber, ist das die Opposition. Wer nicht ziehen muss, hat sie, und der andere muss weichen."
+ },
+ {
+  "key": "path-1kzk07l",
+  "who": "sage",
+  "text": "Find the king move that wins: Black should be the one who has to move.",
+  "de": "Finde den Königszug, der gewinnt: Schwarz soll derjenige sein, der ziehen muss."
+ },
+ {
+  "key": "path-4z17d9",
+  "who": "sage",
+  "text": "You took the opposition. Black’s king must give way, and yours marches in.",
+  "de": "Du hast die Opposition. Der schwarze König muss weichen, und deiner marschiert ein."
+ },
+ {
+  "key": "path-sox4nt",
+  "who": "sage",
+  "text": "Head for e4, but time it so Black has to move.",
+  "de": "Steuere e4 an, aber so, dass Schwarz dann ziehen muss."
+ },
+ {
+  "key": "path-1ru0i9s",
+  "who": "sage",
+  "text": "A spare pawn move can be worth a whole game. Put Black in zugzwang!",
+  "de": "Ein Reservezug mit dem Bauern kann eine ganze Partie wert sein. Bring Schwarz in Zugzwang!"
+ },
+ {
+  "key": "path-19jvr8",
+  "who": "sage",
+  "text": "You have more spare pawn moves than Black. Soon his king must step aside and yours walks in.",
+  "de": "Du hast mehr Reservezüge als Schwarz. Bald muss sein König weichen, und deiner dringt ein."
+ },
+ {
+  "key": "path-r5nh1k",
+  "who": "sage",
+  "text": "Your king must stay where it is. Which pawn move costs you nothing?",
+  "de": "Dein König muss stehen bleiben. Welcher Bauernzug kostet dich nichts?"
+ },
+ {
+  "key": "path-iqns72",
+  "who": "sage",
+  "text": "Practice: zugzwang.",
+  "de": "Übung: Zugzwang."
+ },
+ {
+  "key": "path-hd8h9k",
+  "who": "sage",
+  "text": "In which order do you look at candidate moves?",
+  "de": "In welcher Reihenfolge prüfst du Kandidatenzüge?"
+ },
+ {
+  "key": "path-oxk7qt",
+  "who": "sage",
+  "text": "Find the check that wins material.",
+  "de": "Finde das Schach, das Material gewinnt."
+ },
+ {
+  "key": "path-yl8nes",
+  "who": "sage",
+  "text": "Mate in three.",
+  "de": "Matt in drei."
+ },
+ {
+  "key": "path-15ex4cl",
+  "who": "sage",
+  "text": "Sacrifice on h7 to win material.",
+  "de": "Opfere auf h7, um Material zu gewinnen."
+ },
+ {
+  "key": "path-f7v7sm",
+  "who": "sage",
+  "text": "What does zugzwang mean?",
+  "de": "Was bedeutet Zugzwang?"
+ },
+ {
+  "key": "path-od9uf5",
+  "who": "sage",
+  "text": "Find the quiet move that traps a black piece.",
+  "de": "Finde den ruhigen Zug, der eine schwarze Figur fängt."
+ },
+ {
+  "key": "path-1aowhrh",
+  "who": "sage",
+  "text": "Pawn endgame. Find the king move that wins.",
+  "de": "Bauernendspiel. Finde den Königszug, der gewinnt."
+ },
+ {
+  "key": "path-1j67re5",
+  "who": "sage",
+  "text": "Your opponent just moved. What is the first question to ask?",
+  "de": "Dein Gegner hat gerade gezogen. Was fragst du dich zuerst?"
+ },
+ {
+  "key": "path-1a2isve",
+  "who": "sage",
+  "text": "Two attacking positions to finish.",
+  "de": "Zum Schluss zwei Angriffsstellungen."
+ },
+ {
+  "key": "path-1pnzcq2",
+  "who": "sage",
+  "text": "Before you pick a move, ask one question: what would my opponent play if it were his turn? Prophylaxis means stopping that plan before it starts.",
+  "de": "Bevor du einen Zug wählst, frag dich: Was würde mein Gegner spielen, wenn er am Zug wäre? Prophylaxe heißt, diesen Plan zu stoppen, bevor er beginnt."
+ },
+ {
+  "key": "path-1lvjtqm",
+  "who": "sage",
+  "text": "Here Black wants b5 to grab space and chase the c3 knight. a4 takes that idea away at once. It’s quiet, but it costs Black his whole plan.",
+  "de": "Hier will Schwarz b5 spielen, Raum gewinnen und den Springer auf c3 vertreiben. a4 nimmt ihm diese Idee sofort. Ein leiser Zug, der Schwarz den ganzen Plan kostet."
+ },
+ {
+  "key": "path-1e8znth",
+  "who": "sage",
+  "text": "Black’s knights both eye the hole on d4. Which pawn move takes that square away for good?",
+  "de": "Beide schwarzen Springer schielen auf das Loch d4. Welcher Bauernzug nimmt ihnen dieses Feld für immer?"
+ },
+ {
+  "key": "path-1w1xrfe",
+  "who": "sage",
+  "text": "e3 covers d4 and f4, and the knight can go to e2. Black’s best outpost is gone before he gets there.",
+  "de": "e3 deckt d4 und f4, und der Springer kann nach e2. Der beste schwarze Vorposten ist weg, bevor Schwarz ihn erreicht."
+ },
+ {
+  "key": "path-1676dxz",
+  "who": "sage",
+  "text": "Prophylaxis isn’t passive. Petrosian and Karpov often improved a piece in a way that also killed the opponent’s only active idea. One move, two jobs.",
+  "de": "Prophylaxe ist nicht passiv. Petrosjan und Karpow verbesserten oft eine Figur so, dass sie nebenbei die einzige aktive Idee des Gegners erstickte. Ein Zug, zwei Aufgaben."
+ },
+ {
+  "key": "path-5zzghe",
+  "who": "sage",
+  "text": "Kings in the corners, Black to move. What is White threatening?",
+  "de": "Könige in den Ecken, Schwarz am Zug. Was droht Weiß?"
+ },
+ {
+  "key": "path-1caiwhr",
+  "who": "sage",
+  "text": "After b6 a takes b6 c6! or b6 c takes b6 a6! one white pawn runs through. The black king is far too slow.",
+  "de": "Nach b6 a schlägt b6 c6! oder b6 c schlägt b6 a6! läuft ein weißer Bauer durch. Der schwarze König ist viel zu langsam."
+ },
+ {
+  "key": "path-1ticr3l",
+  "who": "sage",
+  "text": "Now stop it. Find the only move that holds the draw.",
+  "de": "Jetzt verhindere es. Finde den einzigen Zug, der das Remis hält."
+ },
+ {
+  "key": "path-oiy0ek",
+  "who": "sage",
+  "text": "Exactly. b6 breaks the chain before White can use it. That’s prophylaxis in its purest form.",
+  "de": "Genau. b6 bricht die Kette, bevor Weiß sie nutzen kann. Prophylaxe in ihrer reinsten Form."
+ },
+ {
+  "key": "path-1gctwx9",
+  "who": "sage",
+  "text": "Strike first in the middle of the three pawns.",
+  "de": "Schlag zuerst selbst zu, in der Mitte der drei Bauern."
+ },
+ {
+  "key": "path-m6uk98",
+  "who": "sage",
+  "text": "You’re clearly better and Black has no threats. What should you ask before your next move?",
+  "de": "Du stehst klar besser und Schwarz hat keine Drohungen. Was fragst du dich vor deinem nächsten Zug?"
+ },
+ {
+  "key": "path-11ekim3",
+  "who": "sage",
+  "text": "When nothing is burning, take away your opponent’s best idea. Slowly, the position strangles him.",
+  "de": "Wenn nichts brennt, nimm dem Gegner seine beste Idee. Langsam erstickt er an seiner Stellung."
+ },
+ {
+  "key": "path-qwmcpj",
+  "who": "sage",
+  "text": "Practice: find the quiet, defensive moves.",
+  "de": "Übung: Finde die leisen Verteidigungszüge."
+ },
+ {
+  "key": "path-1qh7dgi",
+  "who": "sage",
+  "text": "Giving a rook for a minor piece costs “the exchange”, about two pawns on paper. Strong players pay it gladly for squares, structure or a king hunt.",
+  "de": "Einen Turm gegen eine Leichtfigur zu geben kostet „die Qualität“, auf dem Papier etwa zwei Bauern. Starke Spieler zahlen das gern für Felder, Struktur oder eine Königsjagd."
+ },
+ {
+  "key": "path-1cw4n81",
+  "who": "sage",
+  "text": "The classic Sicilian shot: Rook takes c3. After b takes c3 White’s king loses its pawn cover and e4 often falls too. Black gets lasting play for a small price.",
+  "de": "Der klassische Sizilianer-Schlag: ...Txc3. Nach b schlägt c3 verliert der weiße König seinen Bauernschutz, und oft fällt auch e4. Schwarz bekommt dauerhaftes Spiel für einen kleinen Preis."
+ },
+ {
+  "key": "path-wunpwx",
+  "who": "sage",
+  "text": "After Rook takes c3 b takes c3, what is Black’s compensation?",
+  "de": "Was ist nach ...Txc3 b schlägt c3 die Kompensation für Schwarz?"
+ },
+ {
+  "key": "path-su953p",
+  "who": "sage",
+  "text": "Nothing is forced, but the damage stays for the rest of the game. That’s what a positional sacrifice buys.",
+  "de": "Nichts ist erzwungen, aber der Schaden bleibt für den Rest der Partie. Genau das kauft ein positionelles Opfer."
+ },
+ {
+  "key": "path-1k5j8v5",
+  "who": "sage",
+  "text": "Petrosian was the master of this. He often gave the exchange just to kill the opponent’s play, then won slowly with a monster knight on a strong square.",
+  "de": "Petrosjan war der Meister darin. Oft gab er die Qualität nur, um das gegnerische Spiel zu ersticken, und gewann dann langsam mit einem Springer-Monster auf einem starken Feld."
+ },
+ {
+  "key": "path-t4ptv",
+  "who": "sage",
+  "text": "When is an exchange sacrifice usually worth it?",
+  "de": "Wann lohnt sich ein Qualitätsopfer meistens?"
+ },
+ {
+  "key": "path-9g5x0a",
+  "who": "sage",
+  "text": "Rooks need open lines. In closed positions a well-placed knight or bishop can be worth just as much.",
+  "de": "Türme brauchen offene Linien. In geschlossenen Stellungen ist ein gut postierter Springer oder Läufer oft genauso viel wert."
+ },
+ {
+  "key": "path-zq538z",
+  "who": "sage",
+  "text": "Sometimes the exchange sacrifice is pure tactics. The f6 knight is the only guard of h7. Remove it.",
+  "de": "Manchmal ist das Qualitätsopfer reine Taktik. Der Springer f6 ist der einzige Wächter von h7. Beseitige ihn."
+ },
+ {
+  "key": "path-1x977nn",
+  "who": "sage",
+  "text": "Rook takes f6 If g takes f6 or Queen takes f6, Queen takes h7 is mate. Black must stay a piece down.",
+  "de": "Txf6! Nach g schlägt f6 oder ...Dxf6 setzt Dxh7 matt. Schwarz bleibt eine Figur weniger."
+ },
+ {
+  "key": "path-asnrk6",
+  "who": "sage",
+  "text": "Queen and bishop both aim at h7.",
+  "de": "Dame und Läufer zielen beide auf h7."
+ },
+ {
+  "key": "path-16evcbf",
+  "who": "sage",
+  "text": "Practice: sacrifices that pay off.",
+  "de": "Übung: Opfer, die sich lohnen."
+ },
+ {
+  "key": "path-dlu2b8",
+  "who": "sage",
+  "text": "In many king endings it’s not about where your king stands but who has to move. Squares that answer each other are called corresponding squares.",
+  "de": "In vielen Königsendspielen zählt nicht, wo dein König steht, sondern wer ziehen muss. Felder, die einander entsprechen, heißen korrespondierende Felder."
+ },
+ {
+  "key": "path-1cyxnm3",
+  "who": "sage",
+  "text": "The black king attacks d4. Guard it so that Black, not you, is the one who must give way.",
+  "de": "Der schwarze König greift d4 an. Deck den Bauern so, dass Schwarz und nicht du weichen muss."
+ },
+ {
+  "key": "path-10bll1r",
+  "who": "sage",
+  "text": "King e3 Now Black is in zugzwang: his king must leave d5, and yours walks in.",
+  "de": "König e3 Jetzt steht Schwarz im Zugzwang: Sein König muss d5 räumen, und deiner marschiert hinein."
+ },
+ {
+  "key": "path-rfmolv",
+  "who": "sage",
+  "text": "Which king move protects d4?",
+  "de": "Welcher Königszug deckt d4?"
+ },
+ {
+  "key": "path-1sjaczl",
+  "who": "sage",
+  "text": "Triangulation: if your king can move around a triangle of three squares while the enemy king has only two, you hand over the move and win the zugzwang.",
+  "de": "Dreiecksmanöver: Kann dein König ein Dreieck aus drei Feldern umrunden, während der gegnerische nur zwei hat, gibst du den Zug ab und gewinnst den Zugzwang."
+ },
+ {
+  "key": "path-fqk2hp",
+  "who": "sage",
+  "text": "Now you defend. You must move, and only one square keeps the black king out of c5 and b5. Find it.",
+  "de": "Jetzt verteidigst du. Du musst ziehen, und nur ein Feld hält den schwarzen König von c5 und b5 fern. Finde es."
+ },
+ {
+  "key": "path-7w08lp",
+  "who": "sage",
+  "text": "King c4 From here you answer every black king move with the matching square. That’s corresponding squares in defence.",
+  "de": "König c4 Von hier beantwortest du jeden schwarzen Königszug mit dem passenden Feld. Korrespondierende Felder in der Verteidigung."
+ },
+ {
+  "key": "path-1lzrrfj",
+  "who": "sage",
+  "text": "If the black king reaches c5, a4 falls.",
+  "de": "Erreicht der schwarze König c5, fällt a4."
+ },
+ {
+  "key": "path-1430e6m",
+  "who": "sage",
+  "text": "The principle of two weaknesses: one weak pawn can usually be defended. Tie the defender to it, then open a second front. He can’t guard both.",
+  "de": "Das Prinzip der zwei Schwächen: Einen schwachen Bauern kann man meist halten. Binde den Gegner an ihn und öffne dann eine zweite Front. Beides kann er nicht decken."
+ },
+ {
+  "key": "path-1xrbujf",
+  "who": "sage",
+  "text": "Black’s rook defends the weak a-pawn perfectly. What’s your plan?",
+  "de": "Der schwarze Turm verteidigt den schwachen a-Bauern perfekt. Was ist dein Plan?"
+ },
+ {
+  "key": "path-w9krex",
+  "who": "sage",
+  "text": "Stretch the defence. When both wings need help, something breaks. And don’t hurry: improve everything first.",
+  "de": "Zieh die Verteidigung auseinander. Brauchen beide Flügel Hilfe, bricht etwas. Und keine Eile: Verbessere erst alles."
+ },
+ {
+  "key": "path-1hvbc3j",
+  "who": "sage",
+  "text": "Practice: zugzwang and king endings.",
+  "de": "Übung: Zugzwang und Bauernendspiele."
+ },
+ {
+  "key": "path-170c8tv",
+  "who": "sage",
+  "text": "With only opposite bishops left, even two extra pawns may not win. The defender blockades on his bishop’s colour, where your bishop can’t chase him.",
+  "de": "Mit nur ungleichfarbigen Läufern gewinnen oft nicht einmal zwei Mehrbauern. Der Verteidiger blockiert auf der Farbe seines Läufers, wo deiner ihn nicht vertreiben kann."
+ },
+ {
+  "key": "path-1v6m3f1",
+  "who": "sage",
+  "text": "You defend a bishop ending with opposite bishops. Where do your pawns belong?",
+  "de": "Du verteidigst ein Endspiel mit ungleichfarbigen Läufern. Wohin gehören deine Bauern?"
+ },
+ {
+  "key": "path-hz9iw6",
+  "who": "sage",
+  "text": "The enemy bishop can never attack them there. Your fortress needs no extra work.",
+  "de": "Dort kann der gegnerische Läufer sie nie angreifen. Deine Festung braucht keine Extraarbeit."
+ },
+ {
+  "key": "path-2dbnsq",
+  "who": "sage",
+  "text": "You’re a pawn down in a rook and bishop ending, with opposite bishops. Black offers to trade rooks. Good for you?",
+  "de": "Du hast im Endspiel mit Turm und Läufer einen Bauern weniger, die Läufer sind ungleichfarbig. Schwarz bietet den Turmtausch an. Gut für dich?"
+ },
+ {
+  "key": "path-ipy3f9",
+  "who": "sage",
+  "text": "Trading into opposite bishops is a classic saving trick. The rooks gave the attacker his winning chances.",
+  "de": "In ungleichfarbige Läufer abzutauschen ist ein klassischer Rettungstrick. Die Türme waren die Gewinnchancen des Angreifers."
+ },
+ {
+  "key": "path-1at4wj9",
+  "who": "sage",
+  "text": "With queens or rooks on, it flips: the attacker’s bishop works on squares the defender’s bishop can never cover. It’s like attacking with an extra piece.",
+  "de": "Mit Damen oder Türmen kehrt sich das um: Der Läufer des Angreifers wirkt auf Feldern, die der Läufer des Verteidigers nie decken kann. Als hätte man eine Figur mehr."
+ },
+ {
+  "key": "path-1vutznb",
+  "who": "sage",
+  "text": "Black’s bishop is on light squares. Your bishop and queen rule the dark ones. Strike!",
+  "de": "Der schwarze Läufer steht auf hellen Feldern. Dein Läufer und deine Dame beherrschen die dunklen. Schlag zu!"
+ },
+ {
+  "key": "path-p2vrqc",
+  "who": "sage",
+  "text": "Queen h6 Queen g7 mate follows, and Black’s bishop can’t help on the dark squares.",
+  "de": "Dh6! Dg7 matt folgt, und der schwarze Läufer kann auf den dunklen Feldern nicht helfen."
+ },
+ {
+  "key": "path-1o7srtf",
+  "who": "sage",
+  "text": "Look at g7.",
+  "de": "Schau auf g7."
+ },
+ {
+  "key": "path-sft7r0",
+  "who": "sage",
+  "text": "Queens are still on and the bishops are opposite. Who usually profits?",
+  "de": "Die Damen sind noch auf dem Brett, die Läufer ungleichfarbig. Wer profitiert meistens?"
+ },
+ {
+  "key": "path-1qxazzi",
+  "who": "sage",
+  "text": "In the middlegame, opposite bishops favour the attacker. Only in the endgame do they become the defender’s friend.",
+  "de": "Im Mittelspiel helfen ungleichfarbige Läufer dem Angreifer. Erst im Endspiel werden sie zum Freund des Verteidigers."
+ },
+ {
+  "key": "path-59aiss",
+  "who": "sage",
+  "text": "Practice: bishop endings.",
+  "de": "Übung: Läuferendspiele."
+ },
+ {
+  "key": "path-vp4vqu",
+  "who": "sage",
+  "text": "When the kings castle on opposite sides, it’s a race. You can throw your pawns at his king without weakening your own.",
+  "de": "Rochieren die Könige auf verschiedene Seiten, ist es ein Wettlauf. Du kannst deine Bauern gegen seinen König werfen, ohne deinen eigenen zu schwächen."
+ },
+ {
+  "key": "path-1wugwgf",
+  "who": "sage",
+  "text": "In such a race, what matters most?",
+  "de": "Was zählt in so einem Wettlauf am meisten?"
+ },
+ {
+  "key": "path-1n2ctm5",
+  "who": "sage",
+  "text": "A pawn or even a piece means little if you’re mated a move earlier. Count tempi, not material.",
+  "de": "Ein Bauer oder sogar eine Figur zählt wenig, wenn du einen Zug früher matt bist. Zähl Tempi, nicht Material."
+ },
+ {
+  "key": "path-mbzssr",
+  "who": "sage",
+  "text": "A pawn storm needs a target. Hooks like g6 or h6 let your pawns open a file by force. Without a hook, a pawn sacrifice often does the job.",
+  "de": "Ein Bauernsturm braucht ein Ziel. Haken wie g6 oder h6 erlauben deinen Bauern, gewaltsam eine Linie zu öffnen. Ohne Haken hilft oft ein Bauernopfer."
+ },
+ {
+  "key": "path-j340zp",
+  "who": "sage",
+  "text": "Your opponent attacks on the other wing. How should you defend?",
+  "de": "Dein Gegner greift am anderen Flügel an. Wie verteidigst du dich am besten?"
+ },
+ {
+  "key": "path-1hz78i9",
+  "who": "sage",
+  "text": "Pawn moves near your own king create hooks for him. Usually the best defence is your own attack, plus one key trade.",
+  "de": "Bauernzüge vor dem eigenen König schaffen ihm Haken. Meist ist der eigene Angriff die beste Verteidigung, dazu ein wichtiger Abtausch."
+ },
+ {
+  "key": "path-jpefn7",
+  "who": "sage",
+  "text": "The h-file is open and f6 locks g7. Your queen is attacked and Black’s pieces swarm your king. Finish first!",
+  "de": "Die h-Linie ist offen, und f6 sperrt g7. Deine Dame ist angegriffen, und die schwarzen Figuren umzingeln deinen König. Sei schneller!"
+ },
+ {
+  "key": "path-1hsj1bj",
+  "who": "sage",
+  "text": "The cleanest is Rook h8, check King takes h8 Queen h6, check King g8 Queen g7 mate. In a race, forcing moves beat any slow plan.",
+  "de": "Am klarsten ist Th8+! König schlägt h8 Dh6+ König g8 Dg7 matt. Im Wettlauf schlagen forcierende Züge jeden langsamen Plan."
+ },
+ {
+  "key": "path-1rob8mh",
+  "who": "sage",
+  "text": "Your queen wants to reach the h-file with check.",
+  "de": "Deine Dame will mit Schach auf die h-Linie."
+ },
+ {
+  "key": "path-dc0i2",
+  "who": "sage",
+  "text": "Practice: attacks on the king.",
+  "de": "Übung: Angriffe auf den König."
+ },
+ {
+  "key": "path-1xvp95p",
+  "who": "sage",
+  "text": "What is the heart of prophylactic thinking?",
+  "de": "Was ist der Kern prophylaktischen Denkens?"
+ },
+ {
+  "key": "path-bkjwfm",
+  "who": "sage",
+  "text": "White to move, and the same race. Stop Black’s breakthrough.",
+  "de": "Weiß am Zug, derselbe Wettlauf. Verhindere den schwarzen Durchbruch."
+ },
+ {
+  "key": "path-mqafmh",
+  "who": "sage",
+  "text": "White guards d4, but it’s your move. Hand the move back to Black.",
+  "de": "Weiß deckt d4, aber du bist am Zug. Gib den Zug an Schwarz zurück."
+ },
+ {
+  "key": "path-dw8ep4",
+  "who": "sage",
+  "text": "Which king can win a zugzwang by triangulation?",
+  "de": "Welcher König kann einen Zugzwang durch ein Dreiecksmanöver gewinnen?"
+ },
+ {
+  "key": "path-1lrq4h1",
+  "who": "sage",
+  "text": "Black to move. Use the exchange to rip open White’s king.",
+  "de": "Schwarz am Zug. Nutze die Qualität, um den weißen König aufzureißen."
+ },
+ {
+  "key": "path-1556etk",
+  "who": "sage",
+  "text": "Two pawns up with opposite bishops, and the pawns are blockaded. Most likely result?",
+  "de": "Zwei Bauern mehr mit ungleichfarbigen Läufern, und die Bauern sind blockiert. Wahrscheinlichstes Ergebnis?"
+ },
+ {
+  "key": "path-lnayhe",
+  "who": "sage",
+  "text": "Opposite bishops, queens on. Find the killer.",
+  "de": "Ungleichfarbige Läufer, die Damen noch drauf. Finde den Todesstoß."
+ },
+ {
+  "key": "path-xn02tj",
+  "who": "sage",
+  "text": "Opposite-side castling. Your opponent’s pawns are rolling. Your best answer is usually…",
+  "de": "Verschiedenseitige Rochaden. Die gegnerischen Bauern rollen. Deine beste Antwort ist meistens …"
+ },
+ {
+  "key": "path-eomeqp",
+  "who": "sage",
+  "text": "Your opponent has one weak pawn he can hold forever. What does the principle of two weaknesses tell you?",
+  "de": "Dein Gegner hat einen schwachen Bauern, den er ewig halten kann. Was sagt dir das Prinzip der zwei Schwächen?"
+ },
+ {
+  "key": "path-b51hrw",
+  "who": "sage",
+  "text": "The final test: master-level puzzles.",
+  "de": "Die letzte Prüfung: Puzzles auf Meisterniveau."
+ },
+ {
+  "key": "path-660of3",
+  "who": "sage",
+  "text": "Correct!",
+  "de": "Richtig!"
+ },
+ {
+  "key": "path-qsvmv1",
+  "who": "sage",
+  "text": "Perfect!",
+  "de": "Perfekt!"
+ },
+ {
+  "key": "path-gnomwd",
+  "who": "sage",
+  "text": "Not quite. Try again.",
+  "de": "Nicht ganz. Versuch es noch einmal."
  }
 ]

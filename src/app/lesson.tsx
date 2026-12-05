@@ -9,8 +9,10 @@ import type { Mood } from '../components/Portrait';
 import { getCoach } from '../engine/coaches';
 import { findLesson, finishLesson, liveStreak, testOut, tx, type L, type Step } from '../lib/path';
 import { lessonPuzzles } from '../lib/puzzles';
-import { store, useSettings } from '../lib/storage';
+import { store } from '../lib/storage';
 import { playSound } from '../lib/sound';
+import { hush, playVoice } from '../lib/voice';
+import { PATH_COACH, PATH_UI, pathVoiceKey } from '../lib/pathVoice';
 import { buzz, tap } from '../lib/haptics';
 import { B, C, HIGHLIGHT, themed } from '../lib/theme';
 import { t } from '../lib/i18n';
@@ -58,8 +60,8 @@ export default function LessonScreen() {
   const found = findLesson(id ?? '');
   const lesson = found?.lesson;
   const insets = useSafeAreaInsets();
-  const settings = useSettings();
-  const coach = getCoach(settings.coachId);
+  // Coach Sage teaches every lesson (the lessons are recorded in Sage's voice).
+  const coach = getCoach(PATH_COACH);
   const isTest = !!lesson?.test;
 
   const [items, setItems] = useState<Item[]>(() => (lesson ? buildItems(lesson.steps) : []));
@@ -110,17 +112,31 @@ export default function LessonScreen() {
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => reset(), [reset]);
 
+  /** The coach says a lesson line (when it has a recording; voices can be off in Settings). */
+  const say = (l?: L) => {
+    if (l) playVoice(pathVoiceKey(l), { interrupt: true });
+  };
+  // Each new step: the coach reads it out. Leaving the lesson stops the voice.
+  const stepKey = item?.key;
+  useEffect(() => {
+    if (step) say(step.text);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stepKey]);
+  useEffect(() => () => hush(), []);
+
   const succeed = (text?: L) => {
     setPhase('right');
     setNote(tx(text));
     playSound('promote');
     tap();
+    say(text);
   };
   const fail = (text?: L) => {
     if (item) missed.current.add(item.key.replace(/^again:/, ''));
-    setNote(tx(text) || t('Not quite. Try again.'));
+    setNote(tx(text) || tx(PATH_UI.notQuite));
     playSound('illegal');
     buzz();
+    say(text ?? PATH_UI.notQuite);
   };
 
   const onMove = async (from: string, to: string, promotion?: string) => {
@@ -147,7 +163,7 @@ export default function LessonScreen() {
       const left = c.board().flat().filter((p) => p && p.color !== me && p.type !== 'k').length;
       if (left === 0) {
         if (moves.current > step.par) missed.current.add(item.key.replace(/^again:/, ''));
-        succeed(moves.current <= step.par ? step.done ?? { en: 'Perfect!', de: 'Perfekt!' } : { en: `Done in ${moves.current} moves. The best is ${step.par}.`, de: `Geschafft in ${moves.current} Zügen. Am besten geht es in ${step.par}.` });
+        succeed(moves.current <= step.par ? step.done ?? PATH_UI.perfect : { en: `Done in ${moves.current} moves. The best is ${step.par}.`, de: `Geschafft in ${moves.current} Zügen. Am besten geht es in ${step.par}.` });
       }
       return;
     }
@@ -175,7 +191,7 @@ export default function LessonScreen() {
     setHintArrows([]);
     setNote('');
     // Solved: the line is played out, or a mate ended it early.
-    if (i + 1 >= step.line.length || c.isCheckmate()) return succeed(step.done ?? { en: 'Correct!', de: 'Richtig!' });
+    if (i + 1 >= step.line.length || c.isCheckmate()) return succeed(step.done ?? PATH_UI.correct);
     // The opponent answers.
     setBusy(true);
     await wait(500);
@@ -192,7 +208,7 @@ export default function LessonScreen() {
   const answer = (k: number) => {
     if (!step || step.kind !== 'quiz' || chosen !== null) return;
     setChosen(k);
-    if (k === step.answer) succeed(step.why ?? { en: 'Correct!', de: 'Richtig!' });
+    if (k === step.answer) succeed(step.why ?? PATH_UI.correct);
     else {
       fail(step.why);
       setPhase('wrong');
