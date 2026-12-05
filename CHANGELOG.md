@@ -96,6 +96,9 @@ before that is written down here from the work log, because no copies of the old
 - The horror moment now also comes, rarely, after a **blunder**: about 1 blunder in 10, in bot
   games and coach games (in coach games when the coach doesn't rage). A missed mate in one still
   always brings it.
+- Puzzles: the buttons under the board after a wrong move no longer get cut off. Retry and
+  Solution have their own row, with Close and Next / More puzzles below; the broken-looking close
+  button is fixed.
 - Coach Sage now teaches every learning-path lesson and reads each step aloud, says the "right"
   and hint lines, in English and German (recorded voices; chess notation is spoken as words).
 

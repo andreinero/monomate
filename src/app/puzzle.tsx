@@ -5,7 +5,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import { Chess } from 'chess.js';
 import { Board, type Arrow } from '../components/Board';
-import { BoardFrame, Btn, IconBtn, PressSlab, Text, Toolbar } from '../components/ui';
+import { BoardFrame, Btn, IconBtn, Text, Toolbar } from '../components/ui';
+import { Pressable } from '../components/Press';
 import { RUSH_VARIANTS, dailyPuzzle, nextPuzzle, rushPuzzle, themeLabel, themeName, updateRating, type Puzzle, type RushVariant } from '../lib/puzzles';
 import { store, useSettings, type PuzzleStats } from '../lib/storage';
 import { uciToMove } from '../engine/analysis';
@@ -375,20 +376,26 @@ export default function PuzzleScreen() {
       </BoardFrame>
       {done ? (
         <View style={styles.actions}>
-          {/* Close: back to the Puzzles tab, however you got here (themes list, daily → more, …). */}
-          <PressSlab onPress={() => router.dismissTo('/puzzles')} style={styles.close}>
-            <Text style={styles.closeText} accessibilityLabel={t('Close')}>✕</Text>
-          </PressSlab>
-          {status === 'over' ? (
-            <Btn title={t('Try again')} icon="↺" style={{ flex: 1 }} onPress={() => { if (mode === 'rush') return restartRush(); setStreak(0); load(); }} />
-          ) : (
-            <>
-              {status === 'wrong' && <Btn kind="secondary" title={t('Retry')} style={{ flex: 1 }} onPress={retry} />}
-              {status === 'wrong' && <Btn kind="secondary" title={t('Solution')} style={{ flex: 1 }} onPress={showSolution} />}
-              {mode !== 'daily' && <Btn title={t('Next  →')} style={{ flex: 1 }} onPress={load} />}
-              {mode === 'daily' && <Btn title={t('More puzzles  →')} style={{ flex: 1 }} onPress={() => router.replace({ pathname: '/puzzle', params: { mode: 'rated' } })} />}
-            </>
+          {/* After a wrong move: try again or see the solution, on their own row so nothing gets cut off. */}
+          {status === 'wrong' && (
+            <View style={styles.actionRow}>
+              <Btn kind="secondary" title={t('Retry')} style={{ flex: 1 }} onPress={retry} />
+              <Btn kind="secondary" title={t('Solution')} style={{ flex: 1 }} onPress={showSolution} />
+            </View>
           )}
+          <View style={styles.actionRow}>
+            {/* Close: back to the Puzzles tab, however you got here (themes list, daily → more, …). */}
+            <Pressable onPress={() => router.dismissTo('/puzzles')} accessibilityRole="button" accessibilityLabel={t('Close')} style={({ pressed }) => [styles.close, pressed && { backgroundColor: C.paper }]}>
+              <Text style={styles.closeText}>✕</Text>
+            </Pressable>
+            {status === 'over' ? (
+              <Btn title={t('Try again')} icon="↺" style={{ flex: 1 }} onPress={() => { if (mode === 'rush') return restartRush(); setStreak(0); load(); }} />
+            ) : mode === 'daily' ? (
+              <Btn title={t('More puzzles  →')} style={{ flex: 1 }} onPress={() => router.replace({ pathname: '/puzzle', params: { mode: 'rated' } })} />
+            ) : (
+              <Btn title={t('Next  →')} style={{ flex: 1 }} onPress={load} />
+            )}
+          </View>
         </View>
       ) : (
         <Toolbar>
@@ -430,8 +437,9 @@ const styles = themed(() => StyleSheet.create({
   banner: { paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: B.w, borderBottomWidth: B.w, borderColor: C.border },
   bannerText: { fontFamily: 'mono', fontWeight: '700', fontSize: 13, letterSpacing: 1, textAlign: 'center' },
   themes: { fontFamily: 'mono', fontSize: 10, letterSpacing: 1, color: C.muted, textAlign: 'center', height: THEMES_H, lineHeight: THEMES_H },
-  actions: { flexDirection: 'row', gap: 6, padding: 14, paddingRight: 10, borderTopWidth: B.w, borderColor: C.border },
-  close: { width: 50, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
+  actions: { gap: 10, padding: 14, paddingRight: 10, borderTopWidth: B.w, borderColor: C.border },
+  actionRow: { flexDirection: 'row', gap: 10, alignItems: 'stretch' },
+  close: { width: 54, alignItems: 'center', justifyContent: 'center', borderWidth: B.w, borderColor: C.border, backgroundColor: C.white },
   closeText: { fontFamily: 'mono', fontWeight: '700', fontSize: 18, color: C.ink },
   strikes: { flexDirection: 'row', gap: 6, alignSelf: 'center' },
   strike: { width: 26, height: 26, borderWidth: B.w, borderColor: C.border, alignItems: 'center', justifyContent: 'center' },
