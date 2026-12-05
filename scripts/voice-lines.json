@@ -20166,13 +20166,13 @@
   "key": "path-17kyfid",
   "who": "sage",
   "text": "Black threatens Rook d1 mate. Give your king some air.",
-  "de": "Schwarz droht Td1 matt. Gib deinem König Luft."
+  "de": "Schwarz droht Turm d1 matt. Gib deinem König Luft."
  },
  {
   "key": "path-1obozlm",
   "who": "sage",
   "text": "Now Rook d1, check is just a check: your king walks to h2.",
-  "de": "Jetzt ist Td1+ nur ein Schach: Dein König geht nach h2."
+  "de": "Jetzt ist Turm d1, Schach nur ein Schach: Dein König geht nach h2."
  },
  {
   "key": "path-n7cz89",
@@ -20214,7 +20214,7 @@
   "key": "path-pxll0t",
   "who": "sage",
   "text": "After Queen g6 Black has no move and is not in check: a draw. Queen g7 is mate!",
-  "de": "Nach Dg6 hat Schwarz keinen Zug und steht nicht im Schach: remis. Dg7 ist matt!"
+  "de": "Nach Dame g6 hat Schwarz keinen Zug und steht nicht im Schach: remis. Dame g7 ist matt!"
  },
  {
   "key": "path-17m84m0",
@@ -20298,7 +20298,7 @@
   "key": "path-102fmpf",
   "who": "sage",
   "text": "Still cutting off the 5th rank, now out of reach. Next comes Rook a6, check.",
-  "de": "Der Turm sperrt weiter die 5. Reihe, jetzt außer Reichweite. Als Nächstes kommt Ta6+."
+  "de": "Der Turm sperrt weiter die 5. Reihe, jetzt außer Reichweite. Als Nächstes kommt Turm a6, Schach."
  },
  {
   "key": "path-wez9bz",
@@ -20472,7 +20472,7 @@
   "key": "path-hyfmd5",
   "who": "sage",
   "text": "Queen b6 takes a7, b7 and b8 without check. Queen b7 is mate.",
-  "de": "Db6 nimmt a7, b7 und b8 ohne Schach. Db7 ist matt."
+  "de": "Dame b6 nimmt a7, b7 und b8 ohne Schach. Dame b7 ist matt."
  },
  {
   "key": "path-1ooymfh",
@@ -20520,7 +20520,7 @@
   "key": "path-1qy7xwm",
   "who": "sage",
   "text": "After Knight takes d5 e takes d5 Bishop takes d5 Knight takes d5, White has given a knight and a bishop for two pawns.",
-  "de": "Nach Sxd5 e schlägt d5 Lxd5 Sxd5 hat Weiß Springer und Läufer für zwei Bauern hergegeben."
+  "de": "Nach Springer schlägt d5 e schlägt d5 Läufer schlägt d5 Springer schlägt d5 hat Weiß Springer und Läufer für zwei Bauern hergegeben."
  },
  {
   "key": "path-zhc696",
@@ -20808,7 +20808,7 @@
   "key": "path-1gv0dtu",
   "who": "sage",
   "text": "After the queen moves, Bishop e6 and c4 shut the bishop in. This trap is called Noah’s Ark.",
-  "de": "Nach dem Damenzug sperren …Le6 und c4 den Läufer ein. Diese Falle heißt Arche-Noah-Falle."
+  "de": "Nach dem Damenzug sperren Läufer e6 und c4 den Läufer ein. Diese Falle heißt Arche-Noah-Falle."
  },
  {
   "key": "path-och7ge",
@@ -21012,7 +21012,7 @@
   "key": "path-17mol3r",
   "who": "sage",
   "text": "Which knight move is better: Knight f3 or Knight h3",
-  "de": "Welcher Springerzug ist besser: Sf3 oder Sh3?"
+  "de": "Welcher Springerzug ist besser: Springer f3 oder Springer h3"
  },
  {
   "key": "path-19hr5t0",
@@ -21042,13 +21042,13 @@
   "key": "path-1hw3yx",
   "who": "sage",
   "text": "You are Black. White’s early queen threatens Queen takes f7 mate. Stop it by developing a knight.",
-  "de": "Du spielst Schwarz. Die frühe weiße Dame droht Dxf7 matt. Verhindere es, indem du einen Springer entwickelst."
+  "de": "Du spielst Schwarz. Die frühe weiße Dame droht Dame schlägt f7 matt. Verhindere es, indem du einen Springer entwickelst."
  },
  {
   "key": "path-1t7jokb",
   "who": "sage",
   "text": "The knight blocks the queen, and soon Knight d4 can chase her again.",
-  "de": "Der Springer sperrt die Dame aus, und bald kann …Sd4 sie wieder jagen."
+  "de": "Der Springer sperrt die Dame aus, und bald kann Springer d4 sie wieder jagen."
  },
  {
   "key": "path-1yzeg4l",
@@ -21150,7 +21150,7 @@
   "key": "path-d0zuuu",
   "who": "sage",
   "text": "This is the Scholar’s Mate setup: queen and bishop both aim at f7. If Black doesn’t react, Queen takes f7 is checkmate.",
-  "de": "So sieht das Schäfermatt aus: Dame und Läufer zielen beide auf f7. Reagiert Schwarz nicht, ist Dxf7 matt."
+  "de": "So sieht das Schäfermatt aus: Dame und Läufer zielen beide auf f7. Reagiert Schwarz nicht, ist Dame schlägt f7 matt."
  },
  {
   "key": "path-1a5197v",
@@ -21162,7 +21162,7 @@
   "key": "path-1mzqj5h",
   "who": "sage",
   "text": "Mate stopped. Next, Knight f6 and Bishop g7 will chase the queen.",
-  "de": "Matt verhindert. Als Nächstes jagen …Sf6 und …Lg7 die Dame."
+  "de": "Matt verhindert. Als Nächstes jagen Springer f6 und Läufer g7 die Dame."
  },
  {
   "key": "path-156dw3u",
@@ -21174,7 +21174,7 @@
   "key": "path-1re4c71",
   "who": "sage",
   "text": "Black played Knight f6? and forgot about f7. Punish it!",
-  "de": "Schwarz hat …Sf6?? gespielt und f7 vergessen. Bestraf das!"
+  "de": "Schwarz hat Springer f6? gespielt und f7 vergessen. Bestraf das!"
  },
  {
   "key": "path-1fotoqa",
@@ -21216,7 +21216,7 @@
   "key": "path-1nuf8sc",
   "who": "sage",
   "text": "After 5. e takes d5, taking back with 5…Knight takes d5 allows 6. Knight takes f7 King takes f7 7. Queen f3, check and a fierce attack on the king. That is the Fried Liver.",
-  "de": "Nach 5. e schlägt d5 erlaubt das Zurückschlagen 5…Sxd5? den Zug 6.Sxf7! König schlägt f7 7.Df3+ mit einem wilden Königsangriff. Das ist der Fegatello-Angriff."
+  "de": "Nach 5. e schlägt d5 erlaubt das Zurückschlagen 5…Springer schlägt d5 den Zug 6. Springer schlägt f7 König schlägt f7 7. Dame f3, Schach mit einem wilden Königsangriff. Das ist der Fegatello-Angriff."
  },
  {
   "key": "path-1q6h474",
@@ -21396,7 +21396,7 @@
   "key": "path-1yswpn1",
   "who": "sage",
   "text": "Discovered check! Black has to block it, and then Knight takes d8 picks up the queen.",
-  "de": "Abzugsschach! Schwarz muss es abwehren, danach holt Sxd8 die Dame."
+  "de": "Abzugsschach! Schwarz muss es abwehren, danach holt Springer schlägt d8 die Dame."
  },
  {
   "key": "path-4bfcmn",
@@ -21516,7 +21516,7 @@
   "key": "path-xb1bvc",
   "who": "sage",
   "text": "If Rook takes d6, then Rook e8 is mate. The rook can’t do both jobs, so the queen is simply gone.",
-  "de": "Nach Txd6 ist Te8 matt. Der Turm schafft nicht beide Aufgaben, also ist die Dame einfach weg."
+  "de": "Nach Turm schlägt d6 ist Turm e8 matt. Der Turm schafft nicht beide Aufgaben, also ist die Dame einfach weg."
  },
  {
   "key": "path-hydjx5",
@@ -21558,7 +21558,7 @@
   "key": "path-19yi5ku",
   "who": "sage",
   "text": "Start with Rook takes f8, check. The king has to take back.",
-  "de": "Beginne mit Txf8+. Der König muss zurückschlagen."
+  "de": "Beginne mit Turm schlägt f8, Schach. Der König muss zurückschlagen."
  },
  {
   "key": "path-aysq2t",
@@ -21594,7 +21594,7 @@
   "key": "path-8mdyod",
   "who": "sage",
   "text": "If Black takes back on f6, Rook takes d5 wins the bishop. A piece up!",
-  "de": "Schlägt Schwarz auf f6 zurück, gewinnt Txd5 den Läufer. Eine Figur mehr!"
+  "de": "Schlägt Schwarz auf f6 zurück, gewinnt Turm schlägt d5 den Läufer. Eine Figur mehr!"
  },
  {
   "key": "path-fbesqp",
@@ -21612,7 +21612,7 @@
   "key": "path-17175xp",
   "who": "sage",
   "text": "If g takes f3, then Queen takes h2 is mate. White has to give up the queen instead.",
-  "de": "Nach g schlägt f3 ist Dxh2 matt. Weiß muss stattdessen die Dame hergeben."
+  "de": "Nach g schlägt f3 ist Dame schlägt h2 matt. Weiß muss stattdessen die Dame hergeben."
  },
  {
   "key": "path-1sjtxo1",
@@ -21648,7 +21648,7 @@
   "key": "path-e6tsfb",
   "who": "sage",
   "text": "Rook takes d8, check first, Bishop takes e2 next. You end up a whole rook ahead.",
-  "de": "Erst Txd8+, dann Lxe2. Am Ende hast du einen ganzen Turm mehr."
+  "de": "Erst Turm schlägt d8, Schach, dann Läufer schlägt e2. Am Ende hast du einen ganzen Turm mehr."
  },
  {
   "key": "path-1hwyt1w",
@@ -22002,7 +22002,7 @@
   "key": "path-19tkbfx",
   "who": "sage",
   "text": "Step 1: check the king one more file away with Rook e1, check. Step 2: lift your rook to the 4th rank with Rook e4.",
-  "de": "Schritt 1: Treib den König mit Te1+ eine Linie weiter weg. Schritt 2: Heb deinen Turm mit Te4 auf die 4. Reihe."
+  "de": "Schritt 1: Treib den König mit Turm e1, Schach eine Linie weiter weg. Schritt 2: Heb deinen Turm mit Turm e4 auf die 4. Reihe."
  },
  {
   "key": "path-1m9ifjb",
@@ -22014,7 +22014,7 @@
   "key": "path-1ipypkb",
   "who": "sage",
   "text": "First Rook e1, check, then Rook e4.",
-  "de": "Erst Te1+, dann Te4."
+  "de": "Erst Turm e1, Schach, dann Turm e4."
  },
  {
   "key": "path-1sm6lcy",
@@ -22476,7 +22476,7 @@
   "key": "path-sy1yx9",
   "who": "sage",
   "text": "After Bishop takes g6 nothing guards f4 any more.",
-  "de": "Nach Lxg6 deckt nichts mehr f4."
+  "de": "Nach Läufer schlägt g6 deckt nichts mehr f4."
  },
  {
   "key": "path-63zmp5",
@@ -22680,7 +22680,7 @@
   "key": "path-153w4v4",
   "who": "sage",
   "text": "Knight e5, check and Knight g5, check. The queen can’t reach h5: the f3 knight is in the way.",
-  "de": "Se5+ und Sg5+. Die Dame kommt nicht nach h5: Der Springer f3 steht im Weg."
+  "de": "Springer e5, Schach und Springer g5, Schach. Die Dame kommt nicht nach h5: Der Springer f3 steht im Weg."
  },
  {
   "key": "path-17q6lso",
@@ -22704,7 +22704,7 @@
   "key": "path-1ry5gf2",
   "who": "sage",
   "text": "Your only check, Knight f6, check, loses the knight. So go on to the captures: one of them wins.",
-  "de": "Dein einziges Schach, Sf6+, kostet den Springer. Also weiter zu den Schlagzügen: Einer davon gewinnt."
+  "de": "Dein einziges Schach, Springer f6, Schach, kostet den Springer. Also weiter zu den Schlagzügen: Einer davon gewinnt."
  },
  {
   "key": "path-1t2t7ve",
@@ -22836,7 +22836,7 @@
   "key": "path-pbyvp7",
   "who": "sage",
   "text": "The Greek gift: Bishop takes h7, check King takes h7, Knight g5, check and Queen h5 hunt the king. It works best with a pawn on e5 (no knight on f6) and your queen ready for h5.",
-  "de": "Das griechische Geschenk: Lxh7+ König schlägt h7, Sg5+ und Dh5 jagen den König. Es klappt am besten mit einem Bauern auf e5 (kein Springer auf f6) und der Dame bereit für h5."
+  "de": "Das griechische Geschenk: Läufer schlägt h7, Schach König schlägt h7, Springer g5, Schach und Dame h5 jagen den König. Es klappt am besten mit einem Bauern auf e5 (kein Springer auf f6) und der Dame bereit für h5."
  },
  {
   "key": "path-16ljbs0",
@@ -22848,7 +22848,7 @@
   "key": "path-63likt",
   "who": "sage",
   "text": "If Bishop takes g5, h takes g5 opens the h-file for the rook on h1.",
-  "de": "Nach …Lxg5 öffnet h schlägt g5 die h-Linie für den Turm h1."
+  "de": "Nach Läufer schlägt g5 öffnet h schlägt g5 die h-Linie für den Turm h1."
  },
  {
   "key": "path-mjjhw5",
@@ -22860,7 +22860,7 @@
   "key": "path-16nm0pa",
   "who": "sage",
   "text": "After King takes h7 comes Knight g5, check, and the queen and h-pawn join the attack.",
-  "de": "Nach König schlägt h7 kommt Sg5+, und Dame und h-Bauer greifen mit an."
+  "de": "Nach König schlägt h7 kommt Springer g5, Schach, und Dame und h-Bauer greifen mit an."
  },
  {
   "key": "path-11wt2k1",
@@ -22932,7 +22932,7 @@
   "key": "path-15to4sw",
   "who": "sage",
   "text": "e5 cut the long diagonal. Queen takes g7 mate was coming, so Black gave up the queen.",
-  "de": "e5 hat die lange Diagonale abgeschnitten. Dxg7 matt drohte, also gab Schwarz die Dame."
+  "de": "e5 hat die lange Diagonale abgeschnitten. Dame schlägt g7 matt drohte, also gab Schwarz die Dame."
  },
  {
   "key": "path-10nu26w",
@@ -22986,7 +22986,7 @@
   "key": "path-3ldlb0",
   "who": "sage",
   "text": "Rook e6 chased the queen off the g-file, and your other rook joins in.",
-  "de": "Te6 hat die Dame von der g-Linie vertrieben, und dein anderer Turm kommt dazu."
+  "de": "Turm e6 hat die Dame von der g-Linie vertrieben, und dein anderer Turm kommt dazu."
  },
  {
   "key": "path-usgdnp",
@@ -23208,13 +23208,13 @@
   "key": "path-1cw4n81",
   "who": "sage",
   "text": "The classic Sicilian shot: Rook takes c3. After b takes c3 White’s king loses its pawn cover and e4 often falls too. Black gets lasting play for a small price.",
-  "de": "Der klassische Sizilianer-Schlag: ...Txc3. Nach b schlägt c3 verliert der weiße König seinen Bauernschutz, und oft fällt auch e4. Schwarz bekommt dauerhaftes Spiel für einen kleinen Preis."
+  "de": "Der klassische Sizilianer-Schlag: Turm schlägt c3. Nach b schlägt c3 verliert der weiße König seinen Bauernschutz, und oft fällt auch e4. Schwarz bekommt dauerhaftes Spiel für einen kleinen Preis."
  },
  {
   "key": "path-wunpwx",
   "who": "sage",
   "text": "After Rook takes c3 b takes c3, what is Black’s compensation?",
-  "de": "Was ist nach ...Txc3 b schlägt c3 die Kompensation für Schwarz?"
+  "de": "Was ist nach Turm schlägt c3 b schlägt c3 die Kompensation für Schwarz?"
  },
  {
   "key": "path-su953p",
@@ -23250,7 +23250,7 @@
   "key": "path-1x977nn",
   "who": "sage",
   "text": "Rook takes f6 If g takes f6 or Queen takes f6, Queen takes h7 is mate. Black must stay a piece down.",
-  "de": "Txf6! Nach g schlägt f6 oder ...Dxf6 setzt Dxh7 matt. Schwarz bleibt eine Figur weniger."
+  "de": "Turm schlägt f6 Nach g schlägt f6 oder Dame schlägt f6 setzt Dame schlägt h7 matt. Schwarz bleibt eine Figur weniger."
  },
  {
   "key": "path-asnrk6",
@@ -23382,7 +23382,7 @@
   "key": "path-p2vrqc",
   "who": "sage",
   "text": "Queen h6 Queen g7 mate follows, and Black’s bishop can’t help on the dark squares.",
-  "de": "Dh6! Dg7 matt folgt, und der schwarze Läufer kann auf den dunklen Feldern nicht helfen."
+  "de": "Dame h6 Dame g7 matt folgt, und der schwarze Läufer kann auf den dunklen Feldern nicht helfen."
  },
  {
   "key": "path-1o7srtf",
@@ -23454,7 +23454,7 @@
   "key": "path-1hsj1bj",
   "who": "sage",
   "text": "The cleanest is Rook h8, check King takes h8 Queen h6, check King g8 Queen g7 mate. In a race, forcing moves beat any slow plan.",
-  "de": "Am klarsten ist Th8+! König schlägt h8 Dh6+ König g8 Dg7 matt. Im Wettlauf schlagen forcierende Züge jeden langsamen Plan."
+  "de": "Am klarsten ist Turm h8, Schach König schlägt h8 Dame h6, Schach König g8 Dame g7 matt. Im Wettlauf schlagen forcierende Züge jeden langsamen Plan."
  },
  {
   "key": "path-1rob8mh",

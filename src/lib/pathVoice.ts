@@ -26,7 +26,8 @@ export function pathVoiceKey(l: L): string {
 
 const PIECES = {
   en: { K: 'King', Q: 'Queen', R: 'Rook', B: 'Bishop', N: 'Knight' },
-  de: { K: 'König', Q: 'Dame', R: 'Turm', B: 'Läufer', N: 'Springer' },
+  // German texts write moves with German letters (Te1, Lxg6, Sf3, Dh5).
+  de: { K: 'König', D: 'Dame', T: 'Turm', L: 'Läufer', S: 'Springer', Q: 'Dame', R: 'Turm', B: 'Läufer', N: 'Springer' },
 } as const;
 
 /**
@@ -37,18 +38,20 @@ export function spoken(text: string, lang: 'en' | 'de'): string {
   const w = lang === 'de'
     ? { takes: 'schlägt', check: 'Schach', mate: 'Matt', short: 'kurze Rochade', long: 'lange Rochade', promo: 'wird zur' }
     : { takes: 'takes', check: 'check', mate: 'checkmate', short: 'castles kingside', long: 'castles queenside', promo: 'promotes to a' };
-  const P = PIECES[lang];
+  const P: Record<string, string> = PIECES[lang];
+  const L = lang === 'de' ? 'KDTLSQRBN' : 'KQRBN';
+  const move = new RegExp(`\\b(O-O-O|O-O|([${L}])([a-h]?[1-8]?)(x?)([a-h][1-8])|([a-h])x([a-h][1-8]))(?:=([${L}]))?([+#])?(?:!!|!\\?|\\?!|!|\\?)?`, 'g');
   return text
-    .replace(/(^|[\s(„"])(?:…|\.\.\.)(?=[KQRBNa-hO])/g, '$1')
-    .replace(/\b(\d+)\.(?=[KQRBNa-hO])/g, '$1. ')
-    .replace(/\b([a-h][18])=([QRBN])([+#])?/g, (_a, sq, promo, chk) => `${sq} ${w.promo} ${P[promo as keyof typeof P]}${chk === '+' ? `, ${w.check}` : chk === '#' ? `, ${w.mate}` : ''}`)
-    .replace(/\b(O-O-O|O-O|([KQRBN])([a-h]?[1-8]?)(x?)([a-h][1-8])|([a-h])x([a-h][1-8]))(?:=([QRBN]))?([+#])?(?:!!|!\?|\?!|!|\?)?/g, (all, _m, piece, _dis, x, sq, pFile, pSq, promo, chk) => {
+    .replace(new RegExp(`(^|[\\s(„"])(?:…|\\.\\.\\.)(?=[${L}a-hO])`, 'g'), '$1')
+    .replace(new RegExp(`\\b(\\d+)\\.(?=[${L}a-hO])`, 'g'), '$1. ')
+    .replace(new RegExp(`\\b([a-h][18])=([${L}])([+#])?`, 'g'), (_a, sq, promo, chk) => `${sq} ${w.promo} ${P[promo]}${chk === '+' ? `, ${w.check}` : chk === '#' ? `, ${w.mate}` : ''}`)
+    .replace(move, (all, _m, piece, _dis, x, sq, pFile, pSq, promo, chk) => {
       let s: string;
       if (all.startsWith('O-O-O')) s = w.long;
       else if (all.startsWith('O-O')) s = w.short;
-      else if (piece) s = `${P[piece as keyof typeof P]} ${x ? w.takes + ' ' : ''}${sq}`;
+      else if (piece) s = `${P[piece]} ${x ? w.takes + ' ' : ''}${sq}`;
       else s = `${pFile} ${w.takes} ${pSq}`;
-      if (promo) s += ` ${w.promo} ${P[promo as keyof typeof P]}`;
+      if (promo) s += ` ${w.promo} ${P[promo]}`;
       if (chk === '+') s += `, ${w.check}`;
       if (chk === '#') s += `, ${w.mate}`;
       return s;
