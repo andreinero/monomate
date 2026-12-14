@@ -11,6 +11,11 @@ before that is written down here from the work log, because no copies of the old
   opened it. The page Lichess returns to now completes the login itself; on the website the login
   opens in the same tab (phones block pop-ups).
 - **Meme moments** only come in coach games and in game review, no longer in games against bots.
+- **Bots play at their real level.** The bots from Pip to Kenji were much too strong for their
+  ratings: they hardly ever left a piece hanging. Their mistakes are now tuned to real games of
+  players at each level (Lichess open database, checked with scripts/bot-calibration.ts): they
+  sometimes make a natural-looking move without checking your answer, and miss free pieces about
+  as often as people do. Vex, Titan and Whiskas are unchanged.
 
 ## 4 December 2026
 - **Bots react to the game.** Every bot now talks during the game, not just Whiskas: it gets nervous

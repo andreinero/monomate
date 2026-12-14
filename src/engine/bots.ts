@@ -28,8 +28,11 @@ export type Bot = {
    * clearly better — even when the bot is already winning or losing badly.
    */
   spread: number;
-  /** Chance to play a random legal move (a careless moment). */
-  randomChance: number;
+  /**
+   * Chance to play a natural-looking move without checking what you can answer (see carelessMove).
+   * This is what makes a weak bot human: it leaves pieces hanging.
+   */
+  careless: number;
   /** Chance to play one of the weaker candidate moves (missing the point of the position). */
   blunderChance: number;
   /** Chance to spot a move that clearly wins material (a hanging piece) and simply take it. */
@@ -51,6 +54,15 @@ export type Bot = {
 /** Rating used for Elo and level matching: a bot's true strength. */
 export const trueRating = (b: Bot) => b.hiddenRating ?? b.rating;
 
+/*
+ * How strong the bots really play (tuned December 2026 with scripts/bot-calibration.ts): their
+ * mistakes match real people's. From Lichess's open database (rapid, November 2026), 40 games per
+ * level; share of moves that blunder a piece or more / that leave a piece hanging:
+ *   600: 26% / 9.0%   750: 25% / 8.6%   900: 17% / 6.2%   1050: 14% / 4.1%   1200: 13% / 4.3%
+ *   1400: 8% / 2.6%   1600: 7% / 1.8%   1800: 7% / 1.5%   2100: 5% / 1.3%
+ * A bot's rating is meant like a chess.com rating, which at the low end is roughly 300 points below
+ * a Lichess one (an estimate): Pip (250) ≈ 600, Theo (800) ≈ 1100, Juno (1100) ≈ 1350.
+ */
 export const BOTS: Bot[] = [
   {
     // The hustler, listed with the beginners: looks like a sleepy beginner, plays at full engine strength.
@@ -62,7 +74,7 @@ export const BOTS: Bot[] = [
     onWin: 'Oh. Did I win again? How surprising.',
     onLose: 'Well played. You are actually good. Don’t tell anyone.',
     talk: WHISKAS_TALK,
-    depth: 18, multipv: 1, spread: 0, randomChance: 0, blunderChance: 0, seesFreeMaterial: 1, movetime: 2500, minDepth: 15,
+    depth: 18, multipv: 1, spread: 0, careless: 0, blunderChance: 0, seesFreeMaterial: 1, movetime: 2500, minDepth: 15,
   },
   {
     id: 'pip', name: 'Pip', rating: 250, avatar: '🐣', color: '#f4c95d',
@@ -70,7 +82,7 @@ export const BOTS: Bot[] = [
       return t('Brand new to chess and very excited to learn how the horsey moves.');
     },
     greeting: 'Hi hi! Is the castle the one that goes sideways?', onWin: 'Wait… I won?! No way!', onLose: 'Good game! I learned so much!',
-    depth: 1, multipv: 6, spread: 160, randomChance: 0.15, blunderChance: 0.18, seesFreeMaterial: 0.85,
+    depth: 1, multipv: 6, spread: 200, careless: 0.42, blunderChance: 0.3, seesFreeMaterial: 0.68,
   },
   {
     id: 'rosa', name: 'Rosa', rating: 500, avatar: '🌻', color: '#e9a23b',
@@ -78,7 +90,7 @@ export const BOTS: Bot[] = [
       return t('Plays chess in the garden between watering the sunflowers.');
     },
     greeting: "Let's have a friendly game!", onWin: 'What a lovely game for me!', onLose: 'You played beautifully. Well done!',
-    depth: 2, multipv: 6, spread: 110, randomChance: 0.07, blunderChance: 0.12, seesFreeMaterial: 0.93,
+    depth: 2, multipv: 6, spread: 150, careless: 0.3, blunderChance: 0.21, seesFreeMaterial: 0.72,
   },
   {
     id: 'theo', name: 'Theo', rating: 800, avatar: '🦊', color: '#d9773a',
@@ -86,7 +98,7 @@ export const BOTS: Bot[] = [
       return t('A crafty trickster who loves early queen attacks.');
     },
     greeting: "I've got a trick or two up my sleeve.", onWin: 'Gotcha! Fell for the trick!', onLose: "Hmph. You saw through my tricks.",
-    depth: 4, multipv: 5, spread: 70, randomChance: 0.03, blunderChance: 0.08, seesFreeMaterial: 0.97,
+    depth: 4, multipv: 5, spread: 80, careless: 0.17, blunderChance: 0.13, seesFreeMaterial: 0.79,
   },
   {
     id: 'juno', name: 'Juno', rating: 1100, avatar: '🦉', color: '#8c6bb1',
@@ -94,7 +106,7 @@ export const BOTS: Bot[] = [
       return t('A night owl who studies openings until dawn. Solid, steady, patient.');
     },
     greeting: 'May the better plan win.', onWin: 'Patience pays off.', onLose: 'A well-earned win. Bravo.',
-    depth: 6, multipv: 4, spread: 45, randomChance: 0.01, blunderChance: 0.05, seesFreeMaterial: 1,
+    depth: 6, multipv: 4, spread: 60, careless: 0.11, blunderChance: 0.13, seesFreeMaterial: 0.85,
   },
   {
     id: 'marcus', name: 'Marcus', rating: 1400, avatar: '🦁', color: '#c98c2b',
@@ -102,7 +114,7 @@ export const BOTS: Bot[] = [
       return t('Club champion three years running. Loves the attack.');
     },
     greeting: 'Let’s see what you’ve got.', onWin: 'The attack always comes through.', onLose: 'Strong play. I tip my crown.',
-    depth: 8, multipv: 4, spread: 28, randomChance: 0, blunderChance: 0.03, seesFreeMaterial: 1,
+    depth: 8, multipv: 4, spread: 52, careless: 0.055, blunderChance: 0.16, seesFreeMaterial: 0.88,
   },
   {
     id: 'ingrid', name: 'Ingrid', rating: 1700, avatar: '🐺', color: '#5d7f9e',
@@ -110,7 +122,7 @@ export const BOTS: Bot[] = [
       return t('Cold, precise endgame technician from the north.');
     },
     greeting: 'Every pawn matters.', onWin: 'Precision wins.', onLose: 'Impressive technique.',
-    depth: 10, multipv: 3, spread: 16, randomChance: 0, blunderChance: 0.015, seesFreeMaterial: 1,
+    depth: 10, multipv: 4, spread: 55, careless: 0.055, blunderChance: 0.16, seesFreeMaterial: 0.9,
   },
   {
     id: 'kenji', name: 'Kenji', rating: 2000, avatar: '🐉', color: '#3f9a7a',
@@ -118,7 +130,7 @@ export const BOTS: Bot[] = [
       return t('Tactical wizard. Sees combinations in his sleep.');
     },
     greeting: 'Ready for some fireworks?', onWin: 'The combination was there all along.', onLose: 'You out-calculated me. Respect.',
-    depth: 12, multipv: 3, spread: 8, randomChance: 0, blunderChance: 0.006, seesFreeMaterial: 1,
+    depth: 12, multipv: 3, spread: 40, careless: 0.035, blunderChance: 0.12, seesFreeMaterial: 0.92,
   },
   {
     id: 'vex', name: 'Vex', rating: 2300, avatar: '🦅', color: '#b04a4a',
@@ -126,7 +138,7 @@ export const BOTS: Bot[] = [
       return t('Master-level hunter. Rarely lets an advantage slip.');
     },
     greeting: 'I hope you prepared.', onWin: 'As expected.', onLose: '…Remarkable. Well played.',
-    depth: 14, multipv: 2, spread: 3, randomChance: 0, blunderChance: 0, seesFreeMaterial: 1, movetime: 1200,
+    depth: 14, multipv: 2, spread: 3, careless: 0, blunderChance: 0, seesFreeMaterial: 1, movetime: 1200,
   },
   {
     id: 'titan', name: 'Titan', rating: 2700, avatar: '🤖', color: '#4a5568',
@@ -134,7 +146,7 @@ export const BOTS: Bot[] = [
       return t('Plays at full engine strength. Beat Titan and you can beat anyone.');
     },
     greeting: 'INITIALIZING. GOOD LUCK, HUMAN.', onWin: 'CHECKMATE COMPUTED.', onLose: 'ERROR: UNEXPECTED OUTCOME.',
-    depth: 18, multipv: 1, spread: 0, randomChance: 0, blunderChance: 0, seesFreeMaterial: 1, movetime: 2500, minDepth: 15,
+    depth: 18, multipv: 1, spread: 0, careless: 0, blunderChance: 0, seesFreeMaterial: 1, movetime: 2500, minDepth: 15,
   },
 ];
 
@@ -153,7 +165,7 @@ const VALUE: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
  * The most valuable capture that obviously wins material, judged the way a beginner would:
  * what do I take, and can my piece be taken back? Returns the move (UCI) and the gain in pawns.
  */
-function obviousCaptures(chess: Chess): { uci: string; gain: number }[] {
+export function obviousCaptures(chess: Chess): { uci: string; gain: number }[] {
   const out: { uci: string; gain: number }[] = [];
   for (const m of chess.moves({ verbose: true })) {
     if (!m.captured) continue;
@@ -164,6 +176,28 @@ function obviousCaptures(chess: Chess): { uci: string; gain: number }[] {
     if (gain >= 3) out.push({ uci: m.from + m.to + (m.promotion ?? ''), gain });
   }
   return out;
+}
+
+/**
+ * A move that looks good at first sight: take something, give a check, castle, bring a piece out,
+ * go towards the centre — without looking at what the opponent can do next.
+ */
+function carelessMove(chess: Chess): string {
+  const centre = (sq: string) => 3.5 - Math.max(Math.abs(sq.charCodeAt(0) - 100.5), Math.abs(Number(sq[1]) - 4.5));
+  const back = chess.turn() === 'w' ? '1' : '8';
+  const moves = chess.moves({ verbose: true }).map((m) => {
+    let s = 0.35 * (centre(m.to) - centre(m.from));
+    if (m.captured) s += 0.8 + 0.1 * VALUE[m.captured];
+    if (m.san.includes('+')) s += 0.8;
+    if (m.san.startsWith('O-O')) s += 1.5;
+    if (m.promotion) s += m.promotion === 'q' ? 3 : -3;
+    if ((m.piece === 'n' || m.piece === 'b') && m.from[1] === back) s += 0.8;
+    if (m.piece === 'k' && !m.san.startsWith('O-O')) s -= 1.2;
+    return { uci: m.from + m.to + (m.promotion ?? ''), w: Math.exp(s) };
+  });
+  let x = Math.random() * moves.reduce((a, m) => a + m.w, 0);
+  for (const m of moves) if ((x -= m.w) <= 0) return m.uci;
+  return moves[0].uci;
 }
 
 /** A line's score in centipawns from the mover's side (mates count as huge). */
@@ -220,7 +254,9 @@ export async function chooseBotMove(
   // way any player would, rather than by some roundabout engine route. Stronger bots skip it only
   // if the engine sees it's a trap (a capture that loses much more than the best move).
   const grabs = obviousCaptures(chess);
-  if (grabs.length && Math.random() < bot.seesFreeMaterial) {
+  // A free queen jumps out at you: missed three times less often than a free knight.
+  const queen = grabs.some((g) => g.gain >= 8);
+  if (grabs.length && Math.random() < 1 - (1 - bot.seesFreeMaterial) / (queen ? 3 : 1)) {
     const cpOf = (uci: string) => {
       const i = lines.findIndex((l) => l.pv[0] === uci);
       return i >= 0 ? cps[i] : null;
@@ -234,7 +270,7 @@ export async function chooseBotMove(
     if (!trap) return pick.uci;
   }
 
-  if (Math.random() < bot.randomChance) return random();
+  if (Math.random() < bot.careless) return carelessMove(chess);
   if (Math.random() < bot.blunderChance) return lines[1 + Math.floor(Math.random() * (lines.length - 1))].pv[0];
 
   const weights = cps.map((c) => Math.exp((c - cps[0]) / bot.spread));
