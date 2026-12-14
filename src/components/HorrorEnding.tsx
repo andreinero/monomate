@@ -12,7 +12,7 @@ import { CapturedRow, Text } from './ui';
 export const HORROR_MS = 10000;
 
 /**
- * The horror moment also comes, rarely, after a blunder (in bot and coach games): about 1 blunder
+ * The horror moment also comes, rarely, after a blunder in a coach game: about 1 blunder
  * in 10. A missed mate in one always brings it.
  */
 export const HORROR_BLUNDER_CHANCE = 0.1;

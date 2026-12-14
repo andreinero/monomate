@@ -1,18 +1,23 @@
 import { useEffect } from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { ActivityIndicator, Platform, View } from 'react-native';
 import { router } from 'expo-router';
-import * as WebBrowser from 'expo-web-browser';
+import { completeWebLogin } from '../lib/lichess/session';
 import { C } from '../lib/theme';
 
 /**
- * Lichess sends the browser back to com.andrej.monomate://oauth after login. On Android that link also opens
- * this route; the login itself is completed by expo-auth-session, so just return to where we were.
+ * Lichess sends the browser back here after login. On the web and in the Windows app this page
+ * finishes the login. On phones the login is completed by expo-auth-session (Android just also
+ * opens com.andrej.monomate://oauth), so there we only return to where we were.
  */
-// Desktop: this page opens in the Lichess login popup; hand the result back to the main window.
-WebBrowser.maybeCompleteAuthSession();
-
 export default function OAuthReturn() {
   useEffect(() => {
+    if (Platform.OS === 'web') {
+      completeWebLogin(window.location.search).then((popup) => {
+        if (popup) window.close(); // the Windows app's login window: the main window takes over
+        router.replace('/online');
+      });
+      return;
+    }
     const t = setTimeout(() => (router.canGoBack() ? router.back() : router.replace('/online')), 50);
     return () => clearTimeout(t);
   }, []);

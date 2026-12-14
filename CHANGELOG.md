@@ -3,6 +3,15 @@
 How MonoMate was built, day by day. Saved versions on GitHub start on 24 November 2026; everything
 before that is written down here from the work log, because no copies of the older code were kept.
 
+## 14 December 2026
+- **Bullet against bots:** three new time controls (1 min, 1 | 1 and 2 | 1). Bots answer much faster
+  in bullet.
+- **Online play works again on the website and in the Windows app.** Logging in with Lichess never
+  finished there, because Lichess now cuts the link between its login page and the window that
+  opened it. The page Lichess returns to now completes the login itself; on the website the login
+  opens in the same tab (phones block pop-ups).
+- **Meme moments** only come in coach games and in game review, no longer in games against bots.
+
 ## 4 December 2026
 - **Bots react to the game.** Every bot now talks during the game, not just Whiskas: it gets nervous
   when you are better, refuses to resign when you are crushing it, and gloats when you blunder.

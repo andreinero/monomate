@@ -7,15 +7,18 @@ export type Side = 'w' | 'b';
  * "600_0" = 10 minutes, no increment. "none" = untimed.
  * Underscore rather than "+" because a "+" in a URL query is read back as a space.
  */
-export type TimeControlId = 'none' | '180_2' | '300_0' | '600_0' | '900_10' | '1800_0';
+export type TimeControlId = 'none' | '60_0' | '60_1' | '120_1' | '180_2' | '300_0' | '600_0' | '900_10' | '1800_0';
 
 export const TIME_CONTROLS: { id: TimeControlId; label: string; sub: string }[] = [
-  { id: 'none', label: '∞', sub: 'No timer' },
+  { id: '60_0', label: '1 min', sub: 'Bullet' },
+  { id: '60_1', label: '1 | 1', sub: 'Bullet' },
+  { id: '120_1', label: '2 | 1', sub: 'Bullet' },
   { id: '180_2', label: '3 | 2', sub: 'Blitz' },
   { id: '300_0', label: '5 min', sub: 'Blitz' },
   { id: '600_0', label: '10 min', sub: 'Rapid' },
   { id: '900_10', label: '15 | 10', sub: 'Rapid' },
   { id: '1800_0', label: '30 min', sub: 'Classical' },
+  { id: 'none', label: '∞', sub: 'No timer' },
 ];
 
 export const DEFAULT_TIME_CONTROL: TimeControlId = '600_0';
@@ -24,6 +27,11 @@ export function parseTimeControl(id: string | undefined): { baseMs: number; incM
   const m = /^(\d+)[_+ ](\d+)$/.exec((id ?? '').trim());
   if (!m) return null;
   return { baseMs: Number(m[1]) * 1000, incMs: Number(m[2]) * 1000 };
+}
+
+/** Bullet: under three minutes each. Everything that costs time (the bot's pauses) gets shorter. */
+export function isBullet(tc: { baseMs: number } | null): boolean {
+  return !!tc && tc.baseMs < 180_000;
 }
 
 export function timeControlLabel(id: string | undefined): string | null {

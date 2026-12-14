@@ -47,9 +47,39 @@ async function setToken(t: string | null) {
   else await tokenStore.remove(TOKEN_KEY).catch(() => {});
 }
 
-/** Opens the Lichess login page; resolves true when the user approved MonoMate. */
+const discovery = { authorizationEndpoint: `${LICHESS}/oauth`, tokenEndpoint: `${LICHESS}/api/token` };
+
+/** The stored token changed in another window (a login or logout there): read it again when needed. */
+export const forgetCachedToken = () => {
+  tokenLoaded = false;
+};
+export const isTokenKey = (key: string | null) => key === TOKEN_KEY;
+
+// Web and Windows: a started login, kept while Lichess's page is open.
+const PENDING_KEY = 'lichess.login';
+type PendingLogin = { state: string; verifier: string; redirectUri: string; popup: boolean; at: number };
+
+/**
+ * Web: finish a login on the page Lichess sends the browser back to (/oauth?code=…). That page does
+ * everything itself, because Lichess cuts the link between its login page and the window that opened
+ * it. Resolves to null when there was no login to finish.
+ */
+export async function finishWebLogin(query: string): Promise<{ ok: boolean; popup: boolean } | null> {
+  const raw = localStorage.getItem(PENDING_KEY);
+  if (!raw) return null;
+  localStorage.removeItem(PENDING_KEY);
+  const p = JSON.parse(raw) as PendingLogin;
+  const q = new URLSearchParams(query);
+  const code = q.get('code');
+  // Cancelled on Lichess, an old attempt, or an answer to a login we didn't start.
+  if (!code || q.get('state') !== p.state || Date.now() - p.at > 30 * 60_000) return { ok: false, popup: p.popup };
+  const tokens = await exchangeCodeAsync({ clientId: CLIENT_ID, code, redirectUri: p.redirectUri, extraParams: { code_verifier: p.verifier } }, discovery);
+  await setToken(tokens.accessToken);
+  return { ok: true, popup: p.popup };
+}
+
+/** Opens the Lichess login page; resolves true when the user approved MonoMate (on the web, see finishWebLogin). */
 export async function login(): Promise<boolean> {
-  const discovery = { authorizationEndpoint: `${LICHESS}/oauth`, tokenEndpoint: `${LICHESS}/api/token` };
   // Lichess requires a reverse-domain scheme for app logins (com.example://).
   // On desktop the app is served from http://localhost, which Lichess accepts as a redirect.
   const redirectUri = Platform.OS === 'web' ? makeRedirectUri({ path: 'oauth' }) : makeRedirectUri({ scheme: 'com.andrej.monomate', path: 'oauth' });
@@ -61,6 +91,17 @@ export async function login(): Promise<boolean> {
     responseType: ResponseType.Code,
     codeChallengeMethod: CodeChallengeMethod.S256,
   });
+  if (Platform.OS === 'web') {
+    const url = await request.makeAuthUrlAsync(discovery);
+    // The Windows app has no back button, so there Lichess gets its own window. In a browser this
+    // page goes to Lichess and comes back (phones block pop-ups).
+    const popup = /Electron/i.test(navigator.userAgent);
+    const pending: PendingLogin = { state: request.state, verifier: request.codeVerifier ?? '', redirectUri, popup, at: Date.now() };
+    localStorage.setItem(PENDING_KEY, JSON.stringify(pending));
+    if (popup) window.open(url, '_blank');
+    else window.location.assign(url);
+    return false;
+  }
   const result = await request.promptAsync(discovery);
   if (result.type !== 'success' || !result.params.code) return false;
   const tokens = await exchangeCodeAsync(

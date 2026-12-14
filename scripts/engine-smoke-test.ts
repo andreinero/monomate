@@ -20,7 +20,7 @@ import { PUZZLE_THEMES, RUSH_VARIANTS, offlinePuzzle, rushPuzzle } from '../src/
 import { OPENING_GUIDES } from '../src/data/openingGuides';
 import { lessonForGuide, lessonForLine, lessonForTrap, familySide } from '../src/lib/lessons';
 import { diffPositions, soundFor } from '../src/components/boardDiff';
-import { canStillMate, formatClock, newClock, parseTimeControl, pressClock, remaining, switchClock } from '../src/lib/clock';
+import { TIME_CONTROLS, canStillMate, formatClock, isBullet, newClock, parseTimeControl, pressClock, remaining, switchClock } from '../src/lib/clock';
 import type { AnalyzeOptions } from '../src/engine/EngineProvider';
 
 const require = createRequire(import.meta.url);
@@ -143,8 +143,7 @@ const check = (name: string, ok: boolean, detail = '') => {
         const c = new Chess();
         for (const san of g.split(' ')) {
           const m = c.move(san);
-          const op = openingName(c.history())?.name ?? null;
-          for (let i = 0; i < 3; i++) verify(`${coach.id} after ${m.san}`, coachOnOpponentMove(c.fen(), m.san, op, coach));
+          for (let i = 0; i < 3; i++) verify(`${coach.id} after ${m.san}`, coachOnOpponentMove(c.fen(), m, c.history({ verbose: true }).at(-2), c.history(), coach));
         }
       }
     }
@@ -373,6 +372,8 @@ const check = (name: string, ok: boolean, detail = '') => {
   const tcp = parseTimeControl('600+0')!;
   check('clock: 10 min parses', tcp.baseMs === 600_000 && tcp.incMs === 0);
   check('clock: untimed parses to null', parseTimeControl('none') === null);
+  check('clock: every time control parses', TIME_CONTROLS.every((x) => x.id === 'none' || !!parseTimeControl(x.id)));
+  check('clock: bullet is under 3 minutes', TIME_CONTROLS.every((x) => isBullet(parseTimeControl(x.id)) === (x.sub === 'Bullet')));
   check('clock: URL-safe and URL-mangled ids parse', parseTimeControl('600_0')?.baseMs === 600_000 && parseTimeControl('180 2')?.incMs === 2_000);
   let ck = newClock(tcp.baseMs, tcp.incMs);
   check('clock: nothing runs before the first move', remaining(ck, 'w', 99_999) === 600_000 && ck.turn === null);

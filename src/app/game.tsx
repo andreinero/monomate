@@ -26,7 +26,7 @@ import { bookDepth, openingName } from '../engine/openings';
 import { newId, store, useSettings, useStored, type SavedGame } from '../lib/storage';
 import { ratingDelta, signed } from '../lib/elo';
 import { botGamesRated, useMyRating } from '../lib/rating';
-import { canStillMate, newClock, parseTimeControl, pressClock, remaining, stopClock, switchClock, timeControlLabel, type Clock, type Side } from '../lib/clock';
+import { canStillMate, isBullet, newClock, parseTimeControl, pressClock, remaining, stopClock, switchClock, timeControlLabel, type Clock, type Side } from '../lib/clock';
 import { B, C, P, themed } from '../lib/theme';
 import { useMoveBrowser } from '../lib/moveBrowser';
 import { explainError, type Explanation } from '../engine/explainError';
@@ -114,7 +114,6 @@ function GameScreenInner() {
   const capRef = useRef<React.ComponentRef<typeof View>>(null);
   const boardRef = useRef<React.ComponentRef<typeof View>>(null);
   const faceRef = useRef<React.ComponentRef<typeof View>>(null);
-  const botFaceRef = useRef<React.ComponentRef<typeof View>>(null);
   const onRageHit = useCallback(() => setRageHit(true), []);
   const endRage = useCallback(() => {
     setRage(null);
@@ -141,9 +140,7 @@ function GameScreenInner() {
       // Let your piece land first: the lights go out with its clack.
       await new Promise((resolve) => setTimeout(resolve, 240));
       const fen = chess.fen();
-      // The ghost is the coach in coach games, the bot in bot games.
-      const faceView = mode === 'coach' ? faceRef.current : botFaceRef.current;
-      const [spot, cap] = await Promise.all([measureRage(boardRef.current, faceView), measure(capRef.current)]);
+      const [spot, cap] = await Promise.all([measureRage(boardRef.current, faceRef.current), measure(capRef.current)]);
       if (!spot || !alive.current) return;
       const m = material(fen);
       const captured = cap && m.taken[playerColor].length ? { x: cap.x, y: cap.y, pieces: m.taken[playerColor], color: playerColor, lead: m.lead[playerColor] } : null;
@@ -152,7 +149,7 @@ function GameScreenInner() {
       await new Promise((resolve) => setTimeout(resolve, HORROR_MS));
       if (alive.current) setHorror(null);
     },
-    [chess, mode, playerColor],
+    [chess, playerColor],
   );
   const [hello] = useState(() => line(coach, 'hello'));
   const [coachChips, setCoachChips] = useState<string[]>([]);
@@ -192,6 +189,7 @@ function GameScreenInner() {
 
   // Chess clock (coach games are untimed — you're there to think and learn).
   const tc = mode === 'coach' ? null : parseTimeControl(params.tc);
+  const bullet = isBullet(tc);
   const [clock, setClock] = useState<Clock | null>(() => (tc ? newClock(tc.baseMs, tc.incMs) : null));
   const clockRef = useRef(clock);
 
@@ -346,7 +344,9 @@ function GameScreenInner() {
       const uci = await chooseBotMove(engine.analyze, fenAtStart, bot, tag, timeLeft, (cp) => (seen.cp = cp));
       const elapsed = Date.now() - t0;
       // A short, human-looking pause — but not when its clock is running low.
-      if (elapsed < 700 && (timeLeft === undefined || timeLeft > 30000)) await wait(700 - elapsed + Math.random() * 400);
+      // In bullet it answers much faster.
+      const pause = bullet ? 250 : 700;
+      if (elapsed < pause && (timeLeft === undefined || timeLeft > (bullet ? 15000 : 30000))) await wait(pause - elapsed + Math.random() * (bullet ? 300 : 400));
       // In coach games the bot lets the coach finish explaining an error (SKIP cuts it short);
       // after a good move it waits only a moment, then plays while the coach keeps talking.
       if (mode === 'coach') await waitForVoice(explaining.current ? 12000 : 1500);
@@ -384,7 +384,7 @@ function GameScreenInner() {
     } finally {
       if (alive.current) setThinking(false);
     }
-  }, [applyMove, bot, chess, coach, engine, mode, prefetchEval, say, tag]);
+  }, [applyMove, bot, bullet, chess, coach, engine, mode, prefetchEval, say, tag]);
 
   // Start: bot moves first if the player is Black.
   useEffect(() => {
@@ -414,9 +414,9 @@ function GameScreenInner() {
       if (!mv) return;
       if (mode === 'local') return;
 
-      // Meme moments: you had a checkmate in one and played something else (bot and coach games).
+      // Meme moments (coach games only): you had a checkmate in one and played something else.
       // The horror moment then replaces the coach's blunder rage, so the two never come together.
-      const haunted = (mode === 'bot' || mode === 'coach') && memes && !over.current && hadMateInOne(fenBefore);
+      const haunted = mode === 'coach' && memes && !over.current && hadMateInOne(fenBefore);
       if (haunted) {
         setThinking(true);
         await showHorror(mv.to);
@@ -496,24 +496,6 @@ function GameScreenInner() {
         } catch (e) {
           if (e instanceof CancelledError) return;
           console.warn(e);
-        }
-        setThinking(false);
-      }
-      // Bot games: rarely, a blunder brings the horror moment too. Roll first, and only then ask
-      // the engine whether the move really was a blunder (so most moves cost nothing).
-      if (mode === 'bot' && memes && !haunted && !over.current && rollHorror()) {
-        setThinking(true);
-        try {
-          const before = await evaluatePosition(engine.analyze, fenBefore, { ...LIVE_SEARCH, tag });
-          const uci = mv.from + mv.to + (mv.promotion ?? '');
-          const { after, cmp } = await judgeMove(engine.analyze, before, uci, chess.fen(), { ...LIVE_SEARCH, tag });
-          if (!alive.current || over.current) return;
-          if (classifyMove(before, after, uci, mv.color, false, cmp).classification === 'blunder') {
-            await showHorror(mv.to);
-            if (!alive.current) return;
-          }
-        } catch (e) {
-          if (e instanceof CancelledError) return;
         }
         setThinking(false);
       }
@@ -748,7 +730,7 @@ function GameScreenInner() {
     mode === 'bot' && botChat ? (
       // In the horror ending the bubble disappears (only the bot's ghostly face is left).
       <View style={{ paddingTop: 10, opacity: horror ? 0 : 1 }}>
-        <SpeechBubble name={bot.name} who={botWho} mood={botMood} text={botLine} skippable portraitRef={botFaceRef} />
+        <SpeechBubble name={bot.name} who={botWho} mood={botMood} text={botLine} skippable />
       </View>
     ) : null;
   const coachBubble =
@@ -874,7 +856,7 @@ function GameScreenInner() {
           fen={horror.fen}
           botColor={playerColor === 'w' ? 'b' : 'w'}
           markSquare={horror.markSquare}
-          who={mode === 'coach' ? coach.who : botWho}
+          who={coach.who}
         />
       )}
       {rage && (
